@@ -28,7 +28,7 @@ ffmpeg -hide_banner -i output/<slug>.mp4 \
   grep -E "Input Integrated|Input True Peak"
 ```
 
-Header `publish.txt` memakai enam baris ini (kunci Inggris, nilai Indonesia)
+Header `publish.txt` memakai header 7 baris ini (kunci Inggris, nilai Indonesia)
 supaya file bisa diurutkan dan diparse:
 
 ```
@@ -36,7 +36,8 @@ supaya file bisa diurutkan dan diparse:
 # VIDEO  : <slug>/output/<slug>.mp4
 # CHANNEL: BITS Style | BITS Tech | BITS Living
 # DURASI : <detik, satu desimal>
-# STATUS : SIAP   ← hanya "SIAP" persis yang otomatis masuk Buffer; PERLU-REVIEW menahan
+# JUDUL  : <judul post TikTok, maks 90 karakter, tanpa tanda kutip>
+# STATUS : PERLU-REVIEW   ← enum sah: SIAP | PERLU-REVIEW | BELUM-ADA-VIDEO; hanya "SIAP" persis + penanda "disetujui CEO" di # UPDATE yang masuk Buffer. Worker menulis PERLU-REVIEW; definisi normatif: /root/BITS/company/workflows/alur-video-end-to-end.md §2
 # UPDATE : <YYYY-MM-DD> (<satu kalimat apa yang berubah>)
 ```
 
@@ -49,12 +50,7 @@ bukan delivery.
 Ini satu-satunya bentuk yang berlaku. Tidak ada aturan caption lain.
 
 ```
-# PROYEK : <slug>
-# VIDEO  : <slug>/output/<slug>.mp4
-# CHANNEL: BITS Style | BITS Tech | BITS Living
-# DURASI : <detik, satu desimal>
-# STATUS : SIAP   ← hanya "SIAP" persis yang otomatis masuk Buffer; PERLU-REVIEW menahan
-# UPDATE : <YYYY-MM-DD> (<apa yang berubah>)
+# (header 7 baris — persis contoh di atas: # PROYEK s/d # UPDATE)
 
 === TikTok
 <description 30–45 kata, satu paragraf>
@@ -72,7 +68,7 @@ Judul: <judul maks 100 karakter>
 
 <5–8 hashtag termasuk #Shorts>
 
-CATATAN
+=== CATATAN
 - <VO, musik, LUFS, sumber — blok internal, tidak pernah dibaca Buffer>
 ```
 

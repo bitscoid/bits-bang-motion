@@ -35,7 +35,7 @@ const SCALE = Number(process.env.SCALE || 1);   // 1 = ukuran penuh, 0.5 = separ
 await mkdir(OUT, { recursive: true });
 
 const browser = await puppeteer.launch({
-  headless: 'new',
+  headless: true,
   // --no-sandbox: Chrome refuses to start as root without it. Harmless elsewhere.
   args: ['--enable-gpu', '--use-gl=angle', '--enable-webgl', '--ignore-gpu-blocklist',
          '--no-sandbox', '--disable-setuid-sandbox', '--autoplay-policy=no-user-gesture-required'],

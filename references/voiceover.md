@@ -70,6 +70,12 @@ Defaults: `gemini-3.8-flash-tts`, voice `Kore`, style
 (bright), `Charon` (informative), `Zephyr` (clear), `Leda` (young/female).
 Names are case-sensitive. Say which one you used in the delivery.
 
+**Voice DIPILIH PER AUDIENS (CEO BITS 6 Des 2026) — default `Kore` bukan
+aturan:** kecantikan/skincare/produk wanita/ibu-anak/keluarga → voice
+PEREMPUAN (Kore, Aoede, Leda, Zephyr, Despina); penampilan pria/otomotif
+teknis berat/keamanan → voice PRIA (Fenrir, Charon, Orus, Puck, Alnilam);
+topik netral bebas. SATU voice konsisten per video.
+
 What the script gets right that a hand-rolled call does not:
 
 | Trap | What it does |
@@ -319,11 +325,9 @@ ffmpeg -v error -y -i audio/voiceover.wav -i audio/music.wav \
 the whole mix drops ~10 dB. Measured on a 20 s test, the bed sat 6.5 dB lower
 under speech and returned between sentences.
 
-**A filter label may be consumed once.** Using `[vo]` as both the
-`sidechaincompress` key and an `amix` input yields a mix with the voice
-silently gone — ffmpeg does not error, and the result is a bed with holes where
-the narration was. Split it: `[1:a]…,asplit=2[vo][key];` then
-`[bed][key]sidechaincompress…[duck]; [vo][duck]amix…[out]`.
+**A filter label may be consumed once** — the wrong/right pattern (and the ASR
+symptom it causes) lives in `references/techniques.md` §10 "Jebakan"; use
+`asplit=2` when a label is needed twice.
 
 Symptom to watch for: ASR of the finished MP4 returns one unrelated sentence
 (often a stock sign-off in another language) instead of the script. That means
@@ -368,7 +372,7 @@ to `make-cues.mjs` so the timings themselves start at zero).
 npm i puppeteer
 python -m http.server 5178 &
 
-WIDTH=1080 HEIGHT=1920 FPS=30 node scripts/export-frames.mjs
+WIDTH=1080 HEIGHT=1920 node scripts/export-frames.mjs   # FPS mengikuti kebutuhan/orientasi (contoh: 30 potret, 60 landscape); contoh ini 30
 
 # MIX=audio/mix-norm.wav when step 1b normalised, otherwise audio/mix.wav
 MIX=audio/mix-norm.wav

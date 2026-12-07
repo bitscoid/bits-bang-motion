@@ -12,8 +12,11 @@ Usage
 
 Exit 0 = centred, 1 = off-centre (gaps differ by more than the tolerance).
 
-Library use, when drawing with PIL:
-    from chip_centring import ink_box
+Need `ink_box()` from Python? This file's name contains a hyphen, so it cannot
+be imported as a module — load it with runpy (or run it as a script):
+
+    import runpy
+    ink_box = runpy.run_path("scripts/chip-centring.py")["ink_box"]
     ix0, iy0, ix1, iy1 = ink_box(font, "SANDI KUAT", tracking=2)
     w, h = (ix1 - ix0) + 2 * pad_x, (iy1 - iy0) + 2 * pad_y
     d.text((cx - (ix0 + ix1) / 2, cy - (iy0 + iy1) / 2), "SANDI KUAT", font=font, anchor="lm")
@@ -43,12 +46,12 @@ def measure(path, box, fg=None, tol=4, border=4, radius=14):
     x0, y0, x1, y1 = box
     x0, y0, x1, y1 = x0 + border, y0 + border, x1 - border, y1 - border
 
-    yy, xx = np.mgrid[y0:y1 + 1, x0:x1 + 1]
+    yy, xx = np.mgrid[y0 : y1 + 1, x0 : x1 + 1]
     hx = np.maximum(np.maximum(0, (x0 + radius) - xx), xx - (x1 - radius))
     hy = np.maximum(np.maximum(0, (y0 + radius) - yy), yy - (y1 - radius))
-    mask = (hx ** 2 + hy ** 2) <= radius ** 2  # drop rounded corners + border ring
+    mask = (hx**2 + hy**2) <= radius**2  # drop rounded corners + border ring
 
-    area = arr[y0:y1 + 1, x0:x1 + 1]
+    area = arr[y0 : y1 + 1, x0 : x1 + 1]
     if fg is None:  # base = most common colour inside the arc, ink = pixels far from it
         # Without --fg a stroke or border inside the box counts as ink and the
         # result reads as off-centre when it is not (seen: 25/1 reported, 4/4 real).
@@ -71,7 +74,10 @@ def measure(path, box, fg=None, tol=4, border=4, radius=14):
     return {
         "tinta": [int(tx0), int(ty0), int(tx1), int(ty1)],
         "kotak": [x0, y0, x1, y1],
-        "kiri": int(kiri), "kanan": int(kanan), "atas": int(atas), "bawah": int(bawah),
+        "kiri": int(kiri),
+        "kanan": int(kanan),
+        "atas": int(atas),
+        "bawah": int(bawah),
         "selisih_mendatar": int(abs(kiri - kanan)),
         "selisih_tegak": int(abs(atas - bawah)),
         "tengah": abs(kiri - kanan) <= tol and abs(atas - bawah) <= tol,
@@ -89,16 +95,24 @@ def main():
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args()
     fg = tuple(int(v) for v in a.fg.split(",")) if a.fg else None
-    r = measure(a.image, tuple(a.box), fg=fg, tol=a.tol, border=a.border, radius=a.radius)
+    r = measure(
+        a.image, tuple(a.box), fg=fg, tol=a.tol, border=a.border, radius=a.radius
+    )
     if r is None:
-        print("tidak ada tinta terdeteksi — perluas kotak atau beri --fg"); return 1
+        print("tidak ada tinta terdeteksi — perluas kotak atau beri --fg")
+        return 1
     if a.json:
         print(json.dumps(r))
     else:
         print(f"tinta {r['tinta']} · kotak {r['kotak']}")
-        print(f"sisa kiri/kanan {r['kiri']}/{r['kanan']} · atas/bawah {r['atas']}/{r['bawah']}")
-        print("tengah" if r["tengah"] else
-              f"MELESET {r['selisih_mendatar']} px mendatar, {r['selisih_tegak']} px tegak")
+        print(
+            f"sisa kiri/kanan {r['kiri']}/{r['kanan']} · atas/bawah {r['atas']}/{r['bawah']}"
+        )
+        print(
+            "tengah"
+            if r["tengah"]
+            else f"MELESET {r['selisih_mendatar']} px mendatar, {r['selisih_tegak']} px tegak"
+        )
     return 0 if r["tengah"] else 1
 
 

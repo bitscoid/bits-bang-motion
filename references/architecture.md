@@ -180,8 +180,9 @@ DISERAHKAN adalah satu `index.html` yang bisa diklik dua kali:
   (dengan catatan bisa drop frame). Tanpa Python: tidak ada yang hilang —
   server hanya perlu bila memakai module lokal, dan deliverable satu-berkas
   tidak memakainya.
-- Skrip render/snap memakai default `pathToFileURL(process.cwd())` supaya
-  bekerja tanpa server; URL http tetap bisa dioper lewat env `URL`.
+- `snap.mjs` jalan tanpa server: default `pathToFileURL(process.cwd())`;
+  `export-frames.mjs` butuh server di `http://127.0.0.1:5178` (default env-nya).
+  URL lain tetap bisa dioper lewat env `URL`.
 
 Proses inline yang aman: baca css & js, ganti tag `<link>`/`<script src>`
 dengan isinya, pastikan JS tidak mengandung `</script>`, lalu hapus folder

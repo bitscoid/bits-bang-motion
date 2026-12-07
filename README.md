@@ -7,7 +7,7 @@
 **An agent skill that turns your AI coding agent into a motion designer.**<br>
 Openers, promos, product demos, kinetic typography, and explainers — built as a single `index.html` that plays like video, not like slides.
 
-[![Version](https://img.shields.io/badge/version-1.19.0-2f6fd6?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.19.1-2f6fd6?style=flat-square)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-3fa34d?style=flat-square)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-1c2a4a?style=flat-square)](#install)
 [![Works with](https://img.shields.io/badge/works%20with-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Gemini%20CLI%20%C2%B7%20Cursor-7a5af5?style=flat-square)](#install)
@@ -30,11 +30,11 @@ It also stops every project from looking the same. The look is **derived from yo
 
 | | Output | Typical length |
 |---|---|---|
-| 🎬 **Openers & promos** | product launches, app promos, campaign spots, teasers | 15–40 s |
+| 🎬 **Openers & promos** | product launches, app promos, campaign spots, teasers | 25–40 s |
 | 🖥️ **Product & SaaS demos** | UI assembled and used on screen, camera following the clicks | 20–60 s |
-| 🔤 **Kinetic typography** | lyric-style statements, event announcements, manifestos | 10–30 s |
-| 📺 **Bumpers, idents, channel intros** | short brand moments that loop | 3–10 s |
-| 🧭 **Explainers** | six explainer styles, voice-over generated with Gemini TTS or supplied by you, 16:9 or 9:16 | 30–120 s |
+| 🔤 **Kinetic typography** | lyric-style statements, event announcements, manifestos | 15–60 s |
+| 📺 **Bumpers, idents, channel intros** | short brand moments that loop | 3–8 s |
+| 🧭 **Explainers** | six explainer styles, voice-over generated with Gemini TTS or supplied by you, 16:9 or 9:16 | 30–90 s |
 | 🎥 **Video layers** | your own or generated clips placed like footage — inside devices, frames, and masks, locked to the timeline | — |
 | 🎞️ **After Effects builds** | cartoon explainers built directly inside AE through the Higgsfield MCP bridge | — |
 
@@ -293,6 +293,8 @@ scripts/
   image-gen.py                   text → PNG through a measured model chain
   vo-pauses.html                 voice-over pause detection, no ffmpeg needed
   serve.py                       no-cache dev server (optional)
+  chip-centring.py               verify two-axis centring of text inside chips
+  kepala-ekspresi.py             generated head → happy/worried/shocked + blink variants
   ae/bridge/                     After Effects bridge helpers
 docs/gallery/                    README preview images
 ```

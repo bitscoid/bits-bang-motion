@@ -15,7 +15,9 @@ Usage:
     python3 scripts/tts-gemini.py --voice Puck --style "bright, playful"
     python3 scripts/tts-gemini.py --script vo/script.txt --out audio/vo.wav
 
-Needs GEMINI_API_KEY in the environment.
+Keys are read from /root/.hermes/keys/*.key + .env and rotate automatically
+(see the rotation logic below); check availability with
+`python3 /root/.hermes/keys/gemini_key.py`.
 """
 
 import argparse
@@ -140,6 +142,7 @@ def main():
     try:
         sys.path.insert(0, "/root/.hermes/keys")
         from gemini_key import keys as semua_kunci
+
         daftar = semua_kunci()
     except Exception:
         daftar = [key] if key else []
@@ -167,10 +170,25 @@ def main():
                 break
             err = json.dumps(resp["error"])[:400]
             print(f"  failed: {err}")
-            if "RESOURCE_EXHAUSTED" in err or "429" in err or '"code": 400' in err:
+            quota_style = any(
+                s in err for s in ("RESOURCE_EXHAUSTED", "429", "403")
+            ) or (
+                '"code": 400' in err
+                and any(
+                    s in err.lower()
+                    for s in (
+                        "quota",
+                        "rate limit",
+                        "rate_limit",
+                        "exhausted",
+                        "resource",
+                    )
+                )
+            )
+            if quota_style:
                 habis.add(k)  # kuota/kunci tidak layak: coba key berikutnya
                 continue
-            break  # error lain: ganti key tidak akan menolong
+            break  # error lain (mis. nama voice salah): ganti key tidak akan menolong; body di atas + work/tts-response.json
         if used_model:
             break
 

@@ -13,7 +13,7 @@ Dua gaya explainer yang paling sering dipakai:
 | Cocok untuk | sains/edukasi, ±75 dtk, 9:16 | berita/geopolitik, ±75 dtk, 9:16 |
 | Latar | kertas krem bertekstur + noda warna | hitam pekat + grain tipis |
 | Gambar | ilustrasi flat digenerate (GPT Image 2) lalu latar dihapus → cutout | foto asli berlisensi bebas (Wikimedia Commons, NASA, DVIDS) |
-| Teks | Bricolage Grotesque tebal + Caveat (tulisan tangan) | Barlow Condensed tebal + IBM Plex Mono (kicker) |
+| Teks | Bricolage Grotesque tebal + Caveat (tulisan tangan) | Barlow Condensed tebal + IBM Plex Mono (label sumber) |
 | Aksen | pill warna (oranye/teal/merah/mustard), coretan spidol | highlighter kuning, merah untuk peringatan, garis putus |
 | Suara | VO diikat ke timeline | tanpa VO — teks membawa cerita, beat 3–5 dtk untuk dibaca |
 
@@ -52,20 +52,8 @@ produk → 3; gerak/rute → 5; sains/edukasi berkarakter → 6; topik ringan �
 | VO (narasi) | **generate (Gemini TTS)** · rekam sendiri dikirim nanti · tanpa VO | tanpa VO, tapi naskahnya tetap ditulis |
 | Musik latar | **ya, dibuatkan** · kirim sendiri · tanpa musik | **ya, dibuatkan** bila ada VO atau teks yang harus dibaca |
 
-**VO dan musik adalah dua keputusan terpisah, bukan satu daftar.** Video
-bernarasi hampir selalu lebih baik dengan musik latar — itu yang membuatnya
-terasa selesai, bukan seperti rekaman presentasi. Jangan menawarkan
-"VO saja" lalu menganggap musik sudah tercakup; tanyakan musiknya, dan
-sarankan **ya** sebagai default saat ada VO.
-
-Kombinasi yang masuk akal:
-
-| VO | Musik | Hasil |
-|---|---|---|
-| generate / rekam | ya | **paling umum**: narasi + bed, musik ducking di bawah suara |
-| generate / rekam | tidak | wawancara atau demo tanpa musik; terasa kering tapi sah |
-| tanpa VO | ya | bumper, opener, mood piece — teks yang membawa cerita |
-| tanpa VO | tidak | slideshow senyap atau video yang akan diberi audio belakangan |
+**VO dan musik adalah dua keputusan terpisah**, bukan satu daftar. Aturan
+lengkap, kombinasi, dan default ada di `references/voiceover.md` §awal.
 
 **Pilihan VO "generate" hanya sah bila ada kunci Gemini.** Jangan cek satu
 variabel saja — kunci tersebar di tiga tempat dan dirotasi otomatis:
@@ -109,7 +97,7 @@ dikerjakan:
 | VO generate (Gemini TTS) | `scripts/tts-gemini.py` menulis `audio/voiceover.wav` dari `script.txt` | menyetujui naskah lebih dulu; kuota harian TTS |
 | VO rekam sendiri | alur sama, hanya lewat TTS; mulai dari `scripts/asr-words.py` | merekam dan mengirim berkas |
 | tanpa VO | tidak ada narasi; timing dari `CUES.dur` bila ada, selain itu `DUR0` | — |
-| musik dibuatkan | `scripts/make_music.py --brief "<suasana topik>"` menghasilkan bed sintetis generatif; brief menentukan skala, timbre, tempo | — |
+| musik dibuatkan | `scripts/make_music.py --duration 60 --out assets/music.wav --brief "<suasana topik>"` menghasilkan bed sintetis generatif; brief menentukan skala, timbre, tempo (`--duration` dan `--out` wajib) | — |
 | musik kirim sendiri | berkasnya di-levelling dan di-ducking seperti bed buatan sendiri | mengirim berkas dan memastikan hak pakainya |
 
 `make_music.py` adalah satu-satunya sumber musik bawaan: sintetis,
@@ -280,7 +268,7 @@ beruntun); CSS `.doc`, `.stampblk`, `.pnote`, `.grid`, `.cut.card`.
 ## Resep teknis
 
 **Panggung 9:16**: `#stage` 1080×1920, `fit()` sama seperti 16:9. Judul
-88–168 px, kicker mono 26 px, kredit foto 20 px kiri-bawah.
+88–168 px, kredit foto 20 px kiri-bawah.
 
 **Kalimat per kata** (`say/unsay`): tiap kata `<span class="wd">` (nowrap)
 masuk `yPercent 60→0, scaleY 1.3→1`, stagger 0.07–0.12, blur vertikal;
@@ -397,7 +385,7 @@ panggung 1080 px (sebelum safe-scale):
 | jenis teks | minimum |
 |---|---|
 | body copy / keterangan | 44 px |
-| label nama, kicker, tahun | 34 px (sub-label 32 px) |
+| label nama, tahun | 34 px (sub-label 32 px) |
 | kredit / sumber | 30 px, kontras cukup (opacity ≥ .6) |
 | anotasi tulisan tangan | 48 px |
 | judul | 100 px ke atas |
@@ -522,7 +510,7 @@ dan foto asli — bukan hitam-putih, bukan kartun.
   lalu latarnya dihapus.
 - **Tipografi campur** per beat: script (Caveat) untuk penghubung ("lihat
   bagaimana", "lalu…"), sans 900 untuk subjek, italic 900 untuk angka/klaim,
-  kicker mono-ish uppercase spasi lebar, body copy kecil abu-abu.
+  body copy kecil abu-abu.
   Masuk: script `scale .7→1 back.out`, bold dari kiri dengan blur horizontal,
   body per baris.
 - **Lingkaran putus-putus** di sekitar objek utama: `stroke-dasharray` tetap,

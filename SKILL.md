@@ -5,8 +5,8 @@ license: MIT
 metadata:
   author: BITS
   author_url: https://github.com/bitscoid
-  version: "1.19.0"
-  updated: "2026-09-14"
+  version: "1.19.1"
+  updated: "2026-12-07"
   homepage: https://github.com/bitscoid/bits-bang-motion
 ---
 
@@ -85,7 +85,8 @@ hukum di bawah. Sebelum menyerahkan, cek KODE, bukan perasaan:
    → itu slide deck. Adegan harus berganti karena DUNIA/KAMERA bergerak
    (kamera bergerak, whip ke sudut lain, push-through, latar berganti),
    bukan karena section di-fade. Pengecualian yang sah: **kartun panggung**
-   (`references/kartun-panggung.md`) memakai cut/geser 96 px antar panggung
+   (`references/kartun-panggung.md`) memakai cut/geser 96 px horizontal / 72 px
+   vertikal antar panggung
    — boleh, karena tiap panggung hidup penuh (≥10 benda beraksi), bukan
    gambar diam yang di-fade.
 2. Ada benang merah visual yang bertahan: satu subjek (aksi kontinu) ATAU
@@ -96,6 +97,12 @@ hukum di bawah. Sebelum menyerahkan, cek KODE, bukan perasaan:
    masuk bertahap per frasa (explainer.md "Satu adegan = 3–5 elemen").
 3. Per adegan hitung node teks: eyebrow/kicker + judul + body/kredit = 3
    tingkat → PPT. Maksimum dua: satu angka/kalimat besar + satu label dunia.
+   Kicker/eyebrow adegan ("01 — FITUR", "02 — DAPUR") DILARANG — nomor
+   langkah & judul step tidak boleh digambar di frame (CEO BITS 6 Des 2026,
+   hasil lebih profesional dan modern). Juga BUKAN nama kanal/kategori
+   (\"BITS Style\", \"Perawatan Baju\"): teks identitas dilarang di dalam frame
+   (CEO 30 Nov, aturan bits-video-produksi). Frame hanya berisi konten dunia
+   adegan.
    Dokumen/stempel/blok tanggal berisi ≤ 3 baris pendek dihitung objek,
    bukan tingkat teks.
 4. Ken Burns (scale 1.0→1.05 pada foto) sebagai satu-satunya gerak → PPT.
@@ -151,7 +158,7 @@ VO, yang berbeda hanya cara produksinya.
 | Intro / outro kanal | 5–12 dtk | nama kanal + tanda tangan gerak yang sama tiap episode | alur kerja di bawah |
 | Kinetic typography / lirik | 15–60 dtk | teks adalah subjek; split per kata/huruf; ritme mengikuti audio | `techniques.md` (split + blur berarah, pan 3D per kata) |
 | Title / lower third / bumper segmen | 2–6 dtk | elemen kecil di atas footage, masuk-keluar bersih, latar transparan | `techniques.md` |
-| Explainer / video penjelasan | 30–90 dtk | fakta bersumber, entitas tampil, sudut pandang berganti, lima gaya | `references/explainer.md` + starter per gaya |
+| Explainer / video penjelasan | 30–90 dtk | fakta bersumber, entitas tampil, sudut pandang berganti, enam gaya | `references/explainer.md` + starter per gaya |
 
 ## Explainer dan karakter: baca sebelum menentukan shot
 
@@ -393,10 +400,17 @@ bagian 1 dan 1b. Ringkasnya:
    style brief yang disetujui, jangan menyentuh kode.
 0c. **Bila ada VO atau musik, baca `references/voiceover.md` sebelum menulis
    kode.** Urutannya mengikat: naskah disetujui → TTS/rekaman →
-   `audio/voiceover.wav` → `scripts/asr-words.py` → `scripts/make-cues.mjs`
-   → timeline → bed musik → mix ber-ducking → MP4. Audio adalah jamnya;
-   naskah yang berubah setelah audio dibuat memindahkan setiap tween. Tanpa
-   kedua track, lewati langkah ini dan durasi tetap dari `DUR0`.
+   `audio/voiceover.wav` → `scripts/asr-words.py` → **cek ejaan vs `script.txt`** →
+   `scripts/make-cues.mjs` → timeline → bed musik → mix ber-ducking → MP4. Audio adalah jamnya;
+   naskah yang berubah setelah audio dibuat memindahkan setiap tween.
+   **Cek ejaan (wajib, kejadian nyata 2 Des):** ASR (whisper) sering salah
+   mengeja kata bahasa Indonesia (`kayin`→kain, `lab`→lap, `bila selap`→bilas
+   lap, `pisakan`→pisahkan, `lembab`→lembap, `putunjuk`→petunjuk,
+   `dipake`→dipakai). Setelah `asr-words.py`, bandingkan SETIAP kata di
+   `words.json` dengan token `script.txt`; perbaiki ejaan (`word`, `text`,
+   `text_display`) TANPA mengubah timing, baru jalankan `make-cues.mjs`.
+   Nol kata overlay boleh berbeda ejaan dari naskah. Tanpa kedua track,
+   lewati langkah ini dan durasi tetap dari `DUR0`.
 1. **Serap referensi & sumber brand.** Minta screenshot/potongan video
    referensi bila ada; petakan per shot (durasi, gerakan, jenis transisi,
    urutan atensi) — hanya RITMENYA, bukan kulitnya (Hukum #3). Warna, logo
@@ -439,9 +453,44 @@ bagian 1 dan 1b. Ringkasnya:
    (`scripts/serve.py`) hanya alat KERJA saat mengedit, bukan syarat
    menonton. Tanpa player di layar (lihat "Player"); sebutkan `?debug=1`
    untuk scrub. **Export MP4 hanya bila user memintanya**: `scripts/
-   export-frames.mjs` merender tiap frame (60 fps) ke PNG lalu ffmpeg
+   export-frames.mjs` merender tiap frame (fps mengikuti kebutuhan/orientasi —
+   contoh: 30 potret, 60 landscape) ke PNG lalu ffmpeg
    menggabungkannya — cara ini bebas frame drop, tapi mahal, jadi bukan
    langkah rutin dan bukan alat pengecekan.
+
+6c. **Mix VO + musik: jangan pakai label stream yang sama dua kali, dan
+   buktikan VO ada sebelum menyerahkan.** Jebakan label `[vo]` ganda (VO hilang
+   senyap dari mix) dan pola benarnya (`asplit=2`) ada di `references/techniques.md`
+   §10 "Jebakan".
+
+   Bukti wajib sebelum menyerahkan (dua-duanya, bukan salah satu):
+   - Korelasi VO vs mix: prosedur pengukurannya ada di `references/voiceover.md`
+     (cross-correlation 8 kHz mono terhadap `voiceover.wav`, puncak di `voDelay`,
+     corr > 0,99).
+   - ASR pada audio final TANPA `--script`. Skrip `asr-words.py` mengisi
+     `text_display` dari naskah saat `--script` diberikan, sehingga "100%
+     cocok" bisa berarti naskahnya hanya disalin, bukan diucapkan. Tanpa
+     `--script`, `segments[].text` adalah hasil dengar sungguhan.
+   - Musik bed jangan sampai hilang gara-gara ducking ekstrem: ukur RMS
+     intro (sebelum VO) dan saat ucapan; selisih sehat ±5–7 dB.
+
+6b. **Sebelum export: pastikan server menyajikan DIREKTORI PROYEK INI.** URL
+   `http://127.0.0.1:<port>/index.html` bisa saja dilayani server proyek LAIN
+   yang masih hidup dari sesi sebelumnya — exporter lalu memotret video orang
+   lain, mux audio proyek ini, dan hasilnya tampak wajar sampai frame
+   diperiksa. Cek wajib (satu perintah, dua bukti):
+
+```bash
+ss -tlnp | grep <port>            # pid pemilik port
+readlink /proc/<pid>/cwd          # HARUS = folder proyek ini
+```
+
+   Kalau beda: matikan server itu, jalankan `python3 -m http.server <port>`
+   dari folder proyek, lalu ulangi cek. Sesudah render, buktikan frame berasal
+   dari proyek ini — bandingkan satu frame dengan video lain memakai MAE
+   (`numpy.abs(a-b).mean()`, harus jauh di atas ~10) dan OCR teks besar;
+   kecocokan MAE <5 berarti frame proyek lain. Jangan percaya laporan worker
+   "render selesai" tanpa bukti ini.
 
 7. **Khusus explainer: naskah VO + ajakan merekam** — pesan penutup wajib
    memuat naskah VO lengkap dan meminta user merekam/generate lalu mengirim
@@ -564,14 +613,17 @@ ffmpeg -hide_banner -i output/<slug>.mp4 \
 - [ ] Font display ≠ font mockup UI; mockup memakai font produk aslinya
       (konsep klaim → cara → hasil: seluruh teks memakai font UI produk)
 - [ ] Nol pemakaian `Date.now()` / `Math.random()` di jalur render
+- [ ] MP4 final **< 15 MB** (encode ulang per `references/techniques.md` §10 — crf tertinggi
+      yang lolos 15 MB dengan grain masih terlihat, mulai crf 12; audio `-c:a copy`;
+      `# CATATAN ENCODE` di publish.txt; nama file tetap)
 - [ ] Sudah dipotret di detik kunci (snap.mjs / ?debug=1) dan dilihat dengan
       mata — bukan render penuh; MP4 hanya bila diminta
 - [ ] Ada suara? Halaman menahan di frame awal bila autoplay diblokir dan mulai
       bersama suara pada gestur pertama — tidak pernah mulai tanpa suara; tanpa
       file peluncur (`.cmd`/`.bat`)
 - [ ] Explainer kolase: kamera punya koreografi (close-up → meluncur → zoom
-      out), bukan hanya elemen in/out — lihat explainer.md "Kamera explainer".
-      Kartun panggung: tidak ada frame dengan zoom < 1,08; kamera hanya
+      out), bukan hanya elemen in/out — lihat explainer.md "Resep kamera
+      kolase: close-up → meluncur → zoom out". Kartun panggung: tidak ada frame dengan zoom < 1,08; kamera hanya
       bergerak di dalam panggung; antar panggung cut atau geser 96/72 px
 - [ ] Kartun panggung: sendi diputar lewat proxy transform manual (tidak ada
       `transformOrigin`/`rotation` GSAP pada sendi, tidak ada tween `x/y`
@@ -608,6 +660,7 @@ ffmpeg -hide_banner -i output/<slug>.mp4 \
 - [ ] Angka yang berubah tiap frame (jam, counter) memakai
       `font-variant-numeric:tabular-nums` + `min-width` supaya wadahnya
       tidak berubah lebar
+- [ ] Ejaan `words.json`/`cues.js` = `script.txt` — nol kata hasil ASR salah eja; timing tak berubah
 - [ ] Bersih-bersih mengikuti alur kerja #8: hanya kategori "hasil antara"
       yang dibuang tanpa bertanya; `voiceover.wav`, `words.json`, `cues.js`,
       `script.txt`, `index.html`, MP4, alat ukur, dan `verify.png` tetap ada;
@@ -615,15 +668,7 @@ ffmpeg -hide_banner -i output/<slug>.mp4 \
 
 ## Jebakan yang sudah memakan korban
 
-Detail dan perbaikannya di `references/techniques.md` bagian "Jebakan":
-bloom threshold rendah → layar putih; nebula additive → menumpuk lewat bloom;
-selector CSS lebih spesifik mengalahkan state awal `opacity:0` → elemen
-muncul mendahului animasinya; module JS di-cache browser → edit "tidak
-ngefek" (pakai server `Cache-Control: no-store`); objek 3D pipih diputar
-penuh di sumbu Y → jadi sebatang garis (goyangkan, jangan putar penuh);
-kotak filter SVG default memotong ekor blur (lebarkan `x/y/width/height`);
-teks chip/badge digeser dengan angka tetap (mis. `y + ukuran * 0.34` di PIL)
-→ selalu melorot, ukur dari tinta huruf dan tengahkan dua arah.
+Jebakan lengkap (termasuk yang memakan korban) ada di `references/techniques.md` §10 "Jebakan" — baca sebelum render.
 
 ## After Effects — langsung lewat bridge Higgsfield
 
@@ -645,11 +690,12 @@ dan buat layer dari belakang ke depan. Build 10 panggung ≈ 1 jam, 0 kredit.
 | `references/kartun-panggung.md` | KARTUN PANGGUNG: satu panggung per adegan, kamera ≥1,08, cut/geser 96 px, rig sendi + transform manual, kepala raster + ekspresi lokal, nol caption, palet flat |
 | `assets/starter-explainer-panggung.html` | EXPLAINER kartun panggung: sistem panggung + kamera per panggung, `J()` sendi, `character()` (kepala vektor atau raster), whoosh 96 px, contoh dua panggung |
 | `scripts/kepala-ekspresi.py` | kepala hasil generate → varian senang/cemas/kaget + kedip, dibuat lokal (deteksi pupil & mulut) |
+| `scripts/chip-centring.py` | verifikasi tengah-dua-arah teks di chip/badge dari piksel bingkai jadi (auto deteksi warna dasar, keluar kode 1 bila meleset) |
 | `references/ae-bridge-higgsfield.md` | BRIDGE: membangun kartun panggung langsung di AE lewat MCP Higgsfield — batas bridge, jebakan (null 960,540; parent ke CAM berkeyframe; reorder rusak), arsitektur CAM per panggung, rig native, relay contact sheet, penyerahan |
 | `scripts/ae/bridge/aset-svg.py`, `svg2png.cjs`, `rig-tokoh.py` | BRIDGE: aset ilustrasi dari kode → SVG + manifest → PNG 2× (puppeteer); generator ±90 op `ae_batch` untuk satu karakter bersendi |
 | `references/anti-ppt.md` | sebelum mendesain adegan |
 | `references/opener-konsep.md` | OPENER/PROMO sebelum rundown: tiga kandidat konsep, menu 19 konsep (termasuk estafet benda, pamer sistem brand, klaim → cara → hasil, ekosistem UI hidup, pop flat berfoto, menembus bentuk bergradien, dan tur produk berselang klaim, semuanya diturunkan dari layanan/aset/produk brand), panduan layout-warna-ritme, panduan animasi UI untuk app/SaaS, panduan foto dalam opener (input user / generate via MCP), menu fitur, pembuka, penutup, transisi tanpa cut yang dibawa objek, sidik jari struktur — mencegah kerangka template |
-| `references/explainer.md` | bila yang diminta explainer/video penjelasan (kartun+VO, jurnalisme visual foto, katalog putih, sketsa vintage, atau aksi kontinu; default 16:9, 9:16 hanya bila diminta) |
+| `references/explainer.md` | bila yang diminta explainer/video penjelasan (kartun+VO, jurnalisme visual foto, katalog putih, sketsa vintage, aksi kontinu, atau kartun panggung = gaya 6; default 16:9, 9:16 hanya bila diminta) |
 | `references/architecture.md` | saat scaffold / butuh alasan di balik struktur |
 | `references/techniques.md` | saat membangun adegan & efek (termasuk ukuran shot §3b, grainy gradient §7d, menu gaya render objek §7e, dan video sebagai layer footage §9b) |
 | `references/roadmap.md` | saat mengembangkan skill ini lebih lanjut |
