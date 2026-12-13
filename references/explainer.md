@@ -386,16 +386,20 @@ apalagi di ponsel. Video 9:16 ditonton di layar ±6 inci,
 dan safe-area scale 0,78 memperkecil semuanya lagi. Ukuran MINIMUM pada
 panggung 1080 px (sebelum safe-scale):
 
+Minimum diukur dari **cap height**, bukan ukuran font: 2,5% dari sisi pendek
+(27 px cap pada 1080) untuk teks pendukung, 4% (43 px cap) untuk teks utama.
+Angka px di bawah adalah contoh pada capRatio 0,72:
+
 | jenis teks | minimum |
 |---|---|
 | body copy / keterangan | 44 px |
-| label nama, tahun | 34 px (sub-label 32 px) |
-| kredit / sumber | 30 px, kontras cukup (opacity ≥ .6) |
+| label nama, tahun | 38 px (sub-label 38 px) |
+| kredit / sumber | 38 px, kontras cukup (opacity ≥ .6) |
 | anotasi tulisan tangan | 48 px |
 | judul | 100 px ke atas |
 
 Kalau memakai safe-scale, kalikan 1/0,78 dulu. Tidak ada teks di bawah
-30 px, titik. Kalau ada informasi yang "tidak muat", pecah ke adegan lain
+38 px, titik. Kalau ada informasi yang "tidak muat", pecah ke adegan lain
 atau buang — bukan dikecilkan.
 
 ## Variasi, bukan pola tetap

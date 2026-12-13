@@ -657,8 +657,8 @@ ffmpeg -hide_banner -i output/<slug>.mp4 \
       sudut yang sama; tiap fakta dapat instrumennya (speedometer, peta,
       profil ketinggian, balapan peta, interior, tampak depan) — lihat
       explainer.md "Sudut pandang WAJIB berganti"; kamera bernapas
-- [ ] Tidak ada teks di bawah 30 px pada panggung 1080 (body ≥ 44, label ≥ 34,
-      kredit ≥ 30) — ditonton di HP; teks hantu & anotasi bervariasi, bukan
+- [ ] Tidak ada teks di bawah 38 px pada panggung 1080 (body ≥ 44, label ≥ 38,
+      kredit ≥ 38; ambang = 2,5% cap height dari sisi pendek) — ditonton di HP; teks hantu & anotasi bervariasi, bukan
       selalu outline / lingkaran putus-putus
 - [ ] Explainer: tiap orang/perusahaan/tempat/produk yang DISEBUT tampil
       fotonya di adegan itu (lihat explainer.md → "Entitas yang disebut")

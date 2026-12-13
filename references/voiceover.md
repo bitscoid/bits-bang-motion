@@ -293,7 +293,7 @@ The camera rig centres on `W/2, H/2`. In the starters that is written as
 targets — must move too, or the composition hangs off-frame.
 
 Text size does **not** scale down with the stage. Follow
-`references/explainer.md` §"Keterbacaan di ponsel": body 44 px, label 34 px,
+`references/explainer.md` §"Keterbacaan di ponsel": body 44 px, label 38 px,
 headline ≥100 px on the 1080-wide side. A 9:16 build keeps the landscape
 sizes; they are measured against the short side, not the long one.
 
