@@ -22,7 +22,7 @@ soal CARA membangunnya lewat bridge.
 
 Jebakan bridge yang paling sering terjadi:
 
-1. **Null baru lahir di (960,540).** `add_null_layer` lalu langsung di-parent-kan →
+1. **Null baru lahir di titik tengah comp** (`(960,540)` pada 16:9, `(540,960)` pada 9:16). `add_null_layer` lalu langsung di-parent-kan →
    semua anak yang belum berkeyframe melompat −960,−540. Segera `modify_layer`
    anchorPoint `[0,0]` + position `[0,0]` pada null itu SEBELUM parenting apa pun.
 2. **Parenting ke CAM yang sudah berkeyframe** membakar transform CAM ke anak: posisi
@@ -42,7 +42,7 @@ Jebakan bridge yang paling sering terjadi:
 ## Arsitektur yang terbukti
 
 ```
-# <judul>                     comp master 1920×1080 30fps, durasi = VO
+# <judul>                     comp master = rasio proyek (bawaan BITS 9:16 1080×1920) 30fps, durasi = VO
 ├─ VO (wav)                   detik 0
 └─ > P01 … > P10              layer precomp, ip/op dari jeda VO, st = ip (lokal mulai 0)
      ### P01 <nama panggung>  precomp, durasi = segmen + 0,6 dtk (P04 +8 dtk bila dipakai ulang sebagai penutup)
@@ -54,7 +54,7 @@ Jebakan bridge yang paling sering terjadi:
 ```
 
 **Kamera = null CAM.** Untuk melihat titik (x,y) pada zoom z:
-`CAM.Position = [960 − x·z, 540 − y·z]`, `CAM.Scale = [100z, 100z]`. Keyframe dengan
+`CAM.Position = [W/2 − x·z, H/2 − y·z]`, `CAM.Scale = [100z, 100z]` (W,H = ukuran comp master). Keyframe dengan
 `influence` 50–75 untuk ease. Zoom tidak pernah < 1,08 (Hukum 1 kartun panggung).
 
 **Comp dipakai ulang sebagai panggung lain** (penutup memakai panggung api unggun):
@@ -63,7 +63,7 @@ penutup ditaruh di waktu lokal itu (contoh: 13 dtk), dipisah dari adegan pertama
 keyframe hold ganda (12,93 → 12,967) supaya tidak ada interpolasi antar adegan.
 
 **Aksen geser 96 px** (satu kali, pergantian zaman): keyframe Position layer precomp di
-master — P08 960→864 (0,3 dtk, influence 70→10), P09 1056→960 (0,4 dtk, influence 10→80);
+master pada sumbu X — P08 `W/2 → W/2−96` (0,3 dtk, influence 70→10), P09 `W/2+96 → W/2` (0,4 dtk, influence 10→80) — contoh 16:9: 960→864 lalu 1056→960;
 tambah Scale 100→111 dan 111→100 di waktu yang sama supaya tepi comp tidak terbuka.
 
 ## Alur kerja

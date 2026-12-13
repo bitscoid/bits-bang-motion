@@ -101,7 +101,7 @@ dikerjakan:
 | VO generate (Gemini TTS) | `scripts/tts-gemini.py` menulis `audio/voiceover.wav` dari `script.txt` | menyetujui naskah lebih dulu; kuota harian TTS |
 | VO rekam sendiri | alur sama, hanya lewat TTS; mulai dari `scripts/asr-words.py` | merekam dan mengirim berkas |
 | tanpa VO | tidak ada narasi; timing dari `CUES.dur` bila ada, selain itu `DUR0` | — |
-| musik dibuatkan | `scripts/make_music.py --duration 60 --out assets/music.wav --brief "<suasana topik>"` menghasilkan bed sintetis generatif; brief menentukan skala, timbre, tempo (`--duration` dan `--out` wajib) | — |
+| musik dibuatkan | `scripts/make_music.py --duration 60 --out audio/music.wav --brief "<suasana topik>"` menghasilkan bed sintetis generatif; brief menentukan skala, timbre, tempo (`--duration` dan `--out` wajib) | — |
 | musik kirim sendiri | berkasnya di-levelling dan di-ducking seperti bed buatan sendiri | mengirim berkas dan memastikan hak pakainya |
 
 `make_music.py` adalah satu-satunya sumber musik bawaan: sintetis,

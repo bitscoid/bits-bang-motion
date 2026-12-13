@@ -35,6 +35,8 @@ Setiap proyek mengikuti `/root/BITS/company/workflows/struktur-proyek-video.md`.
   qc/                        skrip pemeriksa
 ```
 
+Aturan bentuk lengkap ada di `/root/.hermes/skills/devops/bits-video-produksi/references/aturan-bersama.md` §1–3; angka di skill ini ringkasannya, dan berkas itu yang menang bila berbeda.
+
 `output/` satu-satunya tempat film jadi berada. Penjadwal tayang, penghitung video, dan pemeriksa
 kelengkapan tidak membaca tempat lain. Nama berkas berbahasa Inggris huruf kecil: `voiceover.wav`,
 `script.txt`.
@@ -520,8 +522,9 @@ ffmpeg -hide_banner -i output/<slug>.mp4 \
      itu satu-satunya berkas yang mungkin diedit tangan.
 
    Panjang caption, jumlah tag, dan panjang hook mengikuti
-   `references/publish.md` (30–45 kata, 5–8 tag) — itu syarat bentuk, bukan
-   saran. Aturan lengkap + alasan tiap angka ada di sana.
+   `references/publish.md` (template + angka) dan
+   `/root/.hermes/skills/devops/bits-video-produksi/references/aturan-bersama.md`
+   §5–6 (aturan normatif + alasan tiap angka) — itu syarat bentuk, bukan saran.
 
 8. **Bersih-bersih hanya menyentuh yang TIDAK dipakai revisi.** Revisi hampir
    selalu datang setelah penyerahan, jadi default-nya: simpan. Buang hanya
