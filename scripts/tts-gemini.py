@@ -173,7 +173,8 @@ def main():
             quota_style = any(
                 s in err for s in ("RESOURCE_EXHAUSTED", "429", "403")
             ) or (
-                '"code": 400' in err
+                '"code": 400'
+                in err
                 and any(
                     s in err.lower()
                     for s in (
@@ -185,7 +186,12 @@ def main():
                     )
                 )
             )
-            if quota_style:
+            # Kunci invalid bukan error model: kunci berikutnya justru obatnya
+            # (sebagian kunci di /root/.hermes/keys memang sudah mati).
+            key_invalid = (
+                "API_KEY_INVALID" in err or "api key not valid" in err.lower()
+            )
+            if quota_style or key_invalid:
                 habis.add(k)  # kuota/kunci tidak layak: coba key berikutnya
                 continue
             break  # error lain (mis. nama voice salah): ganti key tidak akan menolong; body di atas + work/tts-response.json
