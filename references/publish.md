@@ -34,7 +34,7 @@ supaya file bisa diurutkan dan diparse:
 ```
 # PROYEK : <slug>
 # VIDEO  : <slug>/output/<slug>.mp4
-# CHANNEL: BITS Style | BITS Tech | BITS Living
+# CHANNEL: BITS Living   ← SATU kanal per proyek; pilih BITS Style / BITS Tech / BITS Living. Jangan pernah menulis menu tiga kanal: buffer-otomatis.py mencocokkan baris ini apa adanya, menu = video tidak pernah masuk gudang
 # DURASI : <detik, satu desimal>
 # JUDUL  : <judul post TikTok, maks 90 karakter, tanpa tanda kutip>
 # STATUS : PERLU-REVIEW   ← enum sah: SIAP | PERLU-REVIEW | BELUM-ADA-VIDEO; hanya "SIAP" persis + penanda "disetujui CEO" di # UPDATE yang masuk Buffer. Worker menulis PERLU-REVIEW; definisi normatif: /root/BITS/company/workflows/alur-video-end-to-end.md §2

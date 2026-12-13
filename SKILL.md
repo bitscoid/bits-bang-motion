@@ -1,6 +1,6 @@
 ---
 name: bits-bang-motion
-description: Membangun motion graphic sinematik di browser (promo video, opener, intro, bumper, kinetic typography, explainer/video penjelasan bergambar 16:9 atau 9:16) memakai HTML + CSS + GSAP (+ Three.js bila perlu), dengan hasil yang bergerak seperti video sungguhan — bukan slide presentasi. Gunakan skill ini setiap kali user meminta "video promo", "opener", "intro animasi", "motion graphic", "bumper", "kinetic typography", "animasi teks sinematik", "explainer", "video penjelasan" (jurnalisme visual, kartun edukasi, kolase), atau menunjukkan referensi video promosi/explainer dan ingin dibuatkan versi web-nya — bahkan bila mereka tidak menyebut kata "motion graphic" secara eksplisit. Juga gunakan bila user mengeluh hasil animasi web "seperti PPT/presentasi" dan ingin lebih sinematik, atau ingin merender animasi web menjadi file video MP4, atau ingin explainer kartun/animasi dibangun LANGSUNG di After Effects lewat bridge/MCP Higgsfield.
+description: Membangun motion graphic sinematik di browser (promo video, opener, intro, bumper, kinetic typography, explainer/video penjelasan bergambar 9:16 atau 16:9) memakai HTML + CSS + GSAP (+ Three.js bila perlu), dengan hasil yang bergerak seperti video sungguhan — bukan slide presentasi. Setiap produksi menyerahkan MP4 di `output/<slug>.mp4` (30 fps, < 15 MB) plus `output/publish.txt`; `index.html` diserahkan sebagai sumber yang bisa dibuka. Gunakan skill ini setiap kali user meminta "video promo", "opener", "intro animasi", "motion graphic", "bumper", "kinetic typography", "animasi teks sinematik", "explainer", "video penjelasan" (jurnalisme visual, kartun edukasi, kolase), atau menunjukkan referensi video promosi/explainer dan ingin dibuatkan versi web-nya — bahkan bila mereka tidak menyebut kata "motion graphic" secara eksplisit. Juga gunakan bila user mengeluh hasil animasi web "seperti PPT/presentasi" dan ingin lebih sinematik, atau ingin merender animasi web menjadi file video MP4, atau ingin explainer kartun/animasi dibangun LANGSUNG di After Effects lewat bridge/MCP Higgsfield.
 license: MIT
 metadata:
   author: BITS
@@ -41,28 +41,29 @@ kelengkapan tidak membaca tempat lain. Nama berkas berbahasa Inggris huruf kecil
 
 ## Prasyarat — hanya browser
 
-Deliverable (`index.html`) hanya butuh browser modern + internet untuk CDN
-(GSAP, font). Python dan Node **opsional**, dipakai hanya untuk alat kerja:
-`scripts/serve.py` (server no-cache, cuma perlu bila memakai module lokal),
-puppeteer (snapshot/verifikasi otomatis, `scripts/export-frames.mjs` → MP4).
-Kalau user tidak punya keduanya: (1) tetap bangun satu-berkas, buka lewat
-klik dua kali; (2) verifikasi visual lewat `?debug=1` (panel scrub) dan
-screenshot manual per detik kunci; (3) MP4 lewat rekam layar (OBS / rekam
-tab browser) — jelaskan bahwa hasil rekam layar bisa drop frame, dan render
-frame-by-frame butuh Node. Jangan pernah membuat deliverable yang butuh
-`npm install` untuk DITONTON.
+Deliverable wajib: **MP4** di `output/<slug>.mp4` (30 fps, < 15 MB) plus
+`output/publish.txt`. `index.html` tetap diserahkan sebagai sumber yang bisa
+dibuka — untuk menonton, men-scrub, dan merevisi, bukan sebagai hasil akhir.
+Karena MP4 wajib, Node + puppeteer + ffmpeg **juga wajib**, bukan opsional:
+`scripts/export-frames.mjs` merender frame, ffmpeg menggabungkan dan memux
+audio. Kalau salah satunya tidak ada, itu blocker: minta user memasangnya
+(`winget install Gyan.FFmpeg` / `brew install ffmpeg`, lalu `npm i` untuk
+puppeteer) — jangan menyerahkan rekam layar sebagai MP4 final, karena bisa
+drop frame. `index.html` tetap harus bisa ditonton tanpa `npm install`.
 
-**ffmpeg juga opsional.** Cek dulu (`ffmpeg -version`); bila tidak ada:
+**ffmpeg wajib karena MP4 wajib.** Cek dulu (`ffmpeg -version`); bila tidak ada,
+pasang dulu — tanpa ffmpeg tidak ada deliverable. Alat kerja lain tetap punya
+jalur tanpa ffmpeg:
 
 | Kebutuhan | Dengan ffmpeg | Tanpa ffmpeg |
 |---|---|---|
 | Sinkron VO (batas kalimat/paragraf) | `silencedetect` | `scripts/vo-pauses.html` — buka di browser, pilih audio, salin `SEG`/`PARA`; hasilnya sama persis (Web Audio, tanpa instal) |
 | Durasi/format audio | `ffprobe` | angka `DUR` dari vo-pauses.html; browser memutar wav/mp3/m4a/ogg langsung |
-| Export MP4 | gabung PNG dari export-frames.mjs | tidak ada MP4 — tawarkan instal satu perintah (`winget install Gyan.FFmpeg` / `brew install ffmpeg`) atau rekam layar |
+| Export MP4 | **wajib**: gabung PNG dari `export-frames.mjs`, mux audio, encode < 15 MB | tidak ada MP4 → blocker; minta user memasang ffmpeg (`winget install Gyan.FFmpeg` / `brew install ffmpeg`) |
 | Mempelajari video referensi (ekstrak frame) | `fps=` + `tile=` | minta user mengirim screenshot di detik kunci, atau buka videonya di browser dan potret pada detik tertentu |
 
-Tanpa ffmpeg alur explainer tetap lengkap sampai sinkron VO; hanya MP4 yang
-butuh instalasi.
+Tanpa ffmpeg alur kerja tetap bisa berjalan sampai sinkron VO; yang berhenti
+hanya penyerahan.
 
 ## Player — tidak ada, autoplay, loop
 
@@ -224,8 +225,10 @@ gagal: opener adalah wajah produk, dan dua produk tidak boleh berwajah sama.
    - palet: satu warna utama DARI brand/tema (logo, ikon aplikasi, situs,
      kemasan), satu warna latar, satu aksen — sebutkan hex DAN sumber tiap
      warna; warna yang bukan dari brand ditulis "turunan: alasan";
-   - font display yang punya karakter sesuai perasaan itu (bukan
-     Poppins/Inter/Roboto/Montserrat/Arial) + font pendamping; pengecualian:
+   - font display yang punya karakter sesuai perasaan itu + font pendamping:
+     mulai dari delapan register di `references/type-presets.md`; bila tidak ada
+     yang cocok, pilih keluarga lain dan sebutkan alasannya. Tidak ada daftar
+     font terlarang. Pengecualian:
      konsep klaim → cara → hasil memakai font UI produk sendiri
      (`references/opener-konsep.md`);
    - **font selalu diunduh dari Google Fonts ke `assets/fonts/` proyek.** Tidak ada
@@ -280,7 +283,7 @@ gagal: opener adalah wajah produk, dan dua produk tidak boleh berwajah sama.
    tetap template.
    Jangan membuka folder proyek lama untuk "contoh" — yang boleh diwarisi
    hanya aturan di skill ini.
-5. **Latar tidak default gelap.** Tanpa aturan ini semua opener cenderung
+5. **Latar mengikuti tema — gelap bukan bawaan (default, bukan syarat).** Tanpa arahan ini semua opener cenderung
    keluar gelap dengan nebula karena starter dan contoh-contohnya gelap. Latar mengikuti
    tema: gradien terang, warna lembut, blok warna, kertas, foto, atau gelap
    — tabel "Arah gaya" punya sepuluh pilihan dan sebagian besar tidak gelap.
@@ -445,18 +448,16 @@ bagian 1 dan 1b. Ringkasnya:
    JANGAN merender semua frame untuk mengecek — itu ribuan gambar dan bukan
    verifikasi; render penuh hanya untuk export MP4 (langkah 6) bila user
    memintanya. Tanpa Node: buka `?debug=1`, scrub manual, screenshot.
-6. **Serahkan sebagai SATU `index.html` yang bisa diklik dua kali.** Output
-   akhir tidak boleh butuh server/Node: CSS dan JS ditulis INLINE di dalam
-   berkas (module lokal `<script type="module" src="…">` diblokir CORS saat
-   dibuka lewat `file://`, module inline tidak), library dari CDN, aset
-   (ikon/gambar) relatif di folder yang sama. Server no-cache
-   (`scripts/serve.py`) hanya alat KERJA saat mengedit, bukan syarat
-   menonton. Tanpa player di layar (lihat "Player"); sebutkan `?debug=1`
-   untuk scrub. **Export MP4 hanya bila user memintanya**: `scripts/
-   export-frames.mjs` merender tiap frame (fps mengikuti kebutuhan/orientasi —
-   contoh: 30 potret, 60 landscape) ke PNG lalu ffmpeg
-   menggabungkannya — cara ini bebas frame drop, tapi mahal, jadi bukan
-   langkah rutin dan bukan alat pengecekan.
+6. **Serahkan MP4, dan `index.html` sebagai sumbernya.** Yang ditonton adalah
+   `output/<slug>.mp4` (30 fps, H.264 + AAC, < 15 MB): `scripts/
+   export-frames.mjs` merender tiap frame ke PNG lalu ffmpeg
+   menggabungkannya dan memux audio — bebas frame drop. `index.html` tetap
+   satu berkas yang bisa diklik dua kali: CSS dan JS INLINE (module lokal
+   `<script type="module" src="…">` diblokir CORS saat `file://`), library
+   dari CDN, aset (ikon/gambar) relatif di folder yang sama, tanpa server/Node
+   untuk DITONTON. Server no-cache (`scripts/serve.py`) hanya alat KERJA.
+   Tanpa player di layar (lihat "Player"); sebutkan `?debug=1` untuk scrub.
+   MP4 penuh bukan alat pengecekan — potret detik kunci dengan `snap.mjs`.
 
 6c. **Mix VO + musik: jangan pakai label stream yang sama dua kali, dan
    buktikan VO ada sebelum menyerahkan.** Jebakan label `[vo]` ganda (VO hilang
@@ -518,8 +519,9 @@ ffmpeg -hide_banner -i output/<slug>.mp4 \
    - **Jangan menimpa `publish.txt` yang sudah ada** tanpa membacanya dulu;
      itu satu-satunya berkas yang mungkin diedit tangan.
 
-   Panjang caption, jumlah tag, dan panjang hook adalah **petunjuk, bukan
-   syarat**. Aturan lengkap + alasan tiap angka: `references/publish.md`.
+   Panjang caption, jumlah tag, dan panjang hook mengikuti
+   `references/publish.md` (30–45 kata, 5–8 tag) — itu syarat bentuk, bukan
+   saran. Aturan lengkap + alasan tiap angka ada di sana.
 
 8. **Bersih-bersih hanya menyentuh yang TIDAK dipakai revisi.** Revisi hampir
    selalu datang setelah penyerahan, jadi default-nya: simpan. Buang hanya
@@ -604,8 +606,7 @@ ffmpeg -hide_banner -i output/<slug>.mp4 \
       tengah MENDATAR DAN TEGAK, satu baris — diukur dari piksel bingkai jadi
       (titik tengah tinta vs bingkai ≤ 2 px, sisa atas/bawah sama), bukan dikira
 - [ ] Motion blur berarah pada semua teks masuk/keluar
-- [ ] Latar lahir dari tema (tidak otomatis gelap; terang bisa gradien,
-      warna lembut, blok warna, kertas), punya kedalaman (bukan satu warna
+- [ ] Latar punya kedalaman (bukan satu warna
       flat), TIDAK lebih ramai daripada subjek; pergantian latar diputuskan
       per segmen di style brief dan, bila ada, terjadi di balik wipe/cut
 - [ ] Glow dipakai pada objek (tile, bar, ikon dekor) — judul teks BERSIH
@@ -613,11 +614,13 @@ ffmpeg -hide_banner -i output/<slug>.mp4 \
 - [ ] Font display ≠ font mockup UI; mockup memakai font produk aslinya
       (konsep klaim → cara → hasil: seluruh teks memakai font UI produk)
 - [ ] Nol pemakaian `Date.now()` / `Math.random()` di jalur render
-- [ ] MP4 final **< 15 MB** (encode ulang per `references/techniques.md` §10 — crf tertinggi
-      yang lolos 15 MB dengan grain masih terlihat, mulai crf 12; audio `-c:a copy`;
-      `# CATATAN ENCODE` di publish.txt; nama file tetap)
+- [ ] MP4 ada di `output/<slug>.mp4`, 30 fps, dan **< 15 MB** (encode ulang
+      `libx264 -crf 24 -preset slow -maxrate 2.3M -bufsize 4.6M -pix_fmt yuv420p
+      -c:a copy -movflags +faststart` — encode ke berkas sementara lalu `mv`
+      menimpa nama final; audio disalin utuh; `# CATATAN ENCODE` di publish.txt)
+- [ ] `output/publish.txt` ada, header 7 baris, `# CHANNEL` satu kanal
 - [ ] Sudah dipotret di detik kunci (snap.mjs / ?debug=1) dan dilihat dengan
-      mata — bukan render penuh; MP4 hanya bila diminta
+      mata; potret itu alat cek — MP4 penuh tetap wajib diserahkan
 - [ ] Ada suara? Halaman menahan di frame awal bila autoplay diblokir dan mulai
       bersama suara pada gestur pertama — tidak pernah mulai tanpa suara; tanpa
       file peluncur (`.cmd`/`.bat`)
@@ -640,7 +643,8 @@ ffmpeg -hide_banner -i output/<slug>.mp4 \
 - [ ] Explainer: gaya, rasio, durasi, dan suara sudah ditanya dalam SATU
       pertanyaan (kecuali yang sudah disebut user) sebelum menulis kode;
       durasi mengikuti brief/VO; jumlah adegan mengikuti konteks, bukan durasi ÷ 6
-- [ ] Rasio default 16:9 / mengikuti layar; 9:16 hanya bila diminta. Tanpa
+- [ ] Rasio default **9:16 1080×1920**; 16:9 hanya bila user menyebutnya
+      (YouTube/layar). Tanpa
       subtitle/caption kecuali diminta. Tata letak referensi (panel, subtitle)
       tidak disalin — hanya prinsipnya
 - [ ] Explainer topik aksi/kecepatan: satu subjek hadir dari awal sampai
@@ -672,7 +676,7 @@ Jebakan lengkap (termasuk yang memakan korban) ada di `references/techniques.md`
 
 Jebakan tambahan produksi 7 Des 2026 (motor-aki; cek KODE, bukan model/kunci):
 
-1. **Kunci TTS invalid = rotasi, bukan stop.** Salinan `tts-gemini.py` proyek lama menghentikan loop saat `API_KEY_INVALID` (dianggap error non-kuota). Di keypool BITS sebagian kunci memang invalid: tambahkan `"API_KEY_INVALID", "API key not valid"` ke daftar `quota_style` agar rotasi lanjut. Uji dulu `uji-kunci-tts.py` sebelum menyimpulkan TTS mati.
+1. **`API_KEY_INVALID`: rotasi bila keypool, BLOCK bila kunci tunggal.** Salinan `tts-gemini.py` proyek lama menghentikan loop saat `API_KEY_INVALID` (dianggap error non-kuota). Di keypool BITS sebagian kunci memang invalid (pernah mati mendadak 27 Nov), jadi tambahkan `"API_KEY_INVALID", "API key not valid"` ke daftar `quota_style` agar rotasi lanjut. Tapi bila hanya ada SATU kunci (`/root/.hermes/.env`), rotasi tidak punya tujuan: `400 API_KEY_INVALID` = kunci di-disable server-side → **BLOCK dan lapor**, jangan fallback TTS lain. Uji `uji-kunci-tts.py` sebelum menyimpulkan TTS mati.
 2. **Tween x/y absolut merusak grup SVG ber-attr translate.** `tl.fromTo(g,{y:-90},{y:0})` pada `<g transform="translate(540 1080)">` MENIMPA matriksnya (computed ty=0; objek lompat ke atas layar). Bentuk aman masuk/keluar: relatif `y:'-=90'` → `y:'+=90'`. Deteksi: bandingkan `getComputedStyle(g).transform` vs `getAttribute('transform')` via inspector puppeteer.
 3. **SVG tanpa width/height ter-crop di layout potret.** Hanya `viewBox`: konten digambar seolah 1080x1080 — semua di bawah y>1080 hilang. Selalu tulis `width="1080" height="1920"` eksplisit.
 4. **Elemen anak di anim[] butuh set opacity eksplisit.** Sub-grup yang ikut `anim.forEach(set opacity 0)` (barFill, jarum, klempen, lampu, fill) tetap opacity 0 walau adegan induknya `tl.set(scene,{opacity:1})`. Tiap anak butuh `tl.set(el,{opacity:1},t)` sendiri — atau keluarkan dari anim[]. Gejala: "adegan kosong padahal kodenya ada".
@@ -704,8 +708,9 @@ dan buat layer dari belakang ke depan. Build 10 panggung ≈ 1 jam, 0 kredit.
 | `references/ae-bridge-higgsfield.md` | BRIDGE: membangun kartun panggung langsung di AE lewat MCP Higgsfield — batas bridge, jebakan (null 960,540; parent ke CAM berkeyframe; reorder rusak), arsitektur CAM per panggung, rig native, relay contact sheet, penyerahan |
 | `scripts/ae/bridge/aset-svg.py`, `svg2png.cjs`, `rig-tokoh.py` | BRIDGE: aset ilustrasi dari kode → SVG + manifest → PNG 2× (puppeteer); generator ±90 op `ae_batch` untuk satu karakter bersendi |
 | `references/anti-ppt.md` | sebelum mendesain adegan |
+| `references/type-presets.md` | delapan register tipografi (display + meta + accent + capRatio) — titik awal, bukan katalog terkunci |
 | `references/opener-konsep.md` | OPENER/PROMO sebelum rundown: tiga kandidat konsep, menu 19 konsep (termasuk estafet benda, pamer sistem brand, klaim → cara → hasil, ekosistem UI hidup, pop flat berfoto, menembus bentuk bergradien, dan tur produk berselang klaim, semuanya diturunkan dari layanan/aset/produk brand), panduan layout-warna-ritme, panduan animasi UI untuk app/SaaS, panduan foto dalam opener (input user / generate via MCP), menu fitur, pembuka, penutup, transisi tanpa cut yang dibawa objek, sidik jari struktur — mencegah kerangka template |
-| `references/explainer.md` | bila yang diminta explainer/video penjelasan (kartun+VO, jurnalisme visual foto, katalog putih, sketsa vintage, aksi kontinu, atau kartun panggung = gaya 6; default 16:9, 9:16 hanya bila diminta) |
+| `references/explainer.md` | bila yang diminta explainer/video penjelasan (kartun+VO, jurnalisme visual foto, katalog putih, sketsa vintage, aksi kontinu, atau kartun panggung = gaya 6; default 9:16, 16:9 hanya bila user menyebutnya) |
 | `references/architecture.md` | saat scaffold / butuh alasan di balik struktur |
 | `references/techniques.md` | saat membangun adegan & efek (termasuk ukuran shot §3b, grainy gradient §7d, menu gaya render objek §7e, dan video sebagai layer footage §9b) |
 | `references/roadmap.md` | saat mengembangkan skill ini lebih lanjut |

@@ -47,10 +47,14 @@ produk → 3; gerak/rute → 5; sains/edukasi berkarakter → 6; topik ringan �
 
 | Hal | Pilihan | Default bila "terserah" |
 |---|---|---|
-| Rasio | 16:9 (YouTube/layar) · 9:16 (Reels/TikTok/Shorts) · 1:1 | 16:9 |
+| Rasio | 9:16 (Reels/TikTok/Shorts) · 16:9 (YouTube/layar) · 1:1 | **9:16** |
 | Durasi | 30 dtk · 60 dtk · 90 dtk | 60 dtk |
 | VO (narasi) | **generate (Gemini TTS)** · rekam sendiri dikirim nanti · tanpa VO | tanpa VO, tapi naskahnya tetap ditulis |
 | Musik latar | **ya, dibuatkan** · kirim sendiri · tanpa musik | **ya, dibuatkan** bila ada VO atau teks yang harus dibaca |
+
+Rasio bawaan BITS adalah **9:16 1080×1920, 30 fps** (`alur-video-end-to-end.md`);
+16:9 hanya bila user menyebutnya, dan itu produk berbeda (YouTube/layar), bukan
+varian dari video yang sama.
 
 **VO dan musik adalah dua keputusan terpisah**, bukan satu daftar. Aturan
 lengkap, kombinasi, dan default ada di `references/voiceover.md` §awal.

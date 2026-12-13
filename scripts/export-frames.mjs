@@ -11,25 +11,26 @@
 
    Pakai (landscape, default):
      node scripts/export-frames.mjs
-     ffmpeg -framerate 60 -i frames/f%05d.png -c:v libx264 -pix_fmt yuv420p -crf 16 opener.mp4
+     ffmpeg -framerate 30 -i frames/f%05d.png -c:v libx264 -pix_fmt yuv420p -crf 16 opener.mp4
 
-   Pakai (portrait 9:16, dengan audio):
-     WIDTH=1080 HEIGHT=1920 FPS=60 node scripts/export-frames.mjs
-     ffmpeg -framerate 60 -i frames/f%05d.png -i audio/voiceover.wav \
+   Pakai (bawaan 9:16 1080x1920, 30 fps, dengan audio):
+     node scripts/export-frames.mjs
+     ffmpeg -framerate 30 -i frames/f%05d.png -i audio/voiceover.wav \
        -c:v libx264 -pix_fmt yuv420p -crf 16 -c:a aac -b:a 192k -shortest out.mp4
 
+   Hanya bila user menyebut 16:9: WIDTH=1920 HEIGHT=1080 node scripts/export-frames.mjs
    WIDTH/HEIGHT harus sama dengan panggung di index.html (?ratio=9x16).
-   Tanpa itu, potret menangkap sudut kiri-atas panggung 1920x1080.
+   Tanpa itu, potret menangkap sudut kiri-atas panggung lain.
    ========================================================= */
 
 import puppeteer from 'puppeteer';
 import { mkdir } from 'node:fs/promises';
 
 const URL   = process.env.URL   || 'http://127.0.0.1:5178/index.html?clean=1';
-const FPS   = Number(process.env.FPS   || 60);
+const FPS   = Number(process.env.FPS   || 30);
 const OUT   = process.env.OUT   || 'frames';
-const WIDTH = Number(process.env.WIDTH  || 1920);
-const HEIGHT= Number(process.env.HEIGHT || 1080);
+const WIDTH = Number(process.env.WIDTH  || 1080);
+const HEIGHT= Number(process.env.HEIGHT || 1920);
 const SCALE = Number(process.env.SCALE || 1);   // 1 = ukuran penuh, 0.5 = separuh
 
 await mkdir(OUT, { recursive: true });
