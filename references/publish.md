@@ -1,22 +1,22 @@
 # Publish copy — `output/publish.txt`
 
-Kamu yang menulis paket unggah. Tidak ada generator dan tidak ada validator:
-copy ini prosa, dan prosa bagus lahir saat penulisnya benar-benar menonton
-videonya.
+You write the upload package. No generator and no validator:
+This copy is prose, and good prose is born when the writer is really watching
+the video.
 
-**Tulis file ini di SETIAP delivery.** Ini hal terakhir yang disentuh user
-sebelum posting; tanpa file ini dia harus menulis caption sendiri setelah
-menonton, padahal itu kerja yang seharusnya sudah selesai.
+**Write this file on EVERY delivery.** It's the last thing the user touches
+before posting; without this file he would have to write his own caption after
+watching, even though it was work that should have been completed.
 
-## Baca video jadi dulu, baru menulis
+## Read the finished video first, then write
 
-Sebelum satu baris ditulis, tonton yang akan dikirim: MP4 hasil ekspor, bukan
-rencananya. Setiap klaim di copy harus sudah diucapkan atau diperlihatkan di
-video. Hook bukan janji yang kamu harap ditepati video.
+Before a line is written, watch what will be sent: Exported MP4, no
+the plan. Every claim in the copy must have been stated or shown in
+videos. The hook isn't a promise you hope the video keeps.
 
-## Yang harus diukur, bukan ditebak
+## What must be measured, not guessed
 
-Jangan mengarang angka — baca dari file:
+Don't make up numbers — read from the file:
 
 ```bash
 ffprobe -v error -show_entries \
@@ -28,8 +28,8 @@ ffmpeg -hide_banner -i output/<slug>.mp4 \
   grep -E "Input Integrated|Input True Peak"
 ```
 
-Header `publish.txt` memakai header 7 baris ini (kunci Inggris, nilai Indonesia)
-supaya file bisa diurutkan dan diparse:
+The `publish.txt` header uses this 7 line header (English key, Indonesian value)
+so the files can be sorted and parsed:
 
 ```
 # PROYEK : <slug>
@@ -41,13 +41,13 @@ supaya file bisa diurutkan dan diparse:
 # UPDATE : <YYYY-MM-DD> (<apa yang berubah>)
 ```
 
-Angka spesifikasi terukur (fps, jumlah frame, LUFS, true peak, ukuran MB) masuk
-blok `CATATAN`, bukan header. Header dengan durasi karangan adalah skeleton,
-bukan delivery.
+The measured spec numbers (fps, number of frames, LUFS, true peak, MB size) are entered
+`CATATAN` block, not header. The header with the duration of the essay is a skeleton,
+not delivery.
 
-## Bentuk lengkap publish.txt (BITS, 2026-11-21)
+## Full form publish.txt (BITS, 2026-11-21)
 
-Ini satu-satunya bentuk yang berlaku. Tidak ada aturan caption lain.
+This is the only form that applies. There are no other caption rules.
 
 ```
 # (header 7 baris — persis contoh di atas: # PROYEK s/d # UPDATE)
@@ -78,89 +78,89 @@ Judul: <judul maks 100 karakter>
 - <VO, musik, LUFS, sumber — blok internal, tidak pernah dibaca Buffer>
 ```
 
-Di dalam blok platform hanya ada description, satu baris hashtag, dan — khusus
-blok YouTube — baris `Judul:`. Tidak ada baris lain. Blok `=== YouTube`
-**hanya** untuk build 16:9; build 9:16 selalu tiga blok, sepanjang apa pun
-videonya (orientasi dibaca dari MP4, bukan dari `# DURASI`).
+In the platform block there is only a description, one line of hashtags, and — specifically
+YouTube block — line `Judul:`. There are no other lines. Block `=== YouTube`
+**only** for 16:9 builds; build 9:16 is always three blocks, no matter how long
+the video (orientation read from MP4, not from `# DURASI`).
 
-### Description bukan script
+### Description is not a script
 
-Script sampai ke penonton lewat jalur suara. Caption dibaca orang yang sedang
-memutuskan mau menonton atau tidak, dan dibaca mesin pencari. Menyalin baris VO
-ke caption membuang dua fungsi itu sekaligus.
+The script reaches the audience via voice channels. The caption is read by people who are reading it
+decide whether to watch or not, and be read by search engines. Copying the VO line
+to caption throws away those two functions at once.
 
-Tiap description punya tiga gerak:
+Each description has three moves:
 
-1. **Hook** — masalah atau kejadian yang relatable, bukan kalimat pembuka VO.
-   Harus selamat dari pemotongan ~90 karakter pertama.
-2. **Nilai** — apa yang penonton dapat setelah menonton, ditulis dengan kata
-   yang orang benar-benar cari ("cara menyimpan beras", "takaran deterjen").
-3. **Jangkar** — sebut apa yang ada di video ("ini urutan pemeriksaannya").
+1. **Hook** — a relatable problem or event, not the opening sentence of the VO.
+   Must survive truncation of the first ~90 characters.
+2. **Value** — what the audience gets after watching, written in words
+   what people are really looking for ("how to store rice", "detergent dosage").
+3. **Anchor** — call what's in the video ("here's the check order").
 
-30–45 kata, satu paragraf, tanpa emoji, tanpa em dash.
+30–45 words, one paragraph, no emoji, no em dash.
 
-### Hashtag
+### Hashtags
 
-Satu baris, 5–8 tag: 2–3 topik besar, 2–3 spesifik, 1 tag channel
-(`#bitsstyle` / `#bitscoid` / `#bitsliving`), tambah `#Shorts` khusus blok
-YouTube. Sebut subjeknya, bukan emosinya.
+One line, 5–8 tags: 2–3 big topics, 2–3 specific, 1 channel tag
+(`#bitsstyle` / `#bitscoid` / `#bitsliving`), added block-specific `#Shorts`
+YouTube. Call out the subject, not the emotion.
 
-### Dilarang di blok platform
+### Banned on platform blocks
 
-- CTA apa pun: "Hubungi kami", "link di bio", "follow untuk part 2".
-- Baris `Video dibuat dengan bantuan AI.` — disclosure sudah tidak dipakai di
-  caption maupun di frame.
-- Baris `Musik: ...` atau atribusi musik apa pun.
-- Angka, persentase, tahun, atau hitungan yang tidak ada di `script.txt`.
-- Dinding emoji, kata "viral", statistik karangan.
+- Any CTA: "Contact us", "link in bio", "follow for part 2".
+- Line `Video dibuat dengan bantuan AI.` — disclosure is no longer used in
+  caption or in frame.
+- `Musik: ...` line or any music attribution.
+- Numbers, percentages, years, or counts that do not exist in `script.txt`.
+- Emoji wall, "viral" words, essay statistics.
 
-### Aturan berkas
+### File rules
 
-- Tidak ada heading markdown di dalam blok, tidak ada tanda kutip pembungkus,
-  tidak ada placeholder tersisa.
-- Baris `===` hanya penanda bagi manusia; teks di antaranya yang ditempel.
-- Build landscape menambah blok `=== YouTube` dengan `Judul` dan `Deskripsi`
-  (2–3 baris pendek, plus disclaimer bila topiknya finansial, medis, atau
-  hukum). Build portrait tidak pernah dapat blok itu — jelaskan alasannya di
-  `CATATAN`, jangan tulis blok untuk format yang bukan videonya.
-- **Jangan menimpa `publish.txt` yang sudah ada tanpa membacanya.** Itu
-  satu-satunya file yang mungkin sudah diedit tangan.
-- **Jangan menulis file sebelum video jadi.** Tanpa file jadi tidak ada yang
-  bisa diukur, jadi header akan berisi angka karangan.
-- **Jangan kirim skeleton.** Kalau copy belum siap, bilang terus terang dan
-  kirim tanpa klaim `publish.txt` selesai — file berisi "lengkapi caption
-  sebelum unggah" itu janji rusak, bukan draf.
+- No markdown headings inside blocks, no wrapping quotes,
+  there are no placeholders left.
+- The line `===` is only a marker for humans; the text in between is pasted.
+- Landscape build adds `=== YouTube` blocks with `Judul` and `Deskripsi`
+  (2–3 short lines, plus a disclaimer if the topic is financial, medical, or
+  law). Portrait builds never get that block — explain why in
+  `CATATAN`, don't write blocks for formats that aren't video.
+- **Do not overwrite existing `publish.txt` without reading it.** That
+  the only file that may have been hand edited.
+- **Don't write the file before the video is finished.** Without the file there is nothing
+  can be measured, so the header will contain essay numbers.
+- **Do not send skeletons.** If the copy is not ready, tell me frankly and
+  send without claim `publish.txt` complete — file contains "complete caption
+  before upload" is a broken promise, not a draft.
 
-## Angka yang tidak ada di video = cacat, bukan selera
+## Numbers not in the video = defects, not taste
 
-Satu hal di sini benar-benar salah, bukan sekadar berbeda: **angka di copy yang
-tidak pernah diucapkan video.** Caption yang mengklaim "87 persen anak kecanduan
-layar" untuk video yang tidak menyebutnya bukan pilihan gaya — itu klaim palsu
-yang ditempel ke wajah user.
+One thing here is really wrong, not just different: **numbers in the copy
+never spoken video.** Caption claims "87 percent of children are addicted
+screen" for a video that doesn't call it not a stylistic choice — that's a false claim
+attached to the user's face.
 
-Periksa setiap angka, persentase, tahun, dan hitungan di copy terhadap
-`script.txt` sebelum menulis file. Kalau tidak ada di situ, hapus atau masukkan
-dulu ke videonya.
+Check every number, percentage, year, and count copied against
+`script.txt` before writing the file. If it's not there, delete it or insert it
+Let's go to the video first.
 
-## Menyebar ke post Buffer yang sudah terjadwal
+## Spread to scheduled Buffer posts
 
-Caption post yang sudah ada di Buffer tidak ikut berubah saat file diperbaiki.
-Jalankan:
+Post captions that are already in Buffer do not change when the file is repaired.
+Run:
 
 ```bash
 python3 scripts/buffer-caption-bersih.py   # dari akar repo BITS; dry-run, tampilkan diff
 python3 scripts/buffer-caption-bersih.py --apply  # dari akar repo BITS; editPost id + text
 ```
 
-Aset dan `dueAt` tidak tersentuh; hanya `text`.
+Assets and `dueAt` are untouched; just `text`.
 
-## Kenapa tidak ada skrip penulis caption
+## Why is there no caption writer script
 
-Sudah dicoba. Generator yang mengukur file dan memvalidasi caption pernah
-ditulis lalu dihapus: ia menolak caption dengan 7 tag yang justru, menurut
-penilaian user sendiri, copy terbaik di proyek itu. Kepatuhan bukan kualitas,
-dan skrip tidak bisa membedakan hook bagus dari hook yang patuh aturan.
+Tried it. Generator that measures files and validates captions ever
+written then deleted: he rejected the caption with 7 tags which actually, according to
+user's own judgment, the best copy in that project. Compliance is not quality,
+and scripts can't differentiate good hooks from rule-compliant hooks.
 
-Satu-satunya bagian yang penulis tidak bisa periksa pada karyanya sendiri adalah
-angka karangan, dan itu tertangkap dengan membaca ulang `script.txt` — langkah
-di aturan atas, bukan program.
+The only part that the author cannot check in his own work is
+composition number, and it is caught by rereading `script.txt` — step
+in the rules above, not the program.

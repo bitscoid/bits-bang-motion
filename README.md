@@ -5,14 +5,14 @@
 # BITS Bang Motion
 
 **An agent skill that turns your AI coding agent into a motion designer.**<br>
-Openers, promos, product demos, kinetic typography, and explainers — built as a single `index.html` that plays like video, not like slides.
+Kinetic typography (default) and explainers — built as a single `index.html` that plays like video, not like slides.
 
-[![Version](https://img.shields.io/badge/version-1.19.1-2f6fd6?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.22.0-2f6fd6?style=flat-square)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-3fa34d?style=flat-square)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-1c2a4a?style=flat-square)](#install)
 [![Works with](https://img.shields.io/badge/works%20with-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Gemini%20CLI%20%C2%B7%20Cursor-7a5af5?style=flat-square)](#install)
 
-<img src="docs/gallery/hero.jpg" alt="A grid of styles BITS Bang Motion can build: grainy gradient opener, SaaS product tour, flat pop promo with photos, visual journalism explainer, continuous action explainer, cartoon collage explainer" width="100%">
+<img src="docs/gallery/hero.jpg" alt="Example visual directions BITS Bang Motion can compose: grainy gradient, SaaS UI tour, flat pop with photos, visual journalism, continuous action, cartoon collage" width="100%">
 
 [What you can make](#what-you-can-make) · [Style gallery](#style-gallery) · [Workflow](#recommended-workflow) · [Example prompts](#example-prompts) · [Install](#install) · [FAQ](#faq)
 
@@ -22,19 +22,16 @@ Openers, promos, product demos, kinetic typography, and explainers — built as 
 
 ## Why
 
-Ask an AI agent for "a video" and you usually get **slides**: one section per idea, a title, a photo, a fade between them. BITS Bang Motion encodes what a working motion designer insists on — one continuous world, a camera that actually moves, a subject that persists, text that lives inside the scene — as **rules an agent can check in its own code**, plus starters that make the right architecture the easy path.
+Ask an AI agent for "a video" and you usually get **slides**: one section per idea, a title, a photo, a fade between them. BITS Bang Motion encodes what a working motion designer insists on — one continuous world, a camera that actually moves, a subject that persists, text that lives inside the scene — as **rules an agent can check in its own code**, plus architecture guidance derived from the topic.
 
-It also stops every project from looking the same. The look is **derived from your brand** through a required style brief, the structure is **chosen from a menu of concepts**, and nothing is inherited from the starter or copied from a reference.
+It also stops every project from looking the same. The look is **derived from the topic and your brand** through a required style brief, the visual direction is **composed from eight axes**, and nothing is inherited from a template or copied from a reference; there are no starter files.
 
 ## What you can make
 
 | | Output | Typical length |
 |---|---|---|
-| 🎬 **Openers & promos** | product launches, app promos, campaign spots, teasers | 25–40 s |
-| 🖥️ **Product & SaaS demos** | UI assembled and used on screen, camera following the clicks | 20–60 s |
-| 🔤 **Kinetic typography** | lyric-style statements, event announcements, manifestos | 15–60 s |
-| 📺 **Bumpers, idents, channel intros** | short brand moments that loop | 3–8 s |
-| 🧭 **Explainers** | six explainer styles, voice-over generated with Gemini TTS or supplied by you, 16:9 or 9:16 | 30–90 s |
+| 🔤 **Kinetic typography** — default | lyric-style statements, announcements, manifestos, events | 15–60 s |
+| 🧭 **Explainers** | any visual direction composed for the topic, voice-over generated with Gemini TTS or supplied by you, 16:9 or 9:16 | 30–90 s |
 | 🎥 **Video layers** | your own or generated clips placed like footage — inside devices, frames, and masks, locked to the timeline | — |
 | 🎞️ **After Effects builds** | cartoon explainers built directly inside AE through the Higgsfield MCP bridge | — |
 
@@ -46,7 +43,7 @@ Every deliverable is one `index.html`: double-click to play, autoplay + loop, `?
 
 <table>
 <tr>
-<td width="50%"><img src="docs/gallery/01-grainy-gradient.jpg" alt="Grainy gradient opener"><br><b>Grainy gradient</b> · opener<br><sub>Glowing layered shapes, soft grain, a camera that travels through them. Tech, AI, music, premium launches.</sub></td>
+<td width="50%"><img src="docs/gallery/01-grainy-gradient.jpg" alt="Grainy gradient visual direction"><br><b>Grainy gradient</b> · visual direction<br><sub>Glowing layered shapes, soft grain, a camera that travels through them. Tech, AI, music, premium launches.</sub></td>
 <td width="50%"><img src="docs/gallery/02-kinetic-colorblock.jpg" alt="Kinetic typography in poster color-block"><br><b>Poster color-block</b> · kinetic typography<br><sub>Huge cropped words, solid color fields that slam in on the beat. Events, music, launches.</sub></td>
 </tr>
 <tr>
@@ -92,38 +89,9 @@ Every deliverable is one `index.html`: double-click to play, autoplay + loop, `?
 </details>
 
 <details>
-<summary><b>19 opener concepts</b> — the structure, chosen per product</summary>
+<summary><b>Visual direction examples</b> — starting points, not a menu</summary>
 
-| # | Concept | Good for |
-|---|---|---|
-| 1 | One continuous shot | creative tools, hardware, spaces |
-| 2 | Pure typography | strong taglines, events, releases |
-| 3 | Problem → gone | productivity, utilities |
-| 4 | Before / after | editors, filters, optimization |
-| 5 | Journey inside the UI | apps with a distinctive UI |
-| 6 | Product macro | hardware, packaging, F&B, fashion |
-| 7 | Object metaphor | security, cloud, finance |
-| 8 | Living number | milestones, performance |
-| 9 | One feature, fully demoed | apps with one clear edge |
-| 10 | Diegetic question → answer | AI, search, support |
-| 11 | Rhythmic collage | music, lifestyle, community |
-| 12 | Logo as stage | brands with a strong logo shape |
-| 13 | Object relay | e-commerce, delivery, marketplaces |
-| 14 | Brand system showcase | launches, rebrands, communities |
-| 15 | Claim → how → result | new features, generative AI, creative tools |
-| 16 | Living UI ecosystem | B2B SaaS, AI assistants, workflows |
-| 17 | Flat pop with photos | consumer apps, fintech, campaigns |
-| 18 | Through the gradient shapes | tech, AI, security, premium launches |
-| 19 | Product tour with claims | SaaS, team tools, dashboards |
-
-Each concept ships as principles and a menu of openings, transitions, and endings — never as a script to copy.
-
-</details>
-
-<details>
-<summary><b>6 explainer styles</b> — each with its own starter</summary>
-
-| Style | Look | Best for |
+| Direction example | Look | Best for |
 |---|---|---|
 | Continuous action | flowing vector world, one subject that never leaves, changing viewpoints | speed, routes, processes |
 | Cartoon collage | cream paper, flat illustration cutouts, handwriting, color pills | science, education |
@@ -131,6 +99,7 @@ Each concept ships as principles and a menu of openings, transitions, and ending
 | White catalog | white grid, photo cutouts, mixed typography, scribbles | products, brands |
 | Vintage sketch | sepia paper, engraving art, classic serifs, rust annotations | history, biography |
 | Cartoon stage | one stage per scene, jointed characters, no captions | education with characters |
+| …and any combination | the eight axes and 24 examples in `bits-video-produksi: references/gaya-explainers.md` | any topic — the agent composes the direction |
 
 </details>
 
@@ -149,7 +118,7 @@ flowchart LR
 ```
 
 1. **Brief the agent.** Name the product, attach the logo or site, say who it is for, the length, and the ratio. Mention a style if you have one in mind — the name is enough.
-2. **Approve the style brief.** The agent answers with three concept candidates, one recommendation, a structure fingerprint, and a palette where every color states its source. Change anything before a line of code is written.
+2. **Approve the style brief.** The agent answers with a visual direction composed from the topic (axes + original mechanism), palette sources, typography preset, and motion language. Change anything before a line of code is written.
 3. **Settle the assets.** Your own photos and logo come first. If you have none, the agent can generate them through an image MCP (fictional faces, logos added in code) — or pick a concept that needs no photos.
 4. **Let it build.** You get one `index.html`. The agent captures key seconds and checks them against the rules before handing over.
 5. **Review and iterate.** Open it, scrub with `?debug=1`, and describe what feels off. Feedback lands on the same file.
@@ -160,22 +129,22 @@ flowchart LR
 ## Example prompts
 
 ```text
-Make a 30-second opener for my note-taking app. Logo and screenshots attached.
+Make a 20-second kinetic typography video from our festival announcement: "City of Sound, 3 nights, 48 stages". Loud, poster color-block.
 ```
 ```text
-Build a 45-second product tour of our HR dashboard in the "product tour with claims" style, 16:9.
+Explain how a container port works in 60 seconds, visual direction built from the topic (blueprint + paper diorama), 16:9.
 ```
 ```text
-Promo for a ticketing app in the flat pop with photos style — generate fictional people, 9:16, 20 seconds.
+Kinetic typography for a note-taking app launch — typography as the subject, 9:16, 20 seconds, with a Three.js scene as one beat.
 ```
 ```text
 Kinetic typography for our festival announcement: "City of Sound, 3 nights, 48 stages". Loud, color-block.
 ```
 ```text
-Explain how a container port works in 60 seconds, visual journalism style, no voice-over.
+Explain how a container port works in 60 seconds, visual journalism direction, with voice-over.
 ```
 ```text
-Promo for our editing app with a screen recording playing inside a laptop mockup, 30 seconds. Clip attached.
+Kinetic typography explainer about why volcanoes erupt, 9:16, artwork built from the topic with a real Three.js scene.
 ```
 ```text
 A cartoon explainer on why volcanoes erupt, for kids, 9:16, I will send a voice-over later.
@@ -183,10 +152,10 @@ A cartoon explainer on why volcanoes erupt, for kids, 9:16, I will send a voice-
 
 **Getting better results**
 
-- Say *which style*, not *which scenes*. "Grainy gradient" gives you the look; listing a reference's scenes gives you a copy.
+- Describe the *direction and topic*, not a scene list. A reference gives a mood, not a scene order to copy.
 - Hand over real brand material — logo, site, app screenshots, photos. The palette and shapes are derived from it.
 - Want one specific moment? Ask for it explicitly; otherwise the agent composes new ones.
-- Keep text short. Openers carry one feeling, explainers one argument.
+- Keep text short. Kinetic typography carries one argument; an explainer builds one case.
 
 ## Install
 
@@ -224,18 +193,20 @@ this fork changes.
 | Claude Code | `~/.claude/skills/bits-bang-motion` (Windows: `C:\Users\<you>\.claude\skills\bits-bang-motion`) |
 | Codex CLI | your Codex skills folder, or add to `AGENTS.md`: *"For motion graphics / explainers, read and follow `bits-bang-motion/SKILL.md`."* |
 | Gemini CLI · Cursor · others | copy into the project and reference `SKILL.md` from `GEMINI.md`, `.cursor/rules`, or the system prompt |
-| Plain chat (no agent) | paste `SKILL.md` + the relevant file in `references/` as instructions; attach a starter from `assets/` |
+| Plain chat (no agent) | paste `SKILL.md` + the relevant file in `references/` as instructions; the agent builds from the architecture, not from a starter |
 
 > Install **one copy** only. Two copies with the same skill name (for example a plugin and a manual folder) conflict, and the plugin wins.
 
-The skill triggers on requests like "make an opener…", "promo video…", "explainer…", or a complaint that a web animation "looks like PowerPoint".
+The skill triggers on requests like "make a kinetic typography video…", "explainer…", or a complaint that a web animation "looks like PowerPoint".
 
 ## Requirements
 
 | To… | You need |
 |---|---|
-| **Watch** the result | a browser + internet (GSAP and fonts load from a CDN). Nothing else. |
+| **Watch** the result | a browser + internet (GSAP and Three.js load from vendored files or CDN). Nothing else. |
 | Verify frames automatically | Node + puppeteer (`scripts/snap.mjs`, `qc/sync_gate.py`, `qc/geometry_gate.py`; Chrome via `BITS_BROWSER`) — optional; `?debug=1` works by hand |
+| Type gate | Python 3 (`qc/type_gate.py`) — required before render |
+| Three.js gate | Python 3 (`qc/three_gate.py`) — required; every film renders a real Three.js scene |
 | Export MP4 | Node + puppeteer + ffmpeg (`scripts/export-frames.mjs`) — optional |
 | Generate a voice-over | `GEMINI_API_KEY` (`scripts/tts-gemini.py`) — optional |
 | Generate a music bed | numpy only (`scripts/make_music.py`) — optional |
@@ -251,8 +222,8 @@ A deliverable never needs `npm install` to be watched.
 ## How the rules work
 
 - **Style brief before code** — concept, structure fingerprint, palette with sources, display font, background surface and motion, render family, transitions, one special moment.
-- **Structure from a menu** — three concept candidates per project, at most two "canonical" components, and a different fingerprint from the previous video.
-- **Examples are principles, not scripts** — openings and endings differ from the concept's example, signature moments are transformed, and the example's colors and shapes never carry over.
+- **Direction from the topic, not a template** — the visual direction is composed per film from eight axes (`aturan-bersama.md` §14); there are no starters and no fixed style menu.
+- **Examples are principles, not scripts** — every mechanism is derived from the topic; the example's colors, shapes and layout never carry over.
 - **Living typography** — sentence case, emphasis by order, size, or pause; word highlights and punctuation only when they add meaning.
 - **A background that never sits still** — a chosen background motion, and color changes with a visible trigger.
 - **Video as footage layers** — clips follow the timeline clock, so scrubbing and MP4 export stay frame-accurate.
@@ -268,21 +239,17 @@ Full detail lives in `SKILL.md` and `references/`.
 SKILL.md                         rules & workflow (read by the agent)
 .claude-plugin/                  plugin + marketplace manifests
 references/
-  opener-konsep.md               19 opener concepts, UI animation, photos in openers
   anti-ppt.md                    slide patterns → fixes
   techniques.md                  typography, camera, transitions, backgrounds, render families
   kurva-gerak.md                 craft: curves per role, velocity continuity, carrier contract, review flags
-  explainer.md                   explainer styles, camera recipes, VO re-timing
+  explainer.md                   visual direction, camera recipes, VO re-timing
   voiceover.md                   script → TTS → word timing → cues → music → MP4 with audio
   imagegen.md                    image models, fallback chain, prompt discipline
   publish.md                     the upload package: shape, caption rules per platform
-  kartun-panggung.md             cartoon stage explainers
+  kartun-panggung.md             cartoon stage direction
   architecture.md                stage, camera rig, determinism, export
   ae-bridge-higgsfield.md        building inside After Effects via the MCP bridge
   roadmap.md                     where the skill is heading
-assets/
-  starter-opener.html            opener / promo architecture (GSAP + Three.js)
-  starter-explainer*.html        one starter per explainer style
 scripts/
   snap.mjs                       verify: capture key seconds
   export-frames.mjs              export: frame-by-frame PNG → MP4
@@ -297,11 +264,14 @@ scripts/
   kepala-ekspresi.py             generated head → happy/worried/shocked + blink variants
   ae/bridge/                     After Effects bridge helpers
 qc/                              checks that read a file, the page, not the timeline
+  type_gate.py                   preset chosen, resolvable, capRatio valid
+  three_gate.py                  fails until a real Three.js scene is rendered
   cues_gate.py                   audio/cues.js: word order, no overlap, tail = CUES.dur
   sync_gate.py                   rendered page: keyword visible at its word, not before (needs cases)
   geometry_gate.py               rendered page: safe box, rail, read line, cap height, collisions
   safe_band.py                   the portrait/landscape content box cannot drift
   cek.py                         black + frozen frames and loudness from the finished MP4
+  sync-cases.json                one {text, t_vo} per keyword; ships empty, fill per film
 docs/gallery/                    README preview images
 ```
 

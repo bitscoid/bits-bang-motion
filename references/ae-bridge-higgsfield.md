@@ -1,45 +1,45 @@
-# After Effects lewat bridge Higgsfield — membangun kartun panggung langsung di AE
+# After Effects via Higgsfield bridge — building stage cartoons directly in AE
 
-Dibaca bila user sudah membuka proyek After Effects dan bridge Higgsfield (MCP `ae_*`)
-tersambung, lalu meminta explainer dibangun **langsung di AE**. Angka acuan dari satu
-build explainer kartun panggung (103 dtk VO, 10 panggung, 20 karakter bersendi, 96 aset
-PNG): ±67 menit dari comp master sampai contact sheet terakhir, ±100 panggilan tool AE,
-0 kredit Higgsfield. Hukum gaya tetap dari `kartun-panggung.md`; dokumen ini hanya
-soal CARA membangunnya lewat bridge.
+Read when the user has opened the After Effects project and the Higgsfield bridge (MCP `ae_*`)
+connected, then had the explainer built **directly in AE**. Reference number of one
+build stage cartoon explainer (103 sec VO, 10 stages, 20 jointed characters, 96 assets
+PNG): ±67 minutes from comp master to last contact sheet, ±100 AE tool calls,
+0 credits Higgsfield. Fixed force law of `kartun-panggung.md`; this document only
+about HOW to build it via a bridge.
 
-## Apa yang bisa dan tidak bisa dilakukan bridge
+## What bridges can and cannot do
 
-| Bisa | Tidak bisa (dan jalan keluarnya) |
+| Can | Can't (and the way around it) |
 |---|---|
-| `ae_build_scene_from_lottie` membuat comp + precomp + layer shape sederhana sekaligus | Lottie besar (>~60 KB) — pecah: Lottie hanya untuk **kerangka**, isi lewat op atomik |
-| `ae_batch` menjalankan puluhan op (`add_shape_layer`, `add_null_layer`, `import_image`, `modify_layer`, `set_keyframes`, `set_expression`) dalam satu panggilan | `apply_gradient`, `get_layer_info`, `export_frame` di dalam batch → seluruh batch error; panggil standalone |
-| `add_shape_layer` rectangle (dengan `roundness`) dan ellipse, warna `{r,g,b}` 0–1 | Path/poligon/bintang, stroke, gradient pada shape → gambar sebagai SVG di luar, render ke PNG, impor |
-| `ae_import_image` PNG/JPG/WAV (WAV memberi peringatan "hidden property" yang tidak berbahaya) | SVG ("invalid file type"); file di folder sementara/virtual milik aplikasi agent sering tidak terlihat oleh AE → salin aset dulu ke folder biasa (mis. `C:/aset-ae/`) |
-| `ae_apply_gradient` Gradient Ramp 2 stop / 4-Color pada shape statis (langit) | Gradient di layer berkeyframe; gradient di dalam batch |
-| `set_expression` pada Position/Scale/Rotation/Opacity/Anchor | Expression pada properti efek atau path; `ae_reorder_layers` selalu "layer not found" → **urutan tumpuk = urutan pembuatan**, buat dari belakang ke depan |
-| `ae_export_contact_sheet` (5–8 waktu) dan `ae_export_frame` → URL r2.dev | Melihat URL r2.dev dari Indonesia (diblokir) → relay: `media_import_url(url)` di MCP Higgsfield → `curl https://d2ol7oe51mr4n9.cloudfront.net/<user>/<media_id>.png` → Read. Relay kadang gagal ("Something went wrong"); ekspor ulang, URL baru biasanya lolos |
-| `ae_get_layer_info`, `ae_list_layers`, `ae_list_compositions` untuk verifikasi angka | Menyimpan proyek, merender, menghapus comp. User harus **Ctrl+S**; MP4 lewat Render Queue atau `aerender.exe` |
+| `ae_build_scene_from_lottie` creates a simple comp + precomp + layer shape all at once | Large Lottie (>~60 KB) — broken: Lottie only for **frames**, fill via atomic op |
+| `ae_batch` runs dozens of ops (`add_shape_layer`, `add_null_layer`, `import_image`, `modify_layer`, `set_keyframes`, `set_expression`) in one call | `apply_gradient`, `get_layer_info`, `export_frame` in batch → whole batch error; call standalone |
+| `add_shape_layer` rectangle (with `roundness`) and ellipse, `{r,g,b}` color 0–1 | Path/polygon/star, stroke, gradient on shape → draw as SVG outside, render to PNG, import |
+| `ae_import_image` PNG/JPG/WAV (WAV gives a harmless "hidden property" warning) | SVG("invalid file type"); files in the agent application's temporary/virtual folder are often not visible to AE → copy the assets first to a regular folder (eg. `C:/aset-ae/`) |
+| `ae_apply_gradient` Gradient Ramp 2 stops / 4-Color on static shape (sky) | Gradient on keyframe layer; gradient in batch |
+| `set_expression` on Position/Scale/Rotation/Opacity/Anchor | Expressions on effect or path properties; `ae_reorder_layers` always "layer not found" → **stack order = build order**, build from back to front |
+| `ae_export_contact_sheet` (5–8 times) and `ae_export_frame` → URL r2.dev | Viewing URL r2.dev from Indonesia (blocked) → relay: `media_import_url(url)` on MCP Higgsfield → `curl https://d2ol7oe51mr4n9.cloudfront.net/<user>/<media_id>.png` → Read. Relays sometimes fail ("Something went wrong"); re-export, the new URL usually passes |
+| `ae_get_layer_info`, `ae_list_layers`, `ae_list_compositions` for number verification | Saving project, rendering, deleting comp. User must **Ctrl+S**; MP4 via Render Queue or `aerender.exe` |
 
-Jebakan bridge yang paling sering terjadi:
+The most common bridge traps:
 
-1. **Null baru lahir di titik tengah comp** (`(960,540)` pada 16:9, `(540,960)` pada 9:16). `add_null_layer` lalu langsung di-parent-kan →
-   semua anak yang belum berkeyframe melompat −960,−540. Segera `modify_layer`
-   anchorPoint `[0,0]` + position `[0,0]` pada null itu SEBELUM parenting apa pun.
-2. **Parenting ke CAM yang sudah berkeyframe** membakar transform CAM ke anak: posisi
-   ikut tergeser, skala ikut mengecil. Setelah parent, set ulang position/scale anak
-   secara eksplisit (atau parent dulu, animasikan CAM belakangan).
-3. **Keyframe pada layer ber-parent memakai ruang induk.** Mata di dalam kepala bukan
-   `[932,472]` (comp) tapi `[-28,-2]` (relatif pusat kepala). Salah ruang = bagian
-   wajah terlempar ke luar frame.
-4. **Batch parsial.** Bila satu op gagal dengan `stopOnError:false`, op lain tetap
-   diterapkan; baca `results[i].ok` satu per satu, jangan mengulang seluruh batch.
-5. **Lottie: posisi anak ditulis di ruang comp**, bukan relatif induk; converter juga
-   membuat comp duplikat bila nama sama dan membuang gradient/gambar/mask/expression.
-   `ip/op/st` pada layer precomp diterjemahkan benar — gunakan itu untuk timing master.
-6. **Contact sheet di dalam precomp yang di-zoom master tampak buram** → kamera bukan di
-   layer precomp master, tapi null `CAM` di dalam tiap panggung.
+1. **A new null is born at the midpoint of the comp** (`(960,540)` at 16:9, `(540,960)` at 9:16). `add_null_layer` is then immediately parented →
+   all children who were not yet keyframed jumped −960,−540. Soon `modify_layer`
+   anchorPoint `[0,0]` + position `[0,0]` on that null BEFORE any parenting.
+2. **Parenting to a keyframed CAM** burns the CAM transform to child: position
+   As it shifts, the scale also shrinks. After the parent, reset the position/scale of the child
+   explicitly (or parent first, animate CAM later).
+3. **Keyframes on parent layers use parent space.** Eyes in the head, no
+   `[932,472]` (comp) but `[-28,-2]` (relative head center). Wrong space = section
+   face thrown out of frame.
+4. **Partial batch.** If one op fails with `stopOnError:false`, the other op remains
+   implemented; read `results[i].ok` one by one, don't repeat the whole batch.
+5. **Lottie: child positions are written in comp space**, not parent relative; converter too
+   creates a duplicate comp if the name is the same and removes the gradient/image/mask/expression.
+   `ip/op/st` in the precomp layer is translated correctly — use it for master timings.
+6. **Contact sheet in the master zoomed precomp looks blurry** → the camera is not in
+   master precomp layer, but null `CAM` inside each stage.
 
-## Arsitektur yang terbukti
+## Proven architecture
 
 ```
 # <judul>                     comp master = rasio proyek (bawaan BITS 9:16 1080×1920) 30fps, durasi = VO
@@ -53,56 +53,56 @@ Jebakan bridge yang paling sering terjadi:
      └─ lapisan gelap/pagi/api  PNG/rect overlay, dibuat TERAKHIR (paling atas), opacity berkeyframe
 ```
 
-**Kamera = null CAM.** Untuk melihat titik (x,y) pada zoom z:
-`CAM.Position = [W/2 − x·z, H/2 − y·z]`, `CAM.Scale = [100z, 100z]` (W,H = ukuran comp master). Keyframe dengan
-`influence` 50–75 untuk ease. Zoom tidak pernah < 1,08 (Hukum 1 kartun panggung).
+**Camera = null CAM.** To see point (x,y) at zoom z:
+`CAM.Position = [W/2 − x·z, H/2 − y·z]`, `CAM.Scale = [100z, 100z]` (W,H = master comp size). Keyframes with
+`influence` 50–75 for ease. Zoom is never < 1.08 (Law 1 of stage cartoons).
 
-**Comp dipakai ulang sebagai panggung lain** (penutup memakai panggung api unggun):
-layer precomp kedua di master dengan `st` = ip − waktu_lokal_mulai; animasi bagian
-penutup ditaruh di waktu lokal itu (contoh: 13 dtk), dipisah dari adegan pertama dengan
-keyframe hold ganda (12,93 → 12,967) supaya tidak ada interpolasi antar adegan.
+**Comp reused as another stage** (cover uses campfire stage):
+second precomp layer on master with `st` = ip − local_start_time; part animation
+the ending is placed at that local time (example: 13 sec), separated from the first scene by
+double keyframe hold (12.93 → 12.967) so there is no interpolation between scenes.
 
-**Aksen geser 96 px** (satu kali, pergantian zaman): keyframe Position layer precomp di
-master pada sumbu X — P08 `W/2 → W/2−96` (0,3 dtk, influence 70→10), P09 `W/2+96 → W/2` (0,4 dtk, influence 10→80) — contoh 16:9: 960→864 lalu 1056→960;
-tambah Scale 100→111 dan 111→100 di waktu yang sama supaya tepi comp tidak terbuka.
+**96 px sliding accent** (one time, epoch change): keyframe Position precomp layer on
+master on X axis — P08 `W/2 → W/2−96` (0.3 sec, influence 70→10), P09
+increase Scale 100→111 and 111→100 at the same time so that the edges of the comp are not exposed.
 
-## Alur kerja
+## Workflow
 
-0. Rundown per panggung dikunci ke jeda VO (`vo-pauses.html` atau `ffmpeg silencedetect`),
-   plus daftar kamera per panggung `(t, x, y, z)`. Style brief kartun panggung tetap wajib.
-1. **Kerangka lewat satu Lottie kecil**: comp master + tiap precomp berisi hanya layer
-   `langit`, layer precomp di master dengan `ip/op/st`. Impor WAV VO ke master.
-2. **Aset ilustrasi dari kode** (`scripts/ae/bridge/aset-svg.py`): tiap aset = satu
-   fungsi menggambar (rect/ellipse/path halus) di koordinat lokal dengan pivot yang
-   ditentukan; skrip menulis SVG + `manifest.json` berisi `png, pos, anchor(px 2×),
-   scale 50`. Render semua dengan `node scripts/ae/bridge/svg2png.cjs <folder>`
-   (puppeteer, PNG transparan seukuran SVG 2×). `scripts/ae/bridge/package.json`
-   mengunci puppeteer ^25 — jalankan `npm install` di folder bridge sebelum
-   pertama kali. Gambar sesuai zona kamera: yang di
-   luar zoom ≥1,08 tidak perlu digambar.
-3. **Per panggung, satu `ae_batch`** urut belakang → depan:
+0. Rundown per stage is locked to VO pause (`vo-pauses.html` or `ffmpeg silencedetect`),
+   plus camera list per stage `(t, x, y, z)`. Stage cartoon style briefs remain mandatory.
+1. **Skeleton through one little Lottie**: master comp + each precomp contains only layers
+   `langit`, precomp layer mastered with `ip/op/st`. Import WAV VO to master.
+2. **Illustrative assets from code** (`scripts/ae/bridge/aset-svg.py`): each asset = one
+   drawing function (rect/ellipse/smooth path) in local coordinates with pivot
+   determined; script writes SVG + `manifest.json` contains `png, post, anchor(px 2×),
+   scale 50`. Render all with `node scripts/ae/bridge/svg2png.cjs <folder>`
+   (puppeteer, a transparent PNG the size of a 2× SVG). `scripts/ae/bridge/package.json`
+   lock puppeteer ^25 — run `npm install` in bridge folder before
+   first time. Image according to camera zone: the one on
+   beyond zoom ≥1.08 does not need to be drawn.
+3. **Per stage, one `ae_batch`** sequence back → front:
    `add_null_layer CAM` → `modify_layer` CAM anchor/pos 0 → `import_image` + `modify_layer`
-   (anchor, position, scale 50, opacity awal) per aset → `modify_layer parentLayerName:"CAM"`
-   untuk semua → `set_keyframes` kamera & aset → `set_expression` gerak idle.
-   `ae_apply_gradient` langit dipanggil terpisah SEBELUM batch.
-4. **Karakter**: `python scripts/ae/bridge/rig-tokoh.py "<comp>" <prefix> <x> <gy> <skala> [varian]`
-   mencetak ±90 op; tambahkan `modify_layer <prefix> ROOT parentLayerName CAM` dan set
-   ulang ROOT position/scale (jebakan 2). Kirim sebagai satu `ae_batch` per karakter
-   (±15 KB). Setelah rig jadi, batch kedua berisi pose/aksi + expression idle.
-5. **Verifikasi tiap panggung** dengan `ae_export_contact_sheet` 5–8 waktu kunci → relay
-   → lihat. Cek: rig utuh (sendi tidak lepas), latar tidak bergeser (jebakan 1–2),
-   overlay di atas, ≥10 benda bergerak. Terakhir contact sheet **master** di satu waktu
-   per panggung + waktu transisi.
-6. **Penyerahan**: minta user Ctrl+S (bridge tidak bisa simpan), hapus comp uji coba,
-   render lewat Render Queue atau
+   (anchor, position, scale 50, initial opacity) per asset → `modify_layer parentLayerName:"CAM"`
+   for all → `set_keyframes` cameras & assets → `set_expression` idle motion.
+   `ae_apply_gradient` sky is called separately BEFORE the batch.
+4. **Character**: `python scripts/ae/bridge/rig-tokoh.py "<comp>" <prefix> <x> <gy> <skala> [varian]`
+   print ±90 op; add `modify_layer <prefix> ROOT parentLayerName CAM` and set
+   reset ROOT position/scale (trap 2). Send as one `ae_batch` per character
+   (±15 KB). After the rig is finished, the second batch contains poses/actions + idle expressions.
+5. **Verify each stage** with `ae_export_contact_sheet` 5–8 key time → relay
+   → see. Check: rig is intact (joints are not loose), background is not shifted (trap 1–2),
+   overlay above, ≥10 moving objects. Finally contact sheet **master** at one time
+   per stage + transition time.
+6. **Submission**: ask user Ctrl+S (bridge can't save), delete test comp,
+   render via Render Queue or
    `"C:/Program Files/Adobe/Adobe After Effects 2026/Support Files/aerender.exe" -project … -comp "# …" -output ….mp4`.
-   Sebutkan kompromi yang tersisa (contoh: urutan layer yang tidak bisa disusun ulang).
+   State any remaining compromises (example: layer order that cannot be rearranged).
 
-## Rig karakter native (`rig-tokoh.py`)
+## Native character rig (`rig-tokoh.py`)
 
-Pola yang terbukti: **buat shape di posisi comp → `modify_layer` anchor = titik sendi
-(koordinat layer, relatif pusat bentuk) + position = titik sendi (comp) → parent**.
-Parenting "melompat" menjaga tampilan, dan Rotation berputar tepat di sendi.
+Proven pattern: **create shape in comp position → `modify_layer` anchor = joint point
+(layer coordinates, relative shape center) + position = joint point (comp) → parent**.
+Parenting "jump" keeps the view, and Rotation rotates right at the joint.
 
 ```
 <p> ROOT (null, pelvis = gy − 214s, anchor [50,50])
@@ -114,49 +114,49 @@ Parenting "melompat" menjaga tampilan, dan Rotation berputar tepat di sendi.
       └─ telinga, rambut-1..5, janggut (varian utama/anggota3), mata-L/R, alis-L/R, hidung, mulut
 ```
 
-Urutan pembuatan = urutan tumpuk: kaki belakang (R) → lengan belakang (R) → torso →
-kepala + wajah → lengan depan (L). Skala 0,75 (jauh), 0,85–0,9 (panggung normal), 1,15–1,4
-(close-up). Varian kulit/tunik/rambut di `VAR`; jangan menambah varian dengan nama
-merek/tokoh nyata.
+Manufacturing order = stacking order: rear leg (R) → rear arm (R) → torso →
+head + face → forelimb (L). Scale 0.75 (distant), 0.85–0.9 (normal stage), 1.15–1.4
+(close-up). Leather/tunic/hair variant on `VAR`; do not add variants to the name
+real brands/figures.
 
-Angka ekspresi/aksi yang dipakai (semua deterministik dari `time`):
+Expression/action numbers used (all deterministic from `time`):
 
-| Gerak | Expression / keyframe |
+| Motion | Expressions / keyframes |
 |---|---|
-| Napas | torso Scale `[value[0], value[1]*(1+Math.sin(time*2.4)*0.015)]` (fase beda per tokoh) |
-| Kedip | mata Scale `var c=(time+0.4)%3.3; c<0.12?[value[0],value[1]*0.1]:value` |
-| Jalan (digate) | paha `value ± sin((time−t0)*11)*24`, betis `max(0, ±sin(…−1))*20`, lengan berlawanan `*18`, ROOT y `−abs(sin)*6` — hanya dalam `t0<time<t1` |
-| Lompat | ROOT Position 3× (0,25 dtk turun-naik 55 px), paha `−abs(sin(π·2t))*25`, betis `+35` |
-| Lempar melengkung | lengan Rotation 0 → −20 (ancang) → 110 (lepas, influence 30) → 0; benda: 3 keyframe Position (tangan → puncak → tangan penerima) + Rotation 540–720 |
-| Melambai | lengan Rotation −150 ↔ −120 tiap 0,3 dtk |
-| Memeluk/cemas | lengan-R −35, lenganbawah-R −60, lengan-L −70, lenganbawah-L −40; alis ±15; mulut Scale `[70,60]` |
-| Kaget/senang | mulut Scale `[130,260]` dalam 0,03 dtk; mata Position bergeser ±10 di ruang kepala |
-| Tidur | ROOT Rotation −90 (cut, hold ganda), mata Scale `[110,12]`, napas 1,6 Hz amplitudo 0,03 |
-| Api | lidah api Scale `1+sin(time*13..21)*0.07..0.18`, Rotation `sin(time*8..10)*4..5`; cahaya api PNG opacity 30, Scale bernapas 3 % |
-| Lalat/bintang/semak | Position `sin/cos` amplitudo 30–80 px; bintang Opacity `value*(0.85+sin(time*2.3)*0.15)`; semak Rotation `sin(time*1.7)*2` |
+| Breath | torso Scale `[value[0], value[1]*(1+Math.sin(time*2.4)*0.015)]` (different phases per character) |
+| Blink | eye Scale `var c=(time+0.4)%3.3; c<0.12?[value[0],value[1]*0.1]:value` |
+| Road (gate) | thigh `value ± sin((time−t0)*11)*24`, calf `max(0, ±sin(…−1))*20`, opposite arm `*18`, ROOT y `−abs(sin)*6` — only in `t0<time<t1` |
+| Jump | ROOT Position 3× (0.25 sec down-up 55 px), thigh `−abs(sin(π·2t))*25`, calf `+35` |
+| Curved throw | arm Rotation 0 → −20 (raise) → 110 (release, influence 30) → 0; object: 3 keyframes Position (hand → top → receiver's hand) + Rotation 540–720 |
+| Waving | arm Rotation −150 ↔ −120 every 0.3 sec |
+| Hugging/anxious | R-arm −35, R-forearm −60, L-arm −70, L-forearm −40; eyebrows ±15; mouth Scale `[70,60]` |
+| Surprised/happy | mouth Scale `[130,260]` in 0.03 sec; Eye Position shifts ±10 in head space |
+| Sleep | ROOT Rotation −90 (cut, double hold), eyes Scale `[110,12]`, breath 1.6 Hz amplitude 0.03 |
+| Fire | flame Scale `1+sin(time*13..21)*0.07..0.18`, Rotation `sin(time*8..10)*4..5`; firelight PNG opacity 30, Breathable scale 3 % |
+| Flies/stars/bushes | Position `sin/cos` amplitude 30–80 px; star Opacity `value*(0.85+sin(time*2.3)*0.15)`; check Rotation `sin(time*1.7)*2` |
 
-## Yang dikompromikan pada build ini (katakan ke user di awal)
+## What is compromised in this build (tell the user at the beginning)
 
-- Urutan layer mengikuti urutan pembuatan; benda yang harus melintas DI DEPAN tokoh
-  harus dibuat setelah tokoh, atau dibuat ulang.
-- Aset ilustrasi berupa PNG raster; mengubah warna/bentuk = edit skrip SVG, render
-  ulang, ganti footage. Karakter tetap vektor dan bisa diedit penuh di AE.
-- Tanpa motion blur, tanpa efek selain Gradient Ramp; blur/glow ditambahkan user di AE.
-- Setiap karakter = ±15 KB teks perintah yang harus ditulis penuh (bridge tidak membaca
-  file op); 20 karakter ≈ 300 KB. Ini penyumbang waktu terbesar, bukan latensi bridge
-  (rata-rata `ae_batch` 6,5 dtk, contact sheet 12 dtk, relay 7 dtk).
+- The order of layers follows the order of creation; objects that must pass in FRONT of the character
+  must be created after the character, or recreated.
+- Illustration assets in the form of PNG raster; change color/shape = edit SVG script, render
+  repeat, change footage. Characters remain vector and fully editable in AE.
+- No motion blur, no effects other than Gradient Ramp; blur/glow added by user in AE.
+- Each character = ±15 KB of command text that must be written in full (bridge does not read
+  opfile); 20 characters ≈ 300 KB. This is the biggest time contributor, not bridge latency
+  (average `ae_batch` 6.5 sec, contact sheet 12 sec, relay 7 sec).
 
-## Checklist bridge
+## Bridge checklist
 
-- [ ] CAM: anchor `[0,0]`, position `[0,0]` sebelum ada anak; kamera hanya di CAM,
-      layer precomp master diam (kecuali aksen geser 96 px)
-- [ ] Semua layer dunia ber-parent ke CAM; setelah parent, posisi/skala aset dicek
-      lewat `ae_get_layer_info` (tanah harus `[0,0]`, scale `[50,50]`)
-- [ ] Urutan pembuatan: langit → latar jauh → tanah → properti → tokoh → benda yang
-      dilempar → overlay cahaya/malam
-- [ ] Keyframe bagian tubuh dalam ruang induk; hold ganda (Δ1 frame) untuk cut di dalam
-      panggung yang dipakai ulang
-- [ ] Contact sheet tiap panggung dilihat mata (via relay bila r2 diblokir), lalu
-      contact sheet master satu waktu per panggung
-- [ ] `apply_gradient` / `get_layer_info` / `export_*` tidak pernah di dalam `ae_batch`
-- [ ] Pesan penutup: Ctrl+S, hapus comp uji, perintah `aerender`, daftar kompromi
+- [ ] CAM: anchor `[0,0]`, position `[0,0]` before any children; the camera is only in CAM,
+      silent master precomp layer (except sliding accent 96 px)
+- [ ] All world layers are parented to CAM; after the parent, the position/scale of the asset is checked
+      via `ae_get_layer_info` (ground must be `[0,0]`, scale `[50,50]`)
+- [ ] Creation order: sky → background → ground → props → characters → objects
+      thrown → light/night overlay
+- [ ] Keyframe body parts in parent space; double hold (Δ1 frame) for inside cut
+      reused stage
+- [ ] Contact sheet for each stage visible to the eye (via relay if r2 is blocked), then
+      master contact sheet one time per stage
+- [ ] `apply_gradient` / `get_layer_info` / `export_*` are never inside `ae_batch`
+- [ ] Closing message: Ctrl+S, delete test comp, `aerender` command, compromise list

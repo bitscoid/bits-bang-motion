@@ -1,5 +1,37 @@
 # Changelog
 
+## 1.22.0 — 2026-12-18
+
+**English docs, no starters, kinetic-typography default, Three.js + type gates**
+
+- All skill documents are now English (user communication and delivery summary
+  stay Indonesian, like the other three BITS skills). `README.md` and
+  `CHANGELOG.md` were already English.
+- **Starters deleted** (`assets/starter-*.html`, 7 files) and the opener concept
+  catalogue removed; the agent builds each film from the architecture and the
+  topic instead of swapping text in a starter rig. The six old explainer style
+  names are now examples, not a menu; visual direction is composed from axes
+  (`bits-video-produksi: references/aturan-bersama.md` §14 +
+  `references/gaya-explainers.md`).
+- **Job types narrowed to two, kinetic typography by default**: opener/promo,
+  bumper/ident, intro/outro and title/lower-third are removed from the skill
+  (and from the shared §13); only kinetic typography (default) and explainer
+  remain, both served by every BITS skill.
+- **Three.js is mandatory and gated**: `qc/three_gate.py` fails until
+  `index.html` loads Three.js and builds a real scene (`THREE.WebGLRenderer` /
+  `THREE.Scene` / `THREE.PerspectiveCamera`); comments do not count.
+- **Type preset is required and gated**: `qc/type_gate.py` + `qc/type-presets.json`
+  (same eight registers/data as the other skills; `playful-bold` uses Quicksand
+  instead of the Baloo alias). Set `window.BITS_TYPE_PRESET` in `index.html`;
+  `custom` + `window.BITS_TYPE_CUSTOM` stays valid.
+- Gate parity: `qc/sync_gate.py`, `qc/geometry_gate.py`, `qc/type_gate.py`,
+  `qc/three_gate.py`, `qc/safe_band.py`, `qc/cek.py`, `qc/sync-cases.json` — same
+  contract as motion/remotion/hyperframes.
+- Shared support scripts aligned across the four skills (TTS, ASR, image-gen,
+  music, chip-centring, vo-pauses, kepala-ekspresi, make-cues).
+- New `references/kurva-gerak.md` (curves per role, velocity continuity, carrier
+  contract, review flags) — the CRAFT counterpart in the other skills.
+
 ## 1.21.0 — 2026-12-18
 
 **QC halaman jadi: `qc/sync_gate.py` + `qc/geometry_gate.py`**

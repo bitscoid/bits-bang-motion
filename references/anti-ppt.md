@@ -1,110 +1,109 @@
-# Anti-PPT — hukum desain adegan
+# Anti-PPT — scene design law
 
-Dokumen ini adalah alasan skill ini ada: hasil yang "secara teknis benar" tetap
-gagal bila terasa seperti presentasi PPT.
+This document is the reason this skill exists: consistent "technically correct" results
+it fails if it feels like a PPT presentation.
 
-## Kenapa model selalu jatuh ke pola slide
+## Why does the model always fall into the slide pattern
 
-Model dilatih menyusun INFORMASI: judul → penjelas → bukti pendukung.
-Struktur itu bagus untuk dokumen, dan fatal untuk motion graphic.
-Video promosi tidak menjelaskan — ia **menyatakan**, satu pukulan per shot,
-dan membiarkan gerakan + musik yang membawa emosinya. Kalau kamu merasa
-sebuah adegan "kurang informasi", itu justru tanda adegannya sudah benar.
+The model is trained to organize INFORMATION: title → explanation → supporting evidence.
+That structure is good for documents, and fatal for motion graphics.
+The promotional video doesn't explain — it **states**, one punch per shot,
+and let the movement + music carry the emotion. If you feel
+a scene with "lack of information", that's actually a sign that the scene is correct.
 
-## Tabel pelanggaran → perbaikan
+## Violation table → fix
 
-| Pelanggaran | Perbaikan |
+| Violation | Repair |
 |---|---|
-| Kicker "02 — FITUR" + judul 2 baris + body copy 2 baris + 4 chip badge, layout kolom kiri-kanan | Satu kalimat ≤ 5 kata di tengah-atas + satu objek produk naik ke tengah |
-| Tiga baris teks besar berisi tiga klaim "TANPA …" | Headline 2 kata + satu cara dari menu fitur (`opener-konsep.md`): satu fitur didemokan, kata berganti, objek bertransformasi, kartu dikocok, grid tile… — dipilih per proyek |
-| Opener produk B memakai kulit opener produk A (palet, glow, nebula, font yang sama) karena diambil dari starter/proyek lama | Gaya diturunkan dari brand B lewat style brief: palet dari logo/ikon B, font berkarakter lain, bahasa latar lain, tanda tangan gerak lain (SKILL.md Hukum #3) |
-| Semua judul KAPITAL SEMUA, font lebar bobot 800, selalu di tengah, masuk dengan stagger huruf yang sama — terasa kaku | Sentence case bobot 500, penekanan pada kata kunci (sorotan kata opsional — bisa juga kata per kata, ukuran, jeda, objek di samping kata), tanpa titik otomatis (tanda baca hanya bila mengubah arti), ukuran/arah/posisi bergantian (techniques.md §1) |
-| Setiap judul/klaim diakhiri titik, termasuk frase dua kata — terasa kaku dan seperti template | Default tanpa titik; `?` untuk pertanyaan sungguhan, titik hanya untuk gaya dua kalimat pendek yang disengaja dan konsisten (techniques.md §1 aturan 5) |
-| Ladang 96 batang cahaya putih ber-bloom di belakang judul — latar ramai, teks tidak kontras | Kantong gelap di bawah teks, partikel berwarna sisi gelap palet dan redup, ≤ 40 elemen terang, bloom hanya di objek (techniques.md §1b) |
-| Semua opener gelap dengan nebula/partikel, latar tidak pernah dipertimbangkan per segmen | Latar dari tema (gradien terang, warna lembut, blok warna, kertas, foto, atau gelap); pergantian diputuskan per segmen di style brief dan terjadi di balik cut/wipe (techniques.md §7b) |
-| Setiap opener memberi kata sorotan (garis bawah/pill) di setiap kalimat, atau memakai pill + bintang yang sama persis dengan proyek lain | Sorotan kata opsional dan diputuskan di style brief; bila dipakai, satu bentuk per video yang dipilih per proyek, tidak di setiap kalimat, ornamen hanya dari bentuk brand (techniques.md §1) |
-| Opener app/SaaS hanya menampilkan screenshot diam yang di-zoom atau digeser | UI dirakit ulang dari komponen produk, dipakai (kursor, jari, atau UI yang bereaksi sendiri), data mengisi, transisi dibawa UI (`opener-konsep.md` bagian animasi UI) |
-| Video ditempel layar penuh dengan `autoplay loop`, berjalan dengan jamnya sendiri, dan animasi lain berhenti selama klip diputar | Klip dipasang lewat `clip()` sebagai layer footage yang terikat timeline, dibungkus wadah/perangkat/bingkai yang ikut dianimasikan, teks dan anotasi tetap hidup di atasnya (techniques.md §9b) |
-| Dua opener untuk produk berbeda sama-sama berlatar batang/potongan cahaya melesat ke samping ("lane" / "range") — hasil aturan "objek melintas tiap detik" | Gerak latar dipilih dari menu techniques.md §7c (gradien berpindah, blob, grain hidup, sapuan cahaya, bentuk berputar, partikel naik, grid bernapas…) dan berbeda dari proyek sebelumnya; aliran horizontal hanya untuk tema kecepatan/aliran |
-| Transisi: balok/persegi warna datar raksasa menyapu miring di setiap cut ("kotak persegi aneh"), atau garis tipis menyapu | Menu transisi techniques.md §4c: push-through 3D, kartu berputar dari kedalaman, objek berketebalan melewati lensa, mask bentuk brand, sapuan cahaya; minimal dua jenis, satu berkedalaman, wipe ≤ 2 |
-| Latar flat satu warna (gelap atau terang) dari awal sampai akhir | Permukaan latar ≥ 2 lapis dari menu §7d: glow horizon, duotone diagonal, mesh blob, spotlight + tint, langit berlapis, tekstur — warna dari palet |
-| Latar diam, atau warna latar tidak pernah berganti walau segmen/energi berubah | Latar selalu bergerak (§7c); warna latar boleh berganti kapan dibutuhkan asal ada pemicu terlihat: benda menutup lensa, aksi UI, push ke bidang warna, medan menyapu, cut di ketukan (techniques.md §7b) |
-| Menyalin palet, font, dan tata letak video referensi yang disodorkan user | Ambil ritme dan energinya saja; kulit lahir dari tema produk — katakan itu ke user satu kalimat |
-| Menampilkan `com.example.app` (nama package) di adegan CTA | Dihapus. User tidak peduli; kalau perlu, cukup baris hasil pencarian store |
-| Teks in/out dengan kamera statis | Ukuran shot berganti ke elemen yang sedang bercerita (techniques.md §3b) + koreografi elemen beririsan (§4b); napas kamera sebagai lapisan dasar; push-through hanya bila termotivasi, ±1 per video |
-| "Zoom in-out" dikerjakan sebagai napas kamera beberapa persen — tidak terlihat, video tetap terasa statis | Pergantian ukuran shot yang jelas: kamera mendekat ke elemen (medium close-up / close-up) lalu mundur ke wide saat komposisi butuh seluruh frame; label di lapisan layar supaya tidak terpotong (techniques.md §3b) |
-| Glow tebal 4 lapis di semua judul | Judul putih bersih + drop shadow tipis; glow disimpan untuk OBJEK (objek produk, ornamen) |
-| Latar warp 520 garis putih panjang | 300 partikel pendek berwarna gelap senada — latar tidak boleh bersaing dengan subjek |
-| Latar biru merata (flat) | Gradasi vertikal tegas: nyaris hitam di atas, menyala di horizon bawah |
-| Elemen UI (badge status) muncul mendahului kalimat utamanya | Urutan atensi: kalimat → objek utama → detail pendukung |
-| Zoom push-through dipakai di SEMUA transisi | Perpustakaan gerakan: spin, yaw 3D, roll, elemen terbang melewati lensa; zoom hanya saat termotivasi (mis. menyelam ke layar mockup). "Satu jenis transisi di semua cut" = template transisi PPT, cuma versi mahal |
-| Whip-pan translasi — tepi panggung tersingkap jadi gap hitam | Terbaca "pindah halaman". Jangan pernah menggeser dunia sampai tepinya terlihat |
-| Spin/yaw/roll kejut (zoom+putar tiba-tiba dengan blur di tiap cut) | Itu bahasa PRESET editor video, bukan motion design. Ganti: kamera bernapas + koreografi elemen beririsan + object wipe |
-| Demo UI terasa statis: UI penuh di frame, kamera diam, hanya kursor bergerak, klik terlalu kecil untuk terbaca | Kamera mengikuti interaksi bila perlu: dekati area yang akan diklik (scale 1,4–2,2, 0,6–0,9 dtk ease in-out), klik terbaca, lalu mundur/geser ke hasilnya; tidak di setiap klik (techniques.md §8) |
-| Opener produk berbeda-beda keluar dengan kerangka sama: teks zoom lalu keluar ke kiri, tiga tile fitur, kotak input diketik, hook → fitur → fitur → janji → logo → CTA — kesannya template walau warnanya baru | Tiga kandidat konsep dari `opener-konsep.md`, satu dipilih dari sifat produk; sidik jari struktur berbeda dari opener sebelumnya; komponen kanonik maks dua dan hanya bila dituntut konsep |
+| Kicker "02 — FEATURES" + 2 line title + 2 line body copy + 4 badge chips, left-right column layout | One sentence ≤ 5 words in the middle-up + one product object up to the middle |
+| Three large lines of text contain three claims "WITHOUT …" | Headline 2 words + one visual response chosen from the topic: one feature demoed, words change, objects transform, cards are shuffled, grid tiles… — selected per project |
+| Product B's film uses product A's film skin (same palette, glow, nebula, font) because it was copied from another project | Style derived from brand B via style brief: palette from B's logo/icon, another character font, another background language, another movement signature (SKILL.md Law #3) |
+| All titles ALL CAPITAL, 800 weight wide font, always centered, entered with the same letter stagger — feels stiff | Sentence case weight 500, emphasis on keywords (optional word highlighting — can also be word for word, size, pause, object next to word), no automatic periods (punctuation only when changing meaning), alternating size/direction/position (techniques.md §1) |
+| Every title/claim ends in a period, including two-word phrases — feels stiff and template-like | Default no dot; `?` for a real question, a period only for a deliberate two-short-sentence stylengaja dan konsisten (techniques.md §1 aturan 5) |
+| Field of 96 stems of blooming white light behind the title — busy background, no contrasting text | Dark pockets under the text, colored particles on the dark side of the palette and dim, ≤ 40 light elements, bloom only on objects (techniques.md §1b) |
+| All films are dark with nebulae/particles, background is never considered per segment | Background of the theme (light gradient, soft color, color block, paper, photo, or dark); Changes are decided per segment in the style brief and occur behind cut/wipe (techniques.md §7b) |
+| Each film puts a highlight word (underline/pill) in each sentence, or uses the exact same pill + star as another project | Word highlighting is optional and decided upon in the style brief; if used, one shape per video selected per project, not in every sentence, ornamentation only from brand shapes (techniques.md §1) |
+| A product-UI film only displays a still screenshot that is zoomed or panned | UI reassembled from product components, instantiated (cursor, finger, or self-reacting UI), data populates, transitions carried UI (built from the topic's UI) |
+| The video is pasted full screen with `autoplay loop`, runs on its own clock, and other animations stop while the clip is playing | Clips are installed via
+| Two films for different topics both have a backdrop of bars/pieces of light shooting sideways ("lane" / "range") — the result of the "object passes every second" rule | The background motion is selected from the techniques.md §7c menu (moving gradients, blobs, live grains, light washes, rotating shapes, rising particles, breathing grids…) and is different from previous projects; horizontal flow only for speed/flow themes |
+| Transitions: giant flat blocks/squares of color sweeping at an angle across each cut ("strange square squares"), or thin lines sweeping | Techniques.md transition menu §4c: 3D push-through, card rotating from depth, thickness object passing through lens, brand shape mask, light wash; minimum two types, one depth, wipe ≤ 2 |
+| Flat background of one color (dark or light) from beginning to end | Background surface ≥ 2 layers from menu §7d: glow horizon, diagonal duotone, mesh blob, spotlight + tint, layered sky, texture — colors from palette |
+| The background is still, or the background color never changes even though the segment/energy changes | The setting is always moving (§7c); background color can change when needed as long as there is a visible trigger: object closes lens, UI action, push to color field, field sweep, cut on tap (techniques.md §7b) |
+| Copy palettes, fonts, and layouts of user-submitted reference videos | Just take the rhythm and the energy; skin is born from the theme of the product — tell it to the user in one sentence |
+| Displays `com.example.app` (package name) in the CTA | scene Deleted. Users don't care; if necessary, just search results row store |
+| Text in/out with static camera | Shot size changes to storytelling elements (techniques.md §3b) + choreography of intersecting elements (§4b); camera breath as base layer; push-through only when motivated, ±1 per video |
+| “Zoom in-out” is done as the camera breathes a few percent — not visible, the video still feels static | Clear change of shot size: the camera gets closer to an element (medium close-up / close-up) then back to wide when the composition takes up the entire frame; labels on screen layers so they don't get cut off (techniques.md §3b) |
+| 4 layers of thick glow on all titles | Pure white title + light drop shadow; glow is saved for OBJECTS (product objects, ornaments) |
+| Warp background 520 long white lines | 300 short particles in matching dark colors — the background should not compete with the subject |
+| Evenly blue background (flat) | Bold vertical gradation: almost black above, blazing on the lower horizon |
+| The UI element (status badge) appears before the main sentence | Order of attention: sentence → main object → supporting details |
+| Push-through zoom is used in ALL transitions | Motion library: spin, 3D yaw, roll, elements flying through the lens; zoom only when motivated (e.g. diving into a mockup screen). "One type of transition in all cuts" = PPT transition template, only expensive version |
+| Whip-pan translation — the edge of the stage opens into a black gap | It read "move page". Never move the world until the edge is visible |
+| Surprise spin/yaw/roll (zoom+spin suddenly with blur in each cut) | That's the PRESET language of video editors, not motion design. Replace: breathing camera + choreography of intersecting elements + object wipe |
+| The demo UI felt static: UI full in frame, camera still, only cursor moving, clicks too small to read | The camera follows the interaction if necessary: ​​get close to the area to be clicked (scale 1.4–2.2, 0.6–0.9 s ease in-out), click read, then back/pan to the result; not on every click (techniques.md §8) |
+| Different films come out with the same framework: text zooms in then pops out to the left, three feature tiles, typed input box, hook → features → features → promise → logo → CTA — looks like a template even though the colors are new | Three candidate concepts from `film-konsep.md`, one selected from the nature of the product; the fingerprint structure is different from the previous film; canonical components max two and only if required concept |
 
-## Pola gagal yang umum pada explainer
+## Common failure patterns in explainers
 
-Contoh explainer sejarah 30 dtk, 6 adegan, yang terasa seperti PPT. Kodenya:
+Example of a 30 sec, 6 scene history explainer, that feels like a PPT. The code:
 
-| Yang dibuat | Kenapa PPT | Yang seharusnya |
+| Which is made | Why PPT | Which should be |
 |---|---|---|
-| 6 × `<section class="scene">` berisi foto full-bleed, dinyalakan `autoAlpha` bergantian | Ganti section = ganti slide, apa pun transisinya | Satu dunia yang mengalir; adegan berganti karena kamera/dunia bergerak atau whip ke sudut lain |
-| Tiap section: eyebrow (kicker) + judul 2 baris + kredit | Tiga tingkat teks = layout slide | Satu angka/kalimat besar + satu label yang hidup di dunia |
-| Gerak hanya Ken Burns foto 1.08 → 1.015 dan scale bump `#world` 1.12 → .96 di tiap cut | Gerak yang sama di semua cut = template | Parallax, objek melintas, whip, instrumen (peta/profil/speedometer), kamera bernapas beda per momen |
-| Light leak di setiap cut | Preset editor video | Simpan untuk satu momen istimewa |
-| Tidak ada subjek yang bertahan antar adegan | Tidak ada yang "dibawa" penonton | Hero hadir > 60 % durasi |
+| 6 × `<section class="scene">` contains full-bleed photos, alternately lit `autoAlpha` | Change section = change slide, regardless of transition | One flowing world; the scene changes because the camera/world moves or whips to another angle |
+| Each section: eyebrow (kicker) + 2 line title + credits | Three levels of text = slide layout | One big number/sentence + one label that lives in the world |
+| Motion only Ken Burns photo 1.08 → 1.015 and scale bump `#world` 1.12 → .96 in each cut | The same motion in all cut = template | Parallax, passing objects, whip, instruments (map/profile/speedometer), camera breathes differently per moment |
+| Light leak in every cut | Video editor presets | Save it for one special moment |
+| No subject persists between scenes | There is nothing for the audience to “take” | Hero present > 60 % duration |
 
-Pelajaran: hukum naratif saja tidak cukup; perlu larangan struktural yang bisa diperiksa dari kode
-(SKILL.md → "Larangan struktural") dan starter yang memaksa rig yang benar
-(`assets/starter-explainer.html`).
+Lesson: narrative law alone is not enough; need structural restrictions that can be checked from code
+(SKILL.md → “Structural prohibitions”) and a visual direction composed from the topic with no starter template.
 
-## Prinsip yang bisa dibawa ke proyek mana pun
+## Principles that can be brought to any project
 
-1. **Satu shot = satu pernyataan.** Kalimat ≤ 5 kata lebih kuat daripada
-   kalimat lengkap. "Dua kata. Satu pukulan." mengalahkan "Aplikasi ini
-   bisa melakukan X, Y, dan Z untuk kamu".
-2. **Hierarki atensi per adegan:** kalimat dulu, objek utama menyusul,
-   detail paling akhir — jangan pernah terbalik.
-3. **Teks panjang adalah bug.** Kalau sebuah klaim butuh > 6 kata,
-   pecah jadi dua adegan atau ubah jadi visual (ikon, angka, mockup).
-4. **Metadata bukan konten.** Nama package, URL panjang, versi, footnote —
-   buang. Penonton awam tidak membacanya, penonton teknis tidak membutuhkannya.
-5. **Mockup UI adalah pengecualian teks banyak** — layar aplikasi boleh penuh
-   teks kecil karena ia dibaca sebagai GAMBAR, bukan sebagai teks. Justru
-   itu: mockup harus setia pada aplikasi aslinya (font, warna, layout).
-6. **Gerakan adalah kalimatnya juga.** Zoom masuk = penekanan; pan menyusur =
-   pengungkapan bertahap; pull-back = reveal; bounce kecil = playful.
-   Pilih gerakan yang searti dengan kalimatnya, jangan acak.
-7. **Transisi ala motion designer, bukan preset editor.** Dua kegagalan
-   umum: whip translasi menyingkap tepi ("pindah halaman"); spin/yaw kejut
-   terbaca efek preset editor. Yang benar:
-   (a) kamera BERNAPAS — drift zoom pelan tanpa henti, tak pernah
-   menyentak; (b) perpindahan dikerjakan KOREOGRAFI ELEMEN yang keluar-
-   masuk beririsan waktu; (c) OBJECT WIPE — sebuah elemen/ornamen menyapu
-   dekat lensa menutup frame, adegan berganti di baliknya; (d) zoom cepat
-   hanya bila TERMOTIVASI (menyelam ke layar mockup). Efek kejut apa pun
-   (zoom/putar tiba-tiba + blur di tiap cut) adalah tanda bahaya.
-8. **Kamera adalah pemersatu.** Sekali kamu punya rig kamera yang menggerakkan
-   seluruh dunia, adegan-adegan terpisah terasa satu film. Tanpa itu,
-   berapapun polesan per adegan, hasilnya tetap deck yang di-autoplay.
-9. **Ritme keluar-masuk asimetris.** Masuk pelan-tegas (0.7–1.3 detik,
-   `power4.out`), keluar cepat (0.35–0.55 detik, `power2.in`). Simetris
-   terasa mekanis.
-10. **Pilih 1–2 momen istimewa.** Efek paling mahal (pan 3D per kata, logo
-   build-on) dipakai sekali-dua kali saja. Dipakai di semua tempat,
-   berhenti terasa istimewa.
-11. **Kalau ragu, gelapkan latarnya dan besarkan teksnya.** Kontras adalah
-    produksi termurah yang paling sering dilupakan.
+1. **One shot = one statement.** Sentences ≤ 5 words are stronger than
+   complete sentence. "Two words. One hit." beat "This app
+   can do X, Y, and Z for you."
+2. **Attention hierarchy per scene:** sentence first, main object next,
+   the very last detail — never reverse.
+3. **Long text is a bug.** If a claim requires > 6 words,
+   break it into two scenes or turn it into a visual (icons, numbers, mockups).
+4. **Metadata is not content.** Package name, long URL, version, footnote —
+   throw it away. The lay audience doesn't read it, the technical audience doesn't need it.
+5. **UI Mockup is text-heavy excluded** — app screen may be full
+   small text because it is read as an IMAGE, not as text. Precisely
+   that: the mockup must be faithful to the original application (fonts, colors, layout).
+6. **Movement is the sentence too.** Zoom in = emphasis; pan along =
+   gradual disclosure; pull-back = reveal; small bounce = playful.
+   Choose movements that are meaningful to the sentence, not random.
+7. **Motion designer style transitions, not editor presets.** Two failures
+   general: translational whip uncovers edge ("moves page"); spin/yaw shock
+   read the editor's preset effects. The truth:
+   (a) BREATHE camera — slow zoom drift without stopping, never
+   jerking; (b) displacement is carried out CHOREOGRAPHY OF ELEMENTS that come out
+   enter over time; (c) OBJECT WIPE — a sweeping element/ornament
+   as the lens closes the frame, the scene changes behind it; (d) fast zoom
+   only when MOTIVATED (dive into the mockup screen). Any shock effect
+   (sudden zoom/rotate + blur in each cut) is a danger sign.
+8. **The camera is the unifier.** Once you have a camera rig that drives
+   all over the world, separate scenes feel like one film. Without it,
+no matter how many polishes per scene, the result is still an autoplay deck.
+9. **Asymmetrical in-out rhythm.** Slow-firm entry (0.7–1.3 seconds,
+   `power4.out`), fast exit (0.35–0.55 seconds, `power2.in`). Symmetrical
+   feels mechanical.
+10. **Choose 1–2 special moments.** Most expensive effects (3D pan per word, logo
+   build-on) only used once or twice. Used everywhere,
+   stopped feeling special.
+11. **When in doubt, darken the background and make the text bigger.** Contrast is
+    the cheapest production that is most often forgotten.
 
-## Kalibrasi rasa (heuristik cepat)
+## Flavor calibration (fast heuristic)
 
-Screenshot sebuah frame lalu tanya:
+Screenshot a frame then ask:
 
-- Bisakah frame ini jadi slide korporat tanpa diubah? → gagal, rombak.
-- Apakah mataku tahu harus melihat ke mana dalam 0,2 detik? → kalau tidak,
-  kurangi elemen.
-- Kalau semua teks disembunyikan, apakah latarnya masih menarik tapi tidak
-  berisik? → keduanya harus ya.
-- Apakah ada sesuatu yang BERGERAK karena kamera, bukan karena elemen
-  menganimasikan dirinya sendiri? → harus ya di tiap transisi.
+- Can this frame be a corporate slide without being changed? → fail, overhaul.
+- Do my eyes know where to look in 0.2 seconds? → otherwise,
+  subtract elements.
+- If all the text were hidden, would the background still be interesting but not
+  noisy? → both must be yes.
+- Is something MOVING because of the camera, not because of the elements
+  animate itself? → must be yes at every transition.

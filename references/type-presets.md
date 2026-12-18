@@ -1,44 +1,50 @@
-# Type presets — delapan register, bukan katalog terkunci
+# Type presets — eight registers, not a locked catalogue
 
-Delapan titik awal untuk memilih tipografi dari **topik**, bukan dari kebiasaan.
-Tidak ada font yang terpasang di mesin: setiap keluarga diunduh dari Google Fonts
-ke `assets/fonts/` proyek (atau dimuat dari CDN untuk build satu-berkas) dan
-dirujuk dari sana. Tabel ini menyebut keluarga yang sudah terbukti; memakai
-keluarga lain yang lebih cocok dengan topik **selalu sah** — sebutkan alasannya
-di satu kalimat.
+Eight starting points for choosing typography from the **topic**, not from habit.
+No font is installed on the machine: every family is downloaded from Google Fonts
+into the project's `assets/fonts/` and referenced from there. A family that fits
+the topic better is **always valid** — say why in one sentence.
 
-Tidak ada daftar font terlarang. Yang dilarang hanya mempertahankan default
-karena itu jalur termurah: scaffold yang mengirim satu pasangan menghasilkan
-pasangan itu di semua topik.
+The eight registers and their data (`display`, `meta`, `accent`, weights,
+`capRatio`) are **identical to the other three BITS skills** (`qc/type-presets.json`).
+`playful-bold` uses Quicksand; there is no per-engine alias.
 
-## Cara memakai
+## How to use it
 
-1. Baca register topiknya lebih dulu (berita? sejarah? angka? sistem?).
-2. Pilih satu baris, lalu ambil tiga peran: **display** (judul/angka), **meta**
-   (label, satuan, kredit), **accent** (tulisan tangan/sorotan) — accent opsional.
-3. Periksa `capRatio` sebelum mengunci ukuran: `size = target_cap_px / capRatio`.
-   Ambang cap height dan skala px panggung 1080 ada di
-   `references/explainer.md` → ukuran teks minimum.
-4. Sebutkan preset + alasannya di pesan penyerahan. Satu video satu register.
+1. Read the topic's register first (news? history? numbers? systems?).
+2. Pick a row and set the variable in `index.html`'s `<head>`:
+   `window.BITS_TYPE_PRESET = 'editorial';`
+   A family outside the table is valid: `window.BITS_TYPE_PRESET = 'custom';`
+   plus `window.BITS_TYPE_CUSTOM = {display: '...', meta: '...', accent: '...'};`.
+3. Take three roles: **display** (headline/number), **meta** (label, unit,
+   credit), **accent** (handwriting/highlight) — accent is optional.
+4. Check `capRatio` before locking sizes (`size = target_cap_px / capRatio`;
+   4% / 2.5% of the short side, `references/explainer.md`).
+5. Run `python3 qc/type_gate.py` — it fails when the key is missing/empty/unknown,
+   one family holds two roles, a family is not declared by `@font-face` with its
+   file in `assets/fonts/` (or a Google Fonts link), or `capRatio` data is malformed.
+   `custom` is checked too. A repeat in the same folder is only a note.
+6. Name the preset and the reason in the delivery message. One film, one register.
 
-## Delapan register
+## The eight registers
 
-| Preset | Cocok untuk | Display | Meta | Accent | capRatio (D / M / A) |
+| Preset | Fits | Display | Meta | Accent | capRatio (D / M / A) |
 |---|---|---|---|---|---|
-| `playful-rounded` | topik ringan: makanan, kebiasaan, anak, sains sehari-hari | Fredoka 600 | JetBrains Mono 500 | Caveat 700 | 0,71 / 0,73 / 0,66 |
-| `playful-bold` | energik tapi hangat: fitness, produktivitas, how-to | Baloo 2 700 | Nunito 700 | Patrick Hand 400 | 0,69 / 0,71 / 0,68 |
-| `poster-display` | budaya, musik, opini — judul adalah desainnya | Shrikhand 400 | Poppins 600 | Caveat 700 | 0,70 / 0,70 / 0,66 |
-| `editorial` | esai, sejarah, analisis — suaranya tertulis | Fraunces 700 | JetBrains Mono 500 | Caveat 700 | 0,70 / 0,73 / 0,66 |
-| `archival` | finansial, hukum, dokumen, arsip | Libre Caslon Text 700 | Space Mono 700 | Kalam 700 | 0,68 / 0,71 / 0,68 |
-| `kinetic-impact` | statistik, rekor, hook, olahraga — angkanya argumen | Anton 400 | JetBrains Mono 500 | Caveat 700 | 0,73 / 0,73 / 0,66 |
-| `technical` | sistem, kode, data, infrastruktur | Space Grotesk 700 | IBM Plex Mono 500 | Kalam 700 | 0,72 / 0,72 / 0,68 |
-| `handwritten` | orang pertama, diary, reflektif | Caveat 700 | Nunito 600 | Indie Flower 400 | 0,66 / 0,71 / 0,68 |
+| `playful-rounded` | a light topic: food, habits, kids, everyday science | Fredoka 600 | JetBrains Mono 500 | Caveat 700 | 0.71 / 0.73 / 0.66 |
+| `playful-bold` | energetic but warm: fitness, productivity, how-to | Quicksand 700 | Nunito 700 | Patrick Hand 400 | 0.70 / 0.71 / 0.68 |
+| `poster-display` | culture, music, opinion — the headline is the design | Shrikhand 400 | Poppins 600 | Caveat 700 | 0.70 / 0.70 / 0.66 |
+| `editorial` | essay, history, analysis — the voice is written | Fraunces 700 | JetBrains Mono 500 | Caveat 700 | 0.70 / 0.73 / 0.66 |
+| `archival` | financial, legal, documents, archives | Libre Caslon Text 700 | Space Mono 700 | Kalam 700 | 0.68 / 0.71 / 0.68 |
+| `kinetic-impact` | statistics, records, hooks, sports — the number is the argument | Anton 400 | JetBrains Mono 500 | Caveat 700 | 0.73 / 0.73 / 0.66 |
+| `technical` | systems, code, data, infrastructure | Space Grotesk 700 | IBM Plex Mono 500 | Kalam 700 | 0.72 / 0.72 / 0.68 |
+| `handwritten` | first-person, diary, reflective | Caveat 700 | Nunito 600 | Indie Flower 400 | 0.66 / 0.71 / 0.68 |
 
-## Batas kebebasan
+## Limits of freedom
 
-Yang tidak boleh dilanggar bukan nama keluarganya, melainkan tiga hal:
+What may not be broken is not the family name, but three things:
 
-- **Font display ≠ font mockup UI.** Mockup memakai font produk aslinya.
-- **Tiga peran tidak dipegang satu keluarga** kecuali memang dirancang begitu
-  (satu grotesk dengan tiga bobot) — keputusan yang disebutkan, bukan kelalaian.
-- **Font asli lewat kode**, tidak pernah teks yang digambar oleh image generator.
+- **Cap height**, not font size: 4% (primary) and 2.5% (supporting) of the short
+  side of the frame.
+- **Three roles may not share one family** unless designed that way (e.g. one
+  grotesk in three weights) — and that is a stated decision, not an oversight.
+- **Real fonts through code**, never text drawn by an image generator.

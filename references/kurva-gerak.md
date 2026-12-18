@@ -1,85 +1,84 @@
-# Kurva gerak — peran, kontinuitas kecepatan, kontrak carrier, dan bendera review
+# Motion curves — roles, speed continuity, carrier contracts, and review flags
 
-Baca ini sebelum menulis kode timeline, dan baca lagi saat sebuah transisi
-terasa salah.
+Read this before writing timeline code, and read it again during a transition
+feels wrong.
 
-Sumber yang sama dengan `CRAFT.md` di skill Remotion/HyperFrames:
-`Tarquished/motioner` (MIT, © 2026 Motioner contributors), ditulis untuk
-60 fps dan edit berbasis musik. Workflow ini berjalan di **30 fps** dan
-dipimpin **voiceover**, jadi angka frame dibagi dua dan tiap referensi beat
-adalah kata yang diucapkan dari `audio/cues.js` — bukan detik musik. Beda
-mesin dengan versi lain: di sini kurva hidup di GSAP
-(`power4.out`, `back.out(1.4)`, `expo.out`), satu timeline `paused` yang
-di-`seek`, dan tiap adegan satu dunia yang dikamera — bukan slide yang
-menyala-mati.
+Same source as `CRAFT.md` on Remotion/HyperFrames skill:
+`Tarquished/motioner` (MIT, © 2026 Motioner contributors), written for
+60 fps and music based editing. This workflow runs at **30 fps** and
+led by **voiceover**, so the frame number is divided by two and each beat references
+is the spoken word of `audio/cues.js` — not seconds of music. Different
+machines with other versions: here the live curve in GSAP
+(`power4.out`, `back.out(1.4)`, `expo.out`), one timeline `paused`
+in-`seek`, and each scene is a camera world — not a slide
+on-off.
 
-## 1. Kurva per peran
+## 1. Curve per role
 
-Pilih kurva dari **apa gerakannya**, bukan dari rasa sesaat.
+Choose curves based on **what the movement is**, not from how it feels in the moment.
 
-| Peran | GSAP | Catatan |
+| Role | GSAP | Notes |
 |---|---|---|
-| Sesuatu datang; dunia merespons | `power4.out`, 0,3–0,5 dtk | mulai cepat, mendarat panjang — default masuk |
-| Objek berpindah A→B; gerak kamera | `power2.inOut` atau `sine.inOut` | simetris, tanpa patahan kecepatan |
-| Carrier morph / elemen bersama | `power3.inOut` | tengah mantap, mendarat lembut |
-| Reveal tumbuh dari sebuah elemen | `power3.out` dari posisi elemen itu | meninggalkan pelan, mengisi cepat |
-| Whip / push-through | `power3.in` keluar, `power4.out` masuk | tengah ganas, dipotong di puncak |
-| Keluar frame | `power2.in`, 0,12–0,18 dtk | hanya bila benar-benar pergi |
-| Wind-up sebelum gerak besar | gerak kecil berlawanan dulu | 5–10% jarak |
-| Umpan balik taktil | `back.out(1.4–3)` | overshoot hanya untuk benda yang "terhantam" |
-| Element masuk dari bawah (cutout) | `back.out(1.4)` + drop-shadow | kartun panggung, kolase |
+| Something comes; the world responds | `power4.out`, 0.3–0.5 sec | fast start, long landing — default login |
+| The object moves A→B; camera movement | `power2.inOut` or `sine.inOut` | symmetrical, without velocity breaks |
+| Carrier morph / shared element | `power3.inOut` | steady center, soft landing |
+| Reveal grows from an element | `power3.out` from that element's position | leaves slow, fills fast |
+| Whip/push-through | `power3.in` is out, `power4.out` is in | middle fierce, cut at the peak |
+| Exit frame | `power2.in`, 0.12–0.18 sec | only when it really goes |
+| Wind-up before big moves | small movement in the opposite direction first | 5–10% distance |
+| Tactile feedback | `back.out(1.4–3)` | overshoot only for "hit" objects |
+| Elements enter from the bottom (cutout) | `back.out(1.4)` + drop-shadow | stage cartoon, collage |
 
-Tidak pernah `linear` untuk gerak yang terlihat, kecuali drift konstan dan
-putaran loop. Tidak pernah scale dari 0 untuk elemen UI-like: mulai 0,6–0,85
-dengan opacity 0.
+Never `linear` for any visible motion, except constant drift and
+round loop. Never scale from 0 for UI-like elements: from 0.6–0.85
+with opacity 0.
 
-## 2. Kontinuitas kecepatan — penyebab "patah-patah"
+## 2. Speed ​​continuity — the cause of "flaps"
 
-Mata melihat akselerasi, bukan posisi. Di 30 fps patahan kecepatan **dua
-kali lebih terlihat** daripada di 60: tiap frame melangkah lebih jauh, jadi
-patahannya mendarat di frame yang disadari penonton.
+The eye sees acceleration, not position. At 30 fps speed break **two
+times more visible** than at 60: each frame goes further, so
+the fracture lands in the frame that the audience is aware of.
 
-- **Melewati sebuah key:** jangan merangkai dua tween yang masing-masing
-  ease ke nol di key itu. Satu gerak satu tween melalui key-nya; jeda nyata
-  diberi tanda eksplisit (`tl.to({}, {duration: x})`).
-- **Satu kurva per gestur.** Jangan menyambung bagian cepat dan bagian lambat.
-- **Mulai dari diam.** Periksa kurva dengan menghitung jarak per frame untuk
-  panjang gerak yang sebenarnya, bukan dengan mata: gerak 700 px, 15 frame
-  pada `power4.out` berjalan kira-kira 3, 9, 17, 28, 40 px per frame — kurva
-  yang curam berjalan 16, 64, 140 px per frame dan terbaca teleport.
-- **Gerak idle berakhir dengan kecepatan nol di titik serah.** Bob yang
-  ditulis `sin` berada pada kecepatan penuh saat melintas nol — bentuk dengan
-  `sin²`, atau redam amplitudonya sebelum gerak lain mengambil alih elemen.
-- **Kamera bernapas tidak boleh menyentak**: drift `sine.inOut` berantai
-  tanpa lompatan (`references/techniques.md` §4b); rantai yang melompat
-  menghasilkan HITCH di tiap sambungan.
-- **Denyut butuh attack.** Elemen yang melompat ke tinggi penuh dalam satu
-  frame terbaca glitch: naik 2 frame, turun 8–12.
+- **Skip a key:** do not string two tween together
+  ease to zero in that key. One move a tween through the key; real pause
+  marked explicitly (`tl.to({}, {duration: x})`).
+- **One curve per gesture.** Don't connect fast parts and slow parts.
+- **Start from rest.** Check the curve by calculating the distance per frame for
+  actual motion length, not by eye: 700 px motion, 15 frames
+  on `power4.out` it runs roughly 3, 9, 17, 28, 40 px per frame — curve
+  the steep ones run 16, 64, 140 px per frame and read teleport.
+- **Idle motion ends at zero speed at the handover point.** A bob written with `sin` is at full speed when it passes zero — shape it with
+  `sin²`, or dampen the amplitude before another motion takes over the element.
+- **Camera breathing should not jerk**: chained `sine.inOut` drift
+  no jump (`references/techniques.md` §4b); chain that jumps
+  generates a HITCH at each connection.
+- **Pulse requires attack.** Element that jumps to full height in one
+  frames read glitch: up 2 frames, down 8–12.
 
-## 3. Waktu pada 30 fps
+## 3. Time at 30 fps
 
-Dibagi dua dari sumber 60 fps; titik awal, lalu nilainya dari contact sheet.
+Halved from a 60 fps source; starting point, then the value from the contact sheet.
 
-| Aksi | Frame |
+| Action | Frames |
 |---|---|
-| Pop chip / badge | 5–8 |
-| Masuk kartu / panel | 9–14 |
-| Morph elemen bersama besar | 15–20 |
-| Flood / reveal layar penuh | 20–25 |
-| Push kamera halus | 30–75 |
-| Stagger antar saudara | 2–4 |
-| Tahan agar terbaca satu baris | 24 + 8 per kata (0,8 s + 0,25 s/kata) |
-| Masuk teks per kata (`saySync`) | 0,3–0,45 dtk per kata, `power4.out` |
+| Pop chip/badge | 5–8 |
+| Login card / panel | 9–14 |
+| Large shared element morphs | 15–20 |
+| Flood / reveal full screen | 20–25 |
+| Smooth camera push | 30–75 |
+| Stagger between siblings | 2–4 |
+| Hold to read one line | 24 + 8 per word (0.8 s + 0.25 s/word) |
+| Enter text per word (`saySync`) | 0.3–0.45 sec per word, `power4.out` |
 
-Cut tajam dan pendaratan morph diletakkan **di kata yang diucapkan**, bukan
-di beat musik: narasi yang memimpin. Waktu katanya dari `audio/cues.js`
-(`window.CUES.voDelay` + `seg.words[i].t`), bukan dari musik dan bukan dari
-hitungan detik. Aturan saySync: `references/voiceover.md` §5.
+Sharp cuts and morph landings are put **in the spoken word**, right
+on the beat of the music: the narrative takes the lead. The time said it was from `audio/cues.js`
+(`window.CUES.voDelay` + `seg.words[i].t`), not from music and not from
+seconds. saySync rule: `references/voiceover.md` §5.
 
-## 4. Kontrak carrier (transisi antar adegan)
+## 4. Carrier contract (transition between scenes)
 
-Tiap morph punya **sumber** (digambar adegan lama), **carrier** (digambar
-hanya selama morph) dan **target** (digambar adegan baru):
+Each morph has a **source** (old scene drawn), **carrier** (drawn
+only during morph) and **target** (new scene drawn):
 
 ```
 t   <  mulai         sumber saja
@@ -87,108 +86,108 @@ mulai <= t < akhir   carrier saja   (frame pertama = piksel sumber, terakhir = p
 t   >= akhir         target saja
 ```
 
-Di mesin GSAP carrier biasanya satu elemen DOM yang di-tween menyeberang
-adegan; kontraknya tetap sama, dan tiap butir di bawah lahir dari kegagalan
-nyata:
+In GSAP carrier machines usually one DOM element is tween across
+scene; the contract remains the same, and each item below was born out of failure
+real:
 
-1. **Hitung rect sumber dari fungsi yang menggambar sumber**, pada `mulai` —
-   termasuk wobble idle, kamera, dan anticipasi. Carrier yang berangkat dari
-   posisi "desain" melompat di frame pertamanya.
-2. **Target identik piksel dengan frame terakhir carrier**: rect, radius,
-   fill, shadow, ukuran konten. Definisikan keduanya dari satu konstanta
-   bersama, bukan dengan mata.
-3. **Satu carrier per elemen yang berpindah.** Kartu menjadi layar sementara
-   judul dan barisnya ikut: carrier untuk wadah *dan* satu per anak — konten
-   yang dibawa wadah harus mengecualikan mereka, atau judul tergambar dua
-   kali.
-4. **Stagger dengan delay di dalam jendela**, bukan dengan menggeser `start`.
-   `start` yang bergeser menyisakan elemen tak digambar siapa pun satu-dua
-   frame.
-5. **Konten berganti berurutan**: konten lama selesai sebelum konten baru
-   mulai.
-6. **Geometri, bukan skala.** Animasikan rect/radius/posisi. `scale`
-   mendistorsi sudut, border, shadow, dan melembutkan teks.
-7. **Satu kurva untuk seluruh grup**, supaya serah terima terbaca satu
-   gerakan.
-8. **Sisa adegan baru datang di sekitar atau setelah carrier**, stagger ke
-   luar. Jangan sudah duduk di belakangnya.
-9. **Hanya carrier bergerak kecepatan penuh.** Yang lain sudah pergi atau
-   sudah konvergen.
-10. **Konten yang dibawa tetap hidup.** Render dengan frame *kini*, bukan
-    `mulai` — snapshot beku berhenti bergerak selama morph lalu teleport di
-    frame terakhir.
-11. **Cocokkan semua properti di dua frame serah**: rect, radius, fill,
-    border, shadow, glow, dekorasi, dan gerak.
-12. **Yang di luar carrier keluar dengan animasi**, fade 4–6 frame di
-    sekitar `mulai`. Tidak pernah menghilang di frame serah.
+1. **Compute the source rect from the function that draws the source**, on `mulai` —
+   including idle wobble, cam, and anticipation. Carrier departing from
+   the "design" position jumps in its first frame.
+2. **Target pixels identical to the last frame of the carrier**: rect, radius,
+   fill, shadow, content size. Define both from one constant
+   together, not with the eyes.
+3. **One carrier per moving element.** The card becomes a temporary screen
+   the title and line follow: carrier for container *and* one per child — content
+   The carrying container must exclude them, or the title is depicted in two
+   times.
+4. **Stagger with delay within the window**, not by shifting `start`.
+   The shifting `start` leaves elements that no one has drawn one or two
+   frames.
+5. **Content changes sequentially**: old content finishes before new content
+   start.
+6. **Geometry, not scale.** Animate rect/radius/position. `scale`
+   distort corners, borders, shadows, and soften text.
+7. **One curve for the entire group**, so that the handover reads one
+   movement.
+8. **The rest of the new scene comes around or after the carrier**, stagger to
+   outside. Don't sit behind him.
+9. **Only the carrier is moving full speed.** The others are gone or
+   has converged.
+10. **Brought content stays alive.** Render with the *current* frame, no
+    `mulai` — frozen snapshot stops moving during morph then teleports in
+    last frame.
+11. **Match all properties in the two hand frames**: rect, radius, fill,
+    border, shadow, glow, decoration, and motion.
+12. **Those outside the carrier come out with animation**, fade 4–6 frames in
+    around `mulai`. Never disappears in the handover frame.
 
-Menu transisi antar adegan (push-through, kartu berputar, object wipe
-berkedalaman, dan larangan balok datar): `references/techniques.md` §4b–4c.
+Transition menu between scenes (push-through, rotating card, object wipe
+depth, and prohibition of flat blocks): `references/techniques.md` §4b–4c.
 
-## 5. Memilih resep
+## 5. Choose a recipe
 
-Pilih dari apa yang di-share dua adegan, dan variasikan resep antar bagian
-film.
+Choose from what the two scenes share, and vary the recipe between sections
+movie.
 
-| Dua adegan share… | Resep |
+| Two share scenes… | Recipe |
 |---|---|
-| wadah yang membesar/mengecil/berpindah | shared-element morph (satu carrier + satu per anak) |
-| banyak objek kecil menjadi satu | converge: satelit terbang melengkung di bawah carrier hero |
-| elemen berwarna yang bisa menjadi latar berikutnya | flood / iris dari elemen itu, warna sama |
-| dua bentuk berbeda | path morph |
-| kata dan kata dengan potongan sama | letter morph, mode travel |
-| dua baris tanpa kemiripan | text roll — keluar, lalu masuk |
-| titik menarik di dalam adegan | zoom-through sampai fill-nya jadi adegan berikut |
-| dunia kontinu | whip-pan sepanjang satu strip dengan blur berarah |
-| sebuah aksi (tap, jatuh, burst) | action-driven reveal |
-| tidak ada | **cut di kata yang diucapkan**, dengan suara — lebih baik daripada morph palsu |
+| container that grows/shrinks/moves | shared-element morph (one carrier + one per child) |
+| many small objects into one | converge: satellite flies curved under carrier hero |
+| colored elements that can be the next background | flood / iris of that element, same color |
+| two different forms | path morph |
+| words and words with the same chunk | letter morph, travel mode |
+| two lines with no similarities | text roll — exit, then enter |
+| interesting point in the scene | zoom-through until the fill becomes the following scene |
+| continuous world | whip-pan along one strip with directional blur |
+| an action (tap, fall, burst) | action-driven reveal |
+| none | **cut in spoken word**, with sound — better than fake morph |
 
-Jendela default 30 fps: container morph 15–20 frame, converge 18–24, flood
+Default window 30 fps: container morph 15–20 frames, converge 18–24, flood
 20–25, path morph 15–20, letter roll 18–23, whip 7–9, zoom-through 10–15.
 
-## 6. Bendera review
+## 6. Review flag
 
-Render draf, susun contact sheet (`scripts/snap.mjs` + tile), dan cari ini.
-Nama-namanya dipakai bersama empat skill BITS; deteksinya di sini manual,
-dari frame berurutan — plus dua detektor yang sudah jadi.
+Render a draft, assemble the contact sheet (`scripts/snap.mjs` + tile), and look for this.
+The names are shared with the four BITS skills; the detection here is manual,
+of sequential frames — plus two ready-made detectors.
 
-| Bendera | Arti | Penyebab lazim |
+| Flag | Meaning | Common causes |
 |---|---|---|
-| **POP** | satu frame berubah jauh lebih besar dari tetangganya | snap, tukar lapisan yang tidak cocok, off-by-one `immediateRender`, kurva tersambung |
-| **STUTTER** | satu frame berulang sementara tetangganya bergerak | hold di tengah gerak, posisi dibulatkan, klip video yang frame-rate-nya beda |
-| **HITCH** | kecepatan runtuh 1–2 frame lalu lanjut | ease berantai yang melintasi key |
-| **FLASH** | kecerahan melonjak lalu kembali | frame putih/hitam tak sengaja, lapisan hilang satu frame |
-| **BLANK** | frame nyaris seragam | tak ada di layar: jeda antar dua adegan |
-| **COLORJUMP** | warna rata-rata melompat dalam satu frame | pergantian hue tanpa motivasi |
-| **GHOST** | satu wilayah kehilangan detail sambil nyaris diam | double exposure, crossfade, teks hantu |
-| **MUDDY** | kontras merosot di tengah jendela, di bawah kedua ujungnya | warna carrier dekat latar |
-| **SOFT** | frame setelahnya lebih buram daripada sebelumnya | raster di-upscale, blur tersisa |
-| **HANDOFF-JUMP** | wilayah kecil melompat di frame pertama/terakhir morph | konten carrier beku, shadow berbeda, elemen menghilang |
-| **TELEPORT** | wilayah kecil berubah dalam satu frame | objek melompat; pop huruf yang sah juga bentuk ini — zoom dan putuskan |
-| **JERK** | wilayah diam menjadi kecepatan penuh dalam satu frame | gerak tanpa ease-in pada sesuatu yang sudah terlihat |
+| **POP** | one frame changes much more than its neighbors | snap, swap mismatched layers, off-by-one `immediateRender`, connected curves |
+| **STUTTER** | one frame repeats while its neighbor moves | hold in the middle of motion, rounded position, video clips with different frame rates |
+| **HITCH** | speed collapse 1–2 frames then continue | chain ease that traverses key |
+| **FLASH** | brightness spikes then returns | white/black frame accidentally, layer missing one frame |
+| **BLANK** | almost uniform frame | not on screen: pause between two scenes |
+| **COLORJUMP** | average color jump in one frame | change of hue without motivation |
+| **GHOST** | one region loses detail while remaining virtually silent | double exposure, crossfade, ghost text |
+| **MUDDY** | contrast plummets in the center of the window, below both ends | carrier color near background |
+| **SOFT** | subsequent frames are blurrier than before | raster upscaled, blur remaining |
+| **HANDOFF-JUMP** | small region jumps in first/last frame of morph | frozen carrier content, different shadows, disappearing elements |
+| **TELEPORT** | small region changes in one frame | jumping object; pop valid letters also this shape — zoom and decide |
+| **JERK** | silent region becomes full speed in one frame | movement without ease-in on something already visible |
 
-Wajar, bukan cacat: COLORJUMP di frame tengah flood yang memang direncanakan;
-satu POP di serah push-through yang warnanya sudah cocok; BLANK di frame
-pertama film yang membuka sebelum subjeknya muncul.
+Reasonable, not a defect: COLORJUMP in the middle frame flood which was planned;
+one POP in a push-through hand whose color matches; BLANK in frame
+first a film that opens before its subject appears.
 
-Detektor yang tersedia: `qc/cek.py output/<slug>.mp4` menangkap
-FLASH/BLANK (`blackdetect`) dan STUTTER (`freezedetect`) dari berkas jadi;
-`qc/sync_gate.py` memastikan teks muncul di detiknya (salah satu bentuk
-TELEPORT paling sering); crop zoom untuk serah terima curiga diambil dengan
-`scripts/snap.mjs shots <t>` di sekitar objeknya. **COLORJUMP, GHOST,
-MUDDY, SOFT, HANDOFF-JUMP** butuh strip frame berurutan di tiap cut — lihat
-dengan mata, dan tulis di pesan penyerahan mana yang kamu periksa dan mana
-yang tidak; gate yang diam-diam melaporkan "bersih" tanpa melihat lebih
-buruk daripada tanpa gate.
+Available detectors: `qc/cek.py output/<slug>.mp4` capture
+FLASH/BLANK (`blackdetect`) and STUTTER (`freezedetect`) of the finished file;
+`qc/sync_gate.py` ensures the text appears in the second (one of the shapes
+TELEPORT most often); crop zoom for suspicious handover taken with
+`scripts/snap.mjs shots <t>` around the object. **COLOR JUMP, GHOST,
+MUDDY, SOFT, HANDOFF-JUMP** requires sequential frame strips in each cut — see
+by eye, and write in the delivery message which one you checked and which
+who doesn't; gate that quietly reports "clean" without looking further
+worse than without gate.
 
-## 7. Di mana ini menempati alur kerja
+## 7. Where it occupies the workflow
 
-- Langkah timeline (rancangan waktu): putuskan serah terima dan jendelanya di
-  sini; morph adalah keputusan timeline, bukan detail adegan.
-- Langkah build: kontrak carrier mengatur kode adegan.
-- Langkah QC: bendera bersifat nasihat. Baca, tulis vonis per batas adegan
-  (`nama (frame): GOOD/WEAK/BROKEN — apa yang terlihat, sebab, perbaikan`),
-  dan perbaiki yang BROKEN.
+- Timeline step (time plan): decide on the handover and its window in
+  here; morph is a timeline decision, not a scene detail.
+- Build step: carrier contract sets the scene code.
+- QC steps: flags are advisory. Read, write verdict per scene limit
+  (`name (frame): GOOD/WEAK/BROKEN — what you saw, cause, fix`),
+  and fix the BROKEN ones.
 
-Tidak ada di sini yang mengesampingkan syarat keras di langkah 6d `SKILL.md`
-(loudness, kontiguitas frame, kotak aman).
+Nothing here rules out the harsh conditions in step 6d `SKILL.md`
+(loudness, frame continuity, safe box).
