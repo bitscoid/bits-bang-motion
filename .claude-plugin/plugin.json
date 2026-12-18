@@ -1,8 +1,8 @@
 {
   "name": "bits-bang-motion",
   "displayName": "BITS Bang Motion",
-  "version": "1.19.1",
-  "description": "Build motion graphics in the browser — product openers and promos, bumpers and idents, channel intros, kinetic typography, lower thirds, and six explainer styles — that move like video instead of reading like a slide deck. Output is a single index.html that autoplays and loops.",
+  "version": "1.22.1",
+  "description": "Build kinetic typography (default) and explainer motion graphics in the browser \u2014 HTML + CSS + GSAP with a required Three.js scene \u2014 that move like video instead of reading like a slide deck. Output is a single index.html plus MP4 and publish.txt.",
   "author": {
     "name": "BITS",
     "url": "https://github.com/bitscoid"
@@ -12,12 +12,11 @@
   "license": "MIT",
   "keywords": [
     "motion-graphics",
-    "explainer",
-    "opener",
-    "promo",
-    "animation",
     "kinetic-typography",
+    "explainer",
+    "animation",
     "gsap",
+    "threejs",
     "video"
   ]
 }

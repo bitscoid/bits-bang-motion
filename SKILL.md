@@ -5,14 +5,14 @@ license: MIT
 metadata:
   author: BITS
   author_url: https://github.com/bitscoid
-  version: "1.22.0"
+  version: "1.22.1"
   updated: "2026-12-18"
   homepage: https://github.com/bitscoid/bits-bang-motion
 ---
 
 # BITS Bang Motion — web motion graphics that are not a PPT
 
-**v1.22.0 · MIT · [BITS](https://github.com/bitscoid/bits-bang-motion).** Derived from
+**v1.22.1 · MIT · [BITS](https://github.com/bitscoid/bits-bang-motion).** Derived from
 [Bang Motion](https://github.com/bangtutorial/bang-motion) v1.19.0 by Bang Tutorial —
 see `NOTICE` for original attribution. Change history: `CHANGELOG.md`; install notes:
 `README.md`.

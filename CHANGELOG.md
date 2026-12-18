@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.22.1 — 2026-12-18
+
+**Install and packaging hygiene**
+
+- Plugin manifests (`plugin.json`, `marketplace.json`) updated: version 1.22.1,
+  description/keywords match the current scope (kinetic typography default +
+  explainer, Three.js required, no starters/openers).
+- README install section: layout no longer lists removed `assets/`; manual clone
+  uses HTTPS; shared rules dependency on `bits-video-produksi` documented.
+- `.gitignore` adds `.env`.
+
 ## 1.22.0 — 2026-12-18
 
 **English docs, no starters, kinetic-typography default, Three.js + type gates**

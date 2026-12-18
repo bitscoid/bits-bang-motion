@@ -7,7 +7,7 @@
 **An agent skill that turns your AI coding agent into a motion designer.**<br>
 Kinetic typography (default) and explainers — built as a single `index.html` that plays like video, not like slides.
 
-[![Version](https://img.shields.io/badge/version-1.22.0-2f6fd6?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.22.1-2f6fd6?style=flat-square)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-3fa34d?style=flat-square)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-1c2a4a?style=flat-square)](#install)
 [![Works with](https://img.shields.io/badge/works%20with-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Gemini%20CLI%20%C2%B7%20Cursor-7a5af5?style=flat-square)](#install)
@@ -159,7 +159,10 @@ A cartoon explainer on why volcanoes erupt, for kids, 9:16, I will send a voice-
 
 ## Install
 
-BITS Bang Motion follows the open **Agent Skills** layout: a folder with `SKILL.md` (frontmatter + instructions), `references/`, `assets/`, `scripts/`. It also ships as a Claude Code **plugin**.
+BITS Bang Motion follows the open **Agent Skills** layout: a folder with `SKILL.md` (frontmatter + instructions), `references/`, `scripts/` and `qc/`. It also ships as a Claude Code **plugin**.
+
+
+**Shared rules dependency.** This skill points to the shared BITS rules in the `bits-video-produksi` skill (`references/aturan-bersama.md` §1–14, `references/pembagian-aturan.md`, `references/gaya-explainers.md`). Install that skill alongside this one so those references resolve.
 
 ### As a plugin (Claude Code)
 
@@ -175,7 +178,7 @@ Update later with `/plugin marketplace update bits-bang-motion`.
 ### Manual (any agent)
 
 ```bash
-git clone git@github.com:bitscoid/bits-bang-motion.git
+git clone https://github.com/bitscoid/bits-bang-motion.git
 ```
 
 Upstream (the original, unrenamed, for diffing and pulling future versions):
