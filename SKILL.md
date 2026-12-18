@@ -5,7 +5,7 @@ license: MIT
 metadata:
   author: BITS
   author_url: https://github.com/bitscoid
-  version: "1.20.0"
+  version: "1.20.1"
   updated: "2026-12-18"
   homepage: https://github.com/bitscoid/bits-bang-motion
 ---
@@ -20,6 +20,10 @@ cara pasang di `README.md`.
 Skill ini untuk AI coding agent apa pun (format Agent Skills terbuka).
 Isinya hukum dan resep untuk motion graphic yang bergerak seperti video, bukan
 presentasi — patuhi sebelum menulis kode.
+
+## Di mana aturan tinggal
+
+Dua rumah, satu uji. Aturan yang bisa dilanggar mesin apa pun, angkanya sama di semua mesin, dan bisa dibuktikan tanpa membuka kode render tinggal di `bits-video-produksi: references/aturan-bersama.md`; skill ini menunjuk, tidak menyalin. Sisanya — mesin, bentuk kode, nama skrip, jebakan library, resep per jenis — tinggal di sini. Ujinya dan peta lengkapnya: `bits-video-produksi: references/pembagian-aturan.md`.
 
 ## Never split this workflow across agents
 
@@ -199,6 +203,11 @@ Gagal satu poin saja → rombak sebelum ditunjukkan ke user.
 Skill ini untuk motion graphic web secara UMUM. Explainer hanya salah satu
 jenis — ia punya dokumen sendiri karena strukturnya beda, bukan karena ia
 yang utama.
+
+Daftar enam jenis dan angka durasi lazimnya adalah kosakata BITS yang sama di
+empat skill (`bits-video-produksi: references/aturan-bersama.md` §13). Tiga skill
+lain hanya melayani explainer + kinetic typography; empat jenis tanpa VO di bawah
+ini hanya punya jalur di sini. Kolom Resep milik skill ini.
 
 Batas durasi sama dengan tiga skill lain (`bits-video-produksi:
 references/aturan-bersama.md` §2): **9:16 maks 60 dtk, 16:9 maks 300 dtk**,

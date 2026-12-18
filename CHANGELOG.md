@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.20.1 — 2026-12-18
+
+**Jenis pekerjaan jadi kosakata bersama (§13)**
+
+- Enam jenis (explainer, kinetic typography, opener/promo, bumper, intro/outro,
+  title/lower third) kini didefinisikan sekali di
+  `bits-video-produksi: references/aturan-bersama.md` §13; tabel di skill ini
+  menunjuk ke sana untuk nama + durasi lazim, kolom Resep tetap milik skill.
+- Skill ini melayani keenam jenis; tiga skill lain hanya explainer + kinetic —
+  perbedaan cakupan itu sekarang tertulis di tabel **Job types** masing-masing,
+  bukan asumsi pembaca.
+- Bagian **Di mana aturan tinggal** menunjuk `references/pembagian-aturan.md`
+  (uji aturan masuk skill atau berkas bersama + peta aturan).
+
 ## 1.20.0 — 2026-12-18
 
 **Seragam dengan tiga skill video lain (aturan bersama §1–3, §5)**
