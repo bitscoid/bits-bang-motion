@@ -157,50 +157,67 @@ A cartoon explainer on why volcanoes erupt, for kids, 9:16, I will send a voice-
 - Want one specific moment? Ask for it explicitly; otherwise the agent composes new ones.
 - Keep text short. Kinetic typography carries one argument; an explainer builds one case.
 
-## Install
+## Install and update
 
-BITS Bang Motion follows the open **Agent Skills** layout: a folder with `SKILL.md` (frontmatter + instructions), `references/`, `scripts/` and `qc/`. It also ships as a Claude Code **plugin**.
+BITS Bang Motion follows the open **Agent Skills** layout: a folder with `SKILL.md` (YAML frontmatter + instructions), `references/`, `scripts/` and `qc/`. It also ships as a Claude Code **plugin**. Install one copy per machine.
 
+### opencode CLI
 
-**Shared rules dependency.** This skill points to the shared BITS rules in the `bits-video-produksi` skill (`references/aturan-bersama.md` §1–14, `references/pembagian-aturan.md`, `references/gaya-explainers.md`). Install that skill alongside this one so those references resolve.
+```bash
+git clone https://github.com/bitscoid/bits-bang-motion.git ~/.config/opencode/skills/bits-bang-motion
+```
 
-### As a plugin (Claude Code)
+### Claude Code
+
+Plugin marketplace:
 
 ```
 /plugin marketplace add bitscoid/bits-bang-motion
-```
-```
 /plugin install bits-bang-motion@bits-bang-motion
 ```
 
-Update later with `/plugin marketplace update bits-bang-motion`.
-
-### Manual (any agent)
+Manual install (same layout):
 
 ```bash
-git clone https://github.com/bitscoid/bits-bang-motion.git
+git clone https://github.com/bitscoid/bits-bang-motion.git ~/.claude/skills/bits-bang-motion
 ```
 
-Upstream (the original, unrenamed, for diffing and pulling future versions):
+### Codex CLI
+
+```bash
+git clone https://github.com/bitscoid/bits-bang-motion.git ~/.codex/skills/bits-bang-motion
+```
+
+If your Codex setup uses a custom skills folder, clone there instead; you can also reference `SKILL.md` from `AGENTS.md`.
+
+### Gemini CLI, Cursor and other agents
+
+Clone (or copy) this folder into the skills directory your agent reads, or into the project, and reference `SKILL.md` from `GEMINI.md`, `.cursor/rules` or your system prompt.
+
+### Update from GitHub
+
+```bash
+# Git-based installs (opencode, Claude Code manual, Codex, other agents)
+git -C ~/.config/opencode/skills/bits-bang-motion pull --ff-only
+```
+
+Claude Code plugin: run `/plugin marketplace update bits-bang-motion` (then `/plugin install bits-bang-motion@bits-bang-motion` if prompted). Re-run the toolchain check after updating.
+
+Upstream attribution reference (only for diffing the fork, not for install):
 
 ```bash
 git clone https://github.com/bangtutorial/bang-motion /tmp/bang-motion-upstream
 ```
 
-This repository keeps that original as a second remote named `upstream`, so
-`git fetch upstream` still works and `git diff upstream/main` shows exactly what
-this fork changes.
-
-| Agent | Where it goes |
-|---|---|
-| Claude Code | `~/.claude/skills/bits-bang-motion` (Windows: `C:\Users\<you>\.claude\skills\bits-bang-motion`) |
-| Codex CLI | your Codex skills folder, or add to `AGENTS.md`: *"For motion graphics / explainers, read and follow `bits-bang-motion/SKILL.md`."* |
-| Gemini CLI · Cursor · others | copy into the project and reference `SKILL.md` from `GEMINI.md`, `.cursor/rules`, or the system prompt |
-| Plain chat (no agent) | paste `SKILL.md` + the relevant file in `references/` as instructions; the agent builds from the architecture, not from a starter |
+This repository keeps the original as a second remote named `upstream`, so `git fetch upstream` works and `git diff upstream/main` shows exactly what this fork changes.
 
 > Install **one copy** only. Two copies with the same skill name (for example a plugin and a manual folder) conflict, and the plugin wins.
 
 The skill triggers on requests like "make a kinetic typography video…", "explainer…", or a complaint that a web animation "looks like PowerPoint".
+
+### Shared rules dependency
+
+This skill points to the shared BITS rules in the `bits-video-produksi` skill (`references/aturan-bersama.md` §1–14, `references/pembagian-aturan.md`, `references/gaya-explainers.md`). Install that skill alongside this one so those references resolve.
 
 ## Requirements
 

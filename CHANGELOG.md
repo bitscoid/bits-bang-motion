@@ -10,6 +10,9 @@
 - README install section: layout no longer lists removed `assets/`; manual clone
   uses HTTPS; shared rules dependency on `bits-video-produksi` documented.
 - `.gitignore` adds `.env`.
+- README install matrix for opencode CLI, Claude Code (plugin + manual), Codex CLI,
+  Gemini CLI/Cursor/other agents, and GitHub update commands; CI smoke test added
+  (`tests/smoke.py` + `.github/workflows/ci.yml`).
 
 ## 1.22.0 — 2026-12-18
 
