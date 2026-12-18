@@ -258,6 +258,16 @@ const saySync = (sel, seg, {dur = .42} = {}) => {
 ```
 
 Rules that make or break this:
+- **Buktikan dengan `qc/sync_gate.py`, bukan perasaan.** Isi
+  `qc/sync-cases.json` — satu `{"text", "t_vo"}` per kata kunci yang
+  digambar, `t_vo` dalam detik voiceover — lalu `python3 qc/sync_gate.py`
+  dari folder proyek. Gate membuka halaman di headless browser, `seek()` ke
+  `t_vo + vo_delay ± jendela` lewat `window.OPENER.seek` (dua kali seek +
+  satu rAF, sama seperti `scripts/snap.mjs`, supaya reprint wajah kartu
+  ikut), dan gagal bila teks terlihat 0,15 dtk lebih awal atau tidak terlihat
+  0,10 dtk setelah detiknya. Kartu yang di-flip (muka belakang
+  `backface-visibility:hidden` + `rotationY` > 90°) dihitung tidak terlihat
+  — yang dibaca penonton adalah muka depannya.
 
 - **`immediateRender: false` on every `fromTo` that a seek will touch.** The
   starters already depend on this; omit it once and a snapshot capture shows

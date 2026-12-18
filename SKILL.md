@@ -5,7 +5,7 @@ license: MIT
 metadata:
   author: BITS
   author_url: https://github.com/bitscoid
-  version: "1.20.1"
+  version: "1.21.0"
   updated: "2026-12-18"
   homepage: https://github.com/bitscoid/bits-bang-motion
 ---
@@ -208,6 +208,11 @@ Daftar enam jenis dan angka durasi lazimnya adalah kosakata BITS yang sama di
 empat skill (`bits-video-produksi: references/aturan-bersama.md` §13). Tiga skill
 lain hanya melayani explainer + kinetic typography; empat jenis tanpa VO di bawah
 ini hanya punya jalur di sini. Kolom Resep milik skill ini.
+
+Taksonomi enam gaya explainer dan sepuluh arah gaya visual juga kosakata
+bersama (`bits-video-produksi: references/aturan-bersama.md` §14); skill ini
+yang memuat starter dan resep teknisnya (`references/gaya-explainers.md`,
+`references/explainer.md`).
 
 Batas durasi sama dengan tiga skill lain (`bits-video-produksi:
 references/aturan-bersama.md` §2): **9:16 maks 60 dtk, 16:9 maks 300 dtk**,
@@ -510,7 +515,9 @@ bagian 1 dan 1b. Ringkasnya:
    penjelasan tiap keputusan ada di `references/architecture.md`.
 4. **Bangun adegan satu per satu** dengan resep di
    `references/techniques.md` (split per huruf + motion blur berarah,
-   pan 3D per kata, menu transisi, mockup UI). Resep adalah perkakas, bukan
+   pan 3D per kata, menu transisi, mockup UI). Kurva per peran,
+   kontinuitas kecepatan, dan kontrak carrier transisi:
+   `references/kurva-gerak.md`. Resep adalah perkakas, bukan
    daftar belanja: pakai hanya yang dituntut konsep.
 5. **Verifikasi VISUAL, bukan cuma "kode jalan".** Kamu tidak bisa menonton
    video; kamu hanya bisa melihat FRAME. Potret 6–20 detik kunci (awal
@@ -567,14 +574,24 @@ readlink /proc/<pid>/cwd          # HARUS = folder proyek ini
    "render selesai" tanpa bukti ini.
 
 6d. **Cek berkas jadi sebelum menulis publish.** Salin `qc/` dari skill ini
-   ke proyek, lalu jalankan gate yang membaca tabel waktu dan MP4, bukan
-   timeline:
+   ke proyek, lalu jalankan gate yang membaca tabel waktu, halaman, dan MP4 —
+   bukan timeline:
 
 ```bash
 python3 qc/cues_gate.py             # tabel waktu: urutan kata + ekor = CUES.dur
+python3 qc/sync_gate.py             # kata muncul di detiknya, tidak sebelum (butuh kasus)
+python3 qc/geometry_gate.py         # kotak aman, rail, garis baca, cap height, tabrakan
 python3 qc/safe_band.py             # kotak aman 9:16 (atau: python3 qc/safe_band.py 16x9)
 python3 qc/cek.py output/<slug>.mp4 # blackdetect + freezedetect + loudness
 ```
+
+   `sync_gate.py` dan `geometry_gate.py` membaca halaman di headless browser
+   (puppeteer/puppeteer-core + Chrome; `BITS_BROWSER=/path/chrome` bila perlu),
+   `seek()` lewat `window.OPENER.seek` seperti `scripts/snap.mjs`. Kasus sync
+   di `qc/sync-cases.json` — satu `{"text", "t_vo"}` per kata kunci yang
+   digambar, `t_vo` dalam detik voiceover; kosong → gate menolak jalan
+   (gate yang tidak memeriksa apa-apa bukan gate). Temuan bersifat nasihat:
+   perbaiki adegannya, atau tulis alasannya di samping beat.
 
    `cek.py` gagal bila ada bingkai hitam ≥0,5 dtk, bingkai beku ≥1 dtk, atau
    campuran di luar [−17,−14] LUFS / true peak > −1 dBTP. Angka tiap temuan
@@ -710,6 +727,10 @@ ffmpeg -hide_banner -i output/<slug>.mp4 \
       -c:a copy -movflags +faststart` — encode ke berkas sementara lalu `mv`
       menimpa nama final; audio disalin utuh; `# CATATAN ENCODE` di publish.txt)
 - [ ] `output/publish.txt` ada, header 7 baris, `# CHANNEL` satu kanal
+- [ ] `qc/sync_gate.py` jalan dengan kasus terisi (`qc/sync-cases.json`,
+      satu `{"text","t_vo"}` per kata kunci) — tidak ada kata muncul sebelum
+      detiknya; `qc/geometry_gate.py` tanpa temuan LASTING (temuan bersifat
+      nasihat: perbaiki, atau tulis alasannya)
 - [ ] `qc/safe_band.py` lolos untuk rasio yang dipakai, dan `qc/cek.py` lolos
       pada MP4 jadi (nol bingkai hitam/beku, loudness di [−17,−14] LUFS,
       true peak ≤ −1 dBTP)
@@ -822,6 +843,7 @@ dan buat layer dari belakang ke depan. Build 10 panggung ≈ 1 jam, 0 kredit.
 | `references/explainer.md` | bila yang diminta explainer/video penjelasan (kartun+VO, jurnalisme visual foto, katalog putih, sketsa vintage, aksi kontinu, atau kartun panggung = gaya 6; default 9:16, 16:9 hanya bila user menyebutnya) |
 | `references/architecture.md` | saat scaffold / butuh alasan di balik struktur |
 | `references/techniques.md` | saat membangun adegan & efek (termasuk ukuran shot §3b, grainy gradient §7d, menu gaya render objek §7e, dan video sebagai layer footage §9b) |
+| `references/kurva-gerak.md` | CRAFT: kurva per peran, kontinuitas kecepatan, kontrak carrier transisi, bendera review (POP/STUTTER/HITCH/…) — baca sebelum timeline & saat transisi terasa salah |
 | `references/roadmap.md` | saat mengembangkan skill ini lebih lanjut |
 | `assets/starter-opener.html` | titik awal OPENER/promo — arsitektur + perkakas (8 pintu teks, transisi opsional); SENGAJA tanpa urutan adegan contoh, kerangka dari `opener-konsep.md` |
 | `assets/starter-explainer.html` | EXPLAINER gaya aksi kontinu (vektor): mode aliran (strip + hero + objek dunia) + view peta + whip + contoh mode kolase |
@@ -842,5 +864,7 @@ dan buat layer dari belakang ke depan. Build 10 panggung ≈ 1 jam, 0 kredit.
 | `scripts/image-gen.py` | GAMBAR: `--prompt`/`--out`/`--size`/`--model`, selalu PNG, mencatat model & percobaan ke `work/image-meta.json` |
 | `references/publish.md` | PUBLISH: bentuk `output/publish.txt`, perintah `ffprobe`/`loudnorm` untuk header, petunjuk caption per platform, larangan skeleton |
 | `qc/cues_gate.py` | SINKRON: `audio/cues.js` — urutan waktu kata, tidak ada tumpang tindih, ekor = `CUES.dur` |
+| `qc/sync_gate.py` | SINKRON RENDERED: halaman di headless browser, `OPENER.seek` — kata kunci terlihat di `t_vo + vo_delay + 0,10` dan tidak terlihat di `−0,15`; kasus dari `qc/sync-cases.json` (kosong → menolak); `--report` untuk cetak tanpa gagal |
+| `qc/geometry_gate.py` | GEOMETRI RENDERED: halaman di headless browser — 4% tepi, kotak potret 13/20/5, rail 55/88, garis baca 28%, cap height per-face terukur, tabrakan cover >2%; `--samples N`, `--deco`, `--report` |
 | `qc/safe_band.py` | GEOMETRI: kotak aman 9:16 / 16:9 dari GUIDE §2 — gagal bila angka kotak melenceng |
 | `qc/cek.py` | QC BERKAS JADI: `blackdetect` + `freezedetect` + loudness/true peak dari MP4, angka tiap temuan dicetak |

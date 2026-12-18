@@ -1,5 +1,31 @@
 # Changelog
 
+## 1.21.0 — 2026-12-18
+
+**QC halaman jadi: `qc/sync_gate.py` + `qc/geometry_gate.py`**
+
+- `sync_gate.py` membuka `index.html` di headless browser dan membuktikan tiap
+  kata kunci terlihat di detiknya (`t_vo + vo_delay + 0,10`) dan tidak terlihat
+  sebelumnya (`−0,15`) — `seek()` lewat `window.OPENER.seek` dua kali + satu
+  rAF (reprint wajah kartu ikut; pola flip dengan `rotationY` > 90° dihitung
+  tidak terlihat). `vo_delay` dibaca dari `audio/cues.js` /
+  `audio/words.json` / `window.CUES`. Kasus di `qc/sync-cases.json`; kosong →
+  gate menolak jalan. `--report` mencetak temuan tanpa gagal.
+- `geometry_gate.py` memeriksa halaman yang sama: tepi 4%, kotak potret
+  13/20/5, rail 55/88, garis baca 28%, title-safe 10% lanskap, cap height
+  terukur per face+bobot (canvas `measureText`, bukan 0,72 angkaan), tabrakan
+  cover >2% — kata per-kata (`.w`) digabung per baris; koordinat relatif
+  `#stage` sehingga dunia kamera tidak menghasilkan temuan palsu.
+  `--samples N`, `--deco "label,grain"`, `--report`.
+- Referensi craft baru `references/kurva-gerak.md` (id): kurva per peran,
+  kontinuitas kecepatan, kontrak carrier, bendera review — padanan
+  `CRAFT.md` di Remotion/HyperFrames/motion; ditunjuk dari langkah build
+  `SKILL.md`, tabel "Isi paket", dan README.
+- `SKILL.md` 6d + checklist, "Isi paket", `references/voiceover.md` §5,
+  `references/explainer.md` Penyerahan, dan README kini menyebut kedua gate;
+  paritas dengan `qc/` Remotion (sync-gate/geometry-gate) dan HyperFrames
+  (make_sync_probe/sync_gate/boxes).
+
 ## 1.20.1 — 2026-12-18
 
 **Jenis pekerjaan jadi kosakata bersama (§13)**

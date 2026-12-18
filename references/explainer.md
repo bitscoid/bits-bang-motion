@@ -130,6 +130,12 @@ ter-mux. Alurnya di `references/voiceover.md` §1–§7. Yang diserahkan:
   bed bisa diganti tanpa membangun ulang
 - naskah final di dalam pesan, bukan hanya di berkas
 
+Bukti sinkron dan geometri dari gate yang membaca halaman jadi, bukan
+timeline: `qc/sync_gate.py` (kasus di `qc/sync-cases.json`) dan
+`qc/geometry_gate.py` — cara pakai di `SKILL.md` langkah 6d dan
+`references/voiceover.md` §5. Temuannya nasihat: perbaiki adegannya, atau
+tulis alasannya di samping beat.
+
 Sebutkan voice yang dipakai, bahwa musiknya disintesis (bila dipakai), dan
 nilai LUFS terukur dari mix akhir. Kalau kuota TTS habis di tengah jalan,
 berhenti dan laporkan — jangan menyerahkan video bisu seolah itu hasil yang

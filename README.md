@@ -235,7 +235,7 @@ The skill triggers on requests like "make an opener…", "promo video…", "expl
 | To… | You need |
 |---|---|
 | **Watch** the result | a browser + internet (GSAP and fonts load from a CDN). Nothing else. |
-| Verify frames automatically | Node + puppeteer (`scripts/snap.mjs`) — optional; `?debug=1` works by hand |
+| Verify frames automatically | Node + puppeteer (`scripts/snap.mjs`, `qc/sync_gate.py`, `qc/geometry_gate.py`; Chrome via `BITS_BROWSER`) — optional; `?debug=1` works by hand |
 | Export MP4 | Node + puppeteer + ffmpeg (`scripts/export-frames.mjs`) — optional |
 | Generate a voice-over | `GEMINI_API_KEY` (`scripts/tts-gemini.py`) — optional |
 | Generate a music bed | numpy only (`scripts/make_music.py`) — optional |
@@ -271,6 +271,7 @@ references/
   opener-konsep.md               19 opener concepts, UI animation, photos in openers
   anti-ppt.md                    slide patterns → fixes
   techniques.md                  typography, camera, transitions, backgrounds, render families
+  kurva-gerak.md                 craft: curves per role, velocity continuity, carrier contract, review flags
   explainer.md                   explainer styles, camera recipes, VO re-timing
   voiceover.md                   script → TTS → word timing → cues → music → MP4 with audio
   imagegen.md                    image models, fallback chain, prompt discipline
@@ -295,8 +296,10 @@ scripts/
   chip-centring.py               verify two-axis centring of text inside chips
   kepala-ekspresi.py             generated head → happy/worried/shocked + blink variants
   ae/bridge/                     After Effects bridge helpers
-qc/                              checks that read a file, not the timeline
+qc/                              checks that read a file, the page, not the timeline
   cues_gate.py                   audio/cues.js: word order, no overlap, tail = CUES.dur
+  sync_gate.py                   rendered page: keyword visible at its word, not before (needs cases)
+  geometry_gate.py               rendered page: safe box, rail, read line, cap height, collisions
   safe_band.py                   the portrait/landscape content box cannot drift
   cek.py                         black + frozen frames and loudness from the finished MP4
 docs/gallery/                    README preview images
