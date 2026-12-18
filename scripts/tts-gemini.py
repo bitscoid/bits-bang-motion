@@ -15,9 +15,9 @@ Usage:
     python3 scripts/tts-gemini.py --voice Puck --style "bright, playful"
     python3 scripts/tts-gemini.py --script vo/script.txt --out audio/vo.wav
 
-Keys are read from /root/.hermes/keys/*.key + .env and rotate automatically
+Keys are read from ~/.hermes/keys/*.key + .env and rotate automatically
 (see the rotation logic below); check availability with
-`python3 /root/.hermes/keys/gemini_key.py`.
+`python3 ~/.hermes/keys/gemini_key.py`.
 """
 
 import argparse
@@ -136,11 +136,11 @@ def main():
     os.makedirs("work", exist_ok=True)
 
     # Rotasi KUNCI lalu MODEL. Kuota Gemini dihitung per key per model, jadi
-    # key yang habis digantikan key lain (lihat /root/.hermes/keys/*.key).
+    # key yang habis digantikan key lain (lihat ~/.hermes/keys/*.key).
     # Kuota Gemini dihitung per key per model, jadi key yang habis untuk model
     # pertama MASIH bisa dipakai model berikutnya: `habis` direset tiap model.
     try:
-        sys.path.insert(0, "/root/.hermes/keys")
+        sys.path.insert(0, os.path.expanduser("~/.hermes/keys"))
         from gemini_key import keys as semua_kunci
 
         daftar = semua_kunci()
@@ -150,7 +150,7 @@ def main():
     if not daftar:
         sys.exit(
             "Tidak ada GEMINI_API_KEY: environment kosong, tidak ada .key di "
-            "/root/.hermes/keys, dan .env juga kosong."
+            "~/.hermes/keys, dan .env juga kosong."
         )
 
     resp, used_model, used_key = None, None, None
@@ -187,7 +187,7 @@ def main():
                 )
             )
             # Kunci invalid bukan error model: kunci berikutnya justru obatnya
-            # (sebagian kunci di /root/.hermes/keys memang sudah mati).
+            # (sebagian kunci di ~/.hermes/keys memang sudah mati).
             key_invalid = (
                 "API_KEY_INVALID" in err or "api key not valid" in err.lower()
             )

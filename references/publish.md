@@ -34,11 +34,11 @@ supaya file bisa diurutkan dan diparse:
 ```
 # PROYEK : <slug>
 # VIDEO  : <slug>/output/<slug>.mp4
-# CHANNEL: BITS Living   ← SATU kanal per proyek; pilih BITS Style / BITS Tech / BITS Living. Jangan pernah menulis menu tiga kanal: buffer-otomatis.py mencocokkan baris ini apa adanya, menu = video tidak pernah masuk gudang
+# CHANNEL: BITS Living   ← SATU kanal produksi; header multi-kanal tidak pernah jadi draft
 # DURASI : <detik, satu desimal>
 # JUDUL  : <judul post TikTok, maks 90 karakter, tanpa tanda kutip>
-# STATUS : PERLU-REVIEW   ← enum sah: SIAP | PERLU-REVIEW | BELUM-ADA-VIDEO; hanya "SIAP" persis + penanda "disetujui CEO" di # UPDATE yang masuk Buffer. Worker menulis PERLU-REVIEW; definisi normatif: /root/BITS/company/workflows/alur-video-end-to-end.md §2
-# UPDATE : <YYYY-MM-DD> (<satu kalimat apa yang berubah>)
+# STATUS : PERLU-REVIEW   ← enum sah: SIAP | PERLU-REVIEW | BELUM-ADA-VIDEO; hanya "SIAP" persis + penanda "disetujui CEO" di # UPDATE yang masuk Buffer. Worker menulis PERLU-REVIEW; definisi normatif: workflow BITS alur-video-end-to-end.md §2
+# UPDATE : <YYYY-MM-DD> (<apa yang berubah>)
 ```
 
 Angka spesifikasi terukur (fps, jumlah frame, LUFS, true peak, ukuran MB) masuk
@@ -68,12 +68,20 @@ Judul: <judul maks 100 karakter>
 
 <5–8 hashtag termasuk #Shorts>
 
+=== YouTube (hanya build 16:9)
+Judul: <judul maks 100 karakter>
+<deskripsi 2–3 baris pendek>
+
+<5–8 hashtag>
+
 === CATATAN
 - <VO, musik, LUFS, sumber — blok internal, tidak pernah dibaca Buffer>
 ```
 
-Di dalam blok platform hanya ada dua hal: satu paragraf description, dan satu
-baris hashtag. Tidak ada baris lain.
+Di dalam blok platform hanya ada description, satu baris hashtag, dan — khusus
+blok YouTube — baris `Judul:`. Tidak ada baris lain. Blok `=== YouTube`
+**hanya** untuk build 16:9; build 9:16 selalu tiga blok, sepanjang apa pun
+videonya (orientasi dibaca dari MP4, bukan dari `# DURASI`).
 
 ### Description bukan script
 
@@ -140,8 +148,8 @@ Caption post yang sudah ada di Buffer tidak ikut berubah saat file diperbaiki.
 Jalankan:
 
 ```bash
-python3 /root/BITS/scripts/buffer-caption-bersih.py          # dry-run, tampilkan diff
-python3 /root/BITS/scripts/buffer-caption-bersih.py --apply  # editPost id + text
+python3 scripts/buffer-caption-bersih.py   # dari akar repo BITS; dry-run, tampilkan diff
+python3 scripts/buffer-caption-bersih.py --apply  # dari akar repo BITS; editPost id + text
 ```
 
 Aset dan `dueAt` tidak tersentuh; hanya `text`.

@@ -63,11 +63,11 @@ lengkap, kombinasi, dan default ada di `references/voiceover.md` §awal.
 variabel saja — kunci tersebar di tiga tempat dan dirotasi otomatis:
 
 ```bash
-python3 /root/.hermes/keys/gemini_key.py    # 0 = TTS tidak tersedia
+python3 ~/.hermes/keys/gemini_key.py    # 0 = TTS tidak tersedia
 ```
 
 `gemini_key.py` membaca, berurutan: `$GEMINI_API_KEY` → setiap
-`/root/.hermes/keys/*.key` → `GEMINI_API_KEY` di `/root/.hermes/.env`. Himpunan
+`~/.hermes/keys/*.key` → `GEMINI_API_KEY` di `~/.hermes/.env`. Himpunan
 kunci yang sama dipakai bits-affiliate, bits-motion, bits-hyperframes, dan
 bits-bang-motion. Kuota dihitung **per kunci per model** (±10 request TTS/hari),
 jadi kunci yang habis digantikan kunci berikutnya — `tts-gemini.py` sudah

@@ -239,12 +239,11 @@ The skill triggers on requests like "make an opener…", "promo video…", "expl
 | Export MP4 | Node + puppeteer + ffmpeg (`scripts/export-frames.mjs`) — optional |
 | Generate a voice-over | `GEMINI_API_KEY` (`scripts/tts-gemini.py`) — optional |
 | Generate a music bed | numpy only (`scripts/make_music.py`) — optional |
-| Generate images | a bearer token for the relay (`scripts/image-gen.py`) — optional; falls back to Pollinations |
+| Generate images | `IMG_API_KEY` + `IMG_BASE_URL` for the relay (`scripts/image-gen.py`) — optional; without a relay only Pollinations runs |
 | Write publish copy | ffmpeg/ffprobe to measure the file — the upload package is part of the deliverable |
 | Word-level sync | faster-whisper + ffmpeg (`scripts/asr-words.py`) — optional |
 | Sync to voice-over | word-level via faster-whisper, **or** per-pause with no extra install: `scripts/vo-pauses.html` |
 | Use video clips | MP4 (H.264) or WebM files in `assets/` — optional |
-| Generate images | any image MCP the agent can call — optional |
 | Build in After Effects | After Effects + the Higgsfield MCP bridge — optional |
 
 A deliverable never needs `npm install` to be watched.
@@ -259,7 +258,7 @@ A deliverable never needs `npm install` to be watched.
 - **Video as footage layers** — clips follow the timeline clock, so scrubbing and MP4 export stay frame-accurate.
 - **A camera that works** — breathing drift, motivated push-throughs, and in UI demos a camera that follows the important clicks.
 - **Structural anti-slide checks** — no fading sections, a persistent subject or world, at most two text levels, varied transitions with real depth.
-- **Readable on phones** — no text under 30 px on a 1080-wide stage.
+- **Readable on phones** — no text under 38 px on a 1080-wide stage (body ≥ 44, label ≥ 38, credit ≥ 38).
 
 Full detail lives in `SKILL.md` and `references/`.
 
@@ -296,6 +295,10 @@ scripts/
   chip-centring.py               verify two-axis centring of text inside chips
   kepala-ekspresi.py             generated head → happy/worried/shocked + blink variants
   ae/bridge/                     After Effects bridge helpers
+qc/                              checks that read a file, not the timeline
+  cues_gate.py                   audio/cues.js: word order, no overlap, tail = CUES.dur
+  safe_band.py                   the portrait/landscape content box cannot drift
+  cek.py                         black + frozen frames and loudness from the finished MP4
 docs/gallery/                    README preview images
 ```
 

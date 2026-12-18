@@ -1,12 +1,12 @@
 ---
 name: bits-bang-motion
-description: Membangun motion graphic sinematik di browser (promo video, opener, intro, bumper, kinetic typography, explainer/video penjelasan bergambar 9:16 atau 16:9) memakai HTML + CSS + GSAP (+ Three.js bila perlu), dengan hasil yang bergerak seperti video sungguhan — bukan slide presentasi. Setiap produksi menyerahkan MP4 di `output/<slug>.mp4` (30 fps, < 15 MB) plus `output/publish.txt`; `index.html` diserahkan sebagai sumber yang bisa dibuka. Gunakan skill ini setiap kali user meminta "video promo", "opener", "intro animasi", "motion graphic", "bumper", "kinetic typography", "animasi teks sinematik", "explainer", "video penjelasan" (jurnalisme visual, kartun edukasi, kolase), atau menunjukkan referensi video promosi/explainer dan ingin dibuatkan versi web-nya — bahkan bila mereka tidak menyebut kata "motion graphic" secara eksplisit. Juga gunakan bila user mengeluh hasil animasi web "seperti PPT/presentasi" dan ingin lebih sinematik, atau ingin merender animasi web menjadi file video MP4, atau ingin explainer kartun/animasi dibangun LANGSUNG di After Effects lewat bridge/MCP Higgsfield.
+description: Membangun motion graphic sinematik di browser (promo video, opener, intro, bumper, kinetic typography, explainer/video penjelasan bergambar 9:16 atau 16:9) memakai HTML + CSS + GSAP (+ Three.js bila perlu), dengan hasil yang bergerak seperti video sungguhan — bukan slide presentasi. Setiap produksi menyerahkan MP4 di `output/<slug>.mp4` (30 fps, < 20 MB) plus `output/publish.txt`; `index.html` diserahkan sebagai sumber yang bisa dibuka. Gunakan skill ini setiap kali user meminta "video promo", "opener", "intro animasi", "motion graphic", "bumper", "kinetic typography", "animasi teks sinematik", "explainer", "video penjelasan" (jurnalisme visual, kartun edukasi, kolase), atau menunjukkan referensi video promosi/explainer dan ingin dibuatkan versi web-nya — bahkan bila mereka tidak menyebut kata "motion graphic" secara eksplisit. Juga gunakan bila user mengeluh hasil animasi web "seperti PPT/presentasi" dan ingin lebih sinematik, atau ingin merender animasi web menjadi file video MP4, atau ingin explainer kartun/animasi dibangun LANGSUNG di After Effects lewat bridge/MCP Higgsfield.
 license: MIT
 metadata:
   author: BITS
   author_url: https://github.com/bitscoid
-  version: "1.19.1"
-  updated: "2026-12-07"
+  version: "1.20.0"
+  updated: "2026-12-18"
   homepage: https://github.com/bitscoid/bits-bang-motion
 ---
 
@@ -21,21 +21,55 @@ Skill ini untuk AI coding agent apa pun (format Agent Skills terbuka).
 Isinya hukum dan resep untuk motion graphic yang bergerak seperti video, bukan
 presentasi — patuhi sebelum menulis kode.
 
+## Never split this workflow across agents
+
+Execute every stage in one session: concept, script, assets, sync, render, QC.
+Do not hand a stage to a subagent, task tool, or another agent — the cue table,
+the timeline, and the QC numbers have to stay in the same context. On an
+orchestrated host, this workflow is the orchestrator's own work, not a delegated
+task. The one exception is looking at an image: if the main model cannot see it,
+delegate that single call and keep every decision it informs.
+
+## Vision routing
+
+Asset analysis, reference-frame reading, and QC contact sheets all need the
+model to open an image. Route the call by what the model can actually do.
+
+1. **Try it directly first.** The main session reads the image itself. Most runs
+   stop here.
+2. **Recognise the failure.** Empty `content` with no tool calls, a reply saying
+   it cannot see the image, or a placeholder such as `[image omitted: ...]` all
+   mean *no vision* — whatever the model list claims.
+3. **Then delegate once.** Hand that single image call to the `vision` subagent
+   and use its text answer. Do not pick a model yourself and do not retry the
+   main model.
+4. **Never loop.** One direct attempt, one delegated attempt. If both fail, ask
+   the user for a text description.
+5. **Vision is not final proof for large text.** A vision model can misread big
+   type while the pixels are right (measured: a board reported as "TERDEKAT"
+   with a correct DOM box). Final proof is a pixel count of the text colour in
+   the coordinate band (`scripts/chip-centring.py`), not the model's word.
+
+What stays in the main session: writing, timing, scene code, rendering, and
+every QC number. A subagent returns a *description*; the decisions built on it
+are still yours.
+
 ## Struktur proyek — satu bentuk untuk semua film
 
-Setiap proyek mengikuti `/root/BITS/company/workflows/struktur-proyek-video.md`. Ringkasnya:
+Setiap proyek mengikuti workflow BITS `struktur-proyek-video.md`. Ringkasnya:
 
 ```
 <slug>/
   index.html | render.py     kode
   script.txt                 naskah (bukan naskah.txt)
-  audio/                     voiceover.wav, music.wav, words.json
+  audio/                     voiceover.wav, music.wav, words.json, cues.js
   assets/                    font, gambar, bahan
   output/                    SATU-SATUNYA tempat <slug>.mp4 dan publish.txt
-  qc/                        skrip pemeriksa
+  qc/                        skrip pemeriksa (salin dari qc/ skill ini)
+  work/                      berkas antara; aman dihapus
 ```
 
-Aturan bentuk lengkap ada di `/root/.hermes/skills/devops/bits-video-produksi/references/aturan-bersama.md` §1–3; angka di skill ini ringkasannya, dan berkas itu yang menang bila berbeda.
+Aturan bentuk lengkap ada di `bits-video-produksi: references/aturan-bersama.md` §1–3; angka di skill ini ringkasannya, dan berkas itu yang menang bila berbeda.
 
 `output/` satu-satunya tempat film jadi berada. Penjadwal tayang, penghitung video, dan pemeriksa
 kelengkapan tidak membaca tempat lain. Nama berkas berbahasa Inggris huruf kecil: `voiceover.wav`,
@@ -43,7 +77,7 @@ kelengkapan tidak membaca tempat lain. Nama berkas berbahasa Inggris huruf kecil
 
 ## Prasyarat — hanya browser
 
-Deliverable wajib: **MP4** di `output/<slug>.mp4` (30 fps, < 15 MB) plus
+Deliverable wajib: **MP4** di `output/<slug>.mp4` (30 fps, < 20 MB) plus
 `output/publish.txt`. `index.html` tetap diserahkan sebagai sumber yang bisa
 dibuka — untuk menonton, men-scrub, dan merevisi, bukan sebagai hasil akhir.
 Karena MP4 wajib, Node + puppeteer + ffmpeg **juga wajib**, bukan opsional:
@@ -61,11 +95,25 @@ jalur tanpa ffmpeg:
 |---|---|---|
 | Sinkron VO (batas kalimat/paragraf) | `silencedetect` | `scripts/vo-pauses.html` — buka di browser, pilih audio, salin `SEG`/`PARA`; hasilnya sama persis (Web Audio, tanpa instal) |
 | Durasi/format audio | `ffprobe` | angka `DUR` dari vo-pauses.html; browser memutar wav/mp3/m4a/ogg langsung |
-| Export MP4 | **wajib**: gabung PNG dari `export-frames.mjs`, mux audio, encode < 15 MB | tidak ada MP4 → blocker; minta user memasang ffmpeg (`winget install Gyan.FFmpeg` / `brew install ffmpeg`) |
+| Export MP4 | **wajib**: gabung PNG dari `export-frames.mjs`, mux audio, encode < 20 MB | tidak ada MP4 → blocker; minta user memasang ffmpeg (`winget install Gyan.FFmpeg` / `brew install ffmpeg`) |
 | Mempelajari video referensi (ekstrak frame) | `fps=` + `tile=` | minta user mengirim screenshot di detik kunci, atau buka videonya di browser dan potret pada detik tertentu |
 
 Tanpa ffmpeg alur kerja tetap bisa berjalan sampai sinkron VO; yang berhenti
 hanya penyerahan.
+
+## Spesifikasi tetap
+
+| Parameter | Nilai |
+|---|---|
+| Orientasi + batas (`MAX_DUR`) | **9:16 `1080×1920` → 60 dtk** (Reels/TikTok/Shorts) · **16:9 `1920×1080` → 300 dtk** (YouTube). Tanpa referensi dan tanpa jawaban user → **9:16**. 16:9 hanya bila user menyebutnya |
+| Durasi | VO + ~1 dtk lead-in + ~1,5 dtk ekor, dibulatkan ke atas. Ekor sudah dihitung di `CUES.dur`; jangan menambah ekor kedua di halaman |
+| Frame rate | 30 fps konstan; jumlah frame = durasi × 30 |
+| Format | MP4, H.264 (high) + AAC stereo |
+| Ukuran berkas | **< 20 MB wajib** (CEO BITS 5 Des 2026) — resep encode di checklist bawah |
+| Loudness | campuran jadi I ∈ [−17, −14] LUFS, true peak ≤ −1 dBTP. Diukur dari MP4 jadi (`qc/cek.py`), bukan dari jalur VO |
+
+Angka di atas adalah ringkasan `bits-video-produksi: references/aturan-bersama.md`
+§2–3; berkas itu yang menang bila berbeda.
 
 ## Player — tidak ada, autoplay, loop
 
@@ -147,6 +195,12 @@ Skill ini untuk motion graphic web secara UMUM. Explainer hanya salah satu
 jenis — ia punya dokumen sendiri karena strukturnya beda, bukan karena ia
 yang utama.
 
+Batas durasi sama dengan tiga skill lain (`bits-video-produksi:
+references/aturan-bersama.md` §2): **9:16 maks 60 dtk, 16:9 maks 300 dtk**,
+mengikuti voiceover (VO + ~1 dtk lead-in + ~1,5 dtk ekor, dibulatkan ke atas).
+Kolom "Durasi lazim" di bawah adalah rentang nyaman per jenis, bukan batas;
+angka di atasnya hanya bila user menyebut angkanya sendiri.
+
 Starter dinamai menurut kategorinya: `starter-opener.html` untuk opener, promo,
 bumper, intro, dan kinetic typography; `starter-explainer-*.html` untuk explainer,
 dengan akhiran mode/gaya (`-kartun`, `-jurnalisme`, `-katalog`, `-sketsa` = kolase;
@@ -161,7 +215,7 @@ VO, yang berbeda hanya cara produksinya.
 | Intro / outro kanal | 5–12 dtk | nama kanal + tanda tangan gerak yang sama tiap episode | alur kerja di bawah |
 | Kinetic typography / lirik | 15–60 dtk | teks adalah subjek; split per kata/huruf; ritme mengikuti audio | `techniques.md` (split + blur berarah, pan 3D per kata) |
 | Title / lower third / bumper segmen | 2–6 dtk | elemen kecil di atas footage, masuk-keluar bersih, latar transparan | `techniques.md` |
-| Explainer / video penjelasan | 30–90 dtk | fakta bersumber, entitas tampil, sudut pandang berganti, enam gaya | `references/explainer.md` + starter per gaya |
+| Explainer / video penjelasan | 30–60 dtk (9:16) / 30–90 dtk (16:9) | fakta bersumber, entitas tampil, sudut pandang berganti, enam gaya | `references/explainer.md` + starter per gaya |
 
 ## Explainer dan karakter: baca sebelum menentukan shot
 
@@ -451,7 +505,7 @@ bagian 1 dan 1b. Ringkasnya:
    verifikasi; render penuh hanya untuk export MP4 (langkah 6) bila user
    memintanya. Tanpa Node: buka `?debug=1`, scrub manual, screenshot.
 6. **Serahkan MP4, dan `index.html` sebagai sumbernya.** Yang ditonton adalah
-   `output/<slug>.mp4` (30 fps, H.264 + AAC, < 15 MB): `scripts/
+   `output/<slug>.mp4` (30 fps, H.264 + AAC, < 20 MB): `scripts/
    export-frames.mjs` merender tiap frame ke PNG lalu ffmpeg
    menggabungkannya dan memux audio — bebas frame drop. `index.html` tetap
    satu berkas yang bisa diklik dua kali: CSS dan JS INLINE (module lokal
@@ -495,6 +549,23 @@ readlink /proc/<pid>/cwd          # HARUS = folder proyek ini
    kecocokan MAE <5 berarti frame proyek lain. Jangan percaya laporan worker
    "render selesai" tanpa bukti ini.
 
+6d. **Cek berkas jadi sebelum menulis publish.** Salin `qc/` dari skill ini
+   ke proyek, lalu jalankan gate yang membaca tabel waktu dan MP4, bukan
+   timeline:
+
+```bash
+python3 qc/cues_gate.py             # tabel waktu: urutan kata + ekor = CUES.dur
+python3 qc/safe_band.py             # kotak aman 9:16 (atau: python3 qc/safe_band.py 16x9)
+python3 qc/cek.py output/<slug>.mp4 # blackdetect + freezedetect + loudness
+```
+
+   `cek.py` gagal bila ada bingkai hitam ≥0,5 dtk, bingkai beku ≥1 dtk, atau
+   campuran di luar [−17,−14] LUFS / true peak > −1 dBTP. Angka tiap temuan
+   dicetak, jadi perbaikannya juga terukur: beku → tambah gerak nyata (grain
+   mati di kuantisasi H.264), loudness → perbaiki audio saja
+   (`-c:v copy -af volume=<dB> -c:a aac -b:a 192k`), jangan render ulang.
+   Tanpa angka itu lolos, `publish.txt` belum boleh ditulis.
+
 7. **Khusus explainer: naskah VO + ajakan merekam** — pesan penutup wajib
    memuat naskah VO lengkap dan meminta user merekam/generate lalu mengirim
    ulang audionya untuk disinkronkan. Detail bentuk naskah, petunjuk rekam,
@@ -523,7 +594,7 @@ ffmpeg -hide_banner -i output/<slug>.mp4 \
 
    Panjang caption, jumlah tag, dan panjang hook mengikuti
    `references/publish.md` (template + angka) dan
-   `/root/.hermes/skills/devops/bits-video-produksi/references/aturan-bersama.md`
+   `bits-video-produksi: references/aturan-bersama.md`
    §5–6 (aturan normatif + alasan tiap angka) — itu syarat bentuk, bukan saran.
 
 8. **Bersih-bersih hanya menyentuh yang TIDAK dipakai revisi.** Revisi hampir
@@ -617,11 +688,14 @@ ffmpeg -hide_banner -i output/<slug>.mp4 \
 - [ ] Font display ≠ font mockup UI; mockup memakai font produk aslinya
       (konsep klaim → cara → hasil: seluruh teks memakai font UI produk)
 - [ ] Nol pemakaian `Date.now()` / `Math.random()` di jalur render
-- [ ] MP4 ada di `output/<slug>.mp4`, 30 fps, dan **< 15 MB** (encode ulang
+- [ ] MP4 ada di `output/<slug>.mp4`, 30 fps, dan **< 20 MB** (encode ulang
       `libx264 -crf 24 -preset slow -maxrate 2.3M -bufsize 4.6M -pix_fmt yuv420p
       -c:a copy -movflags +faststart` — encode ke berkas sementara lalu `mv`
       menimpa nama final; audio disalin utuh; `# CATATAN ENCODE` di publish.txt)
 - [ ] `output/publish.txt` ada, header 7 baris, `# CHANNEL` satu kanal
+- [ ] `qc/safe_band.py` lolos untuk rasio yang dipakai, dan `qc/cek.py` lolos
+      pada MP4 jadi (nol bingkai hitam/beku, loudness di [−17,−14] LUFS,
+      true peak ≤ −1 dBTP)
 - [ ] Sudah dipotret di detik kunci (snap.mjs / ?debug=1) dan dilihat dengan
       mata; potret itu alat cek — MP4 penuh tetap wajib diserahkan
 - [ ] Ada suara? Halaman menahan di frame awal bila autoplay diblokir dan mulai
@@ -679,7 +753,7 @@ Jebakan lengkap (termasuk yang memakan korban) ada di `references/techniques.md`
 
 Jebakan tambahan produksi 7 Des 2026 (motor-aki; cek KODE, bukan model/kunci):
 
-1. **`API_KEY_INVALID`: rotasi bila keypool, BLOCK bila kunci tunggal.** Salinan `tts-gemini.py` proyek lama menghentikan loop saat `API_KEY_INVALID` (dianggap error non-kuota). Di keypool BITS sebagian kunci memang invalid (pernah mati mendadak 27 Nov), jadi tambahkan `"API_KEY_INVALID", "API key not valid"` ke daftar `quota_style` agar rotasi lanjut. Tapi bila hanya ada SATU kunci (`/root/.hermes/.env`), rotasi tidak punya tujuan: `400 API_KEY_INVALID` = kunci di-disable server-side → **BLOCK dan lapor**, jangan fallback TTS lain. Uji `uji-kunci-tts.py` sebelum menyimpulkan TTS mati.
+1. **`API_KEY_INVALID`: rotasi bila keypool, BLOCK bila kunci tunggal.** Salinan `tts-gemini.py` proyek lama menghentikan loop saat `API_KEY_INVALID` (dianggap error non-kuota). Di keypool BITS sebagian kunci memang invalid (pernah mati mendadak 27 Nov), jadi tambahkan `"API_KEY_INVALID", "API key not valid"` ke daftar `quota_style` agar rotasi lanjut. Tapi bila hanya ada SATU kunci (`~/.hermes/.env`), rotasi tidak punya tujuan: `400 API_KEY_INVALID` = kunci di-disable server-side → **BLOCK dan lapor**, jangan fallback TTS lain. Uji `uji-kunci-tts.py` sebelum menyimpulkan TTS mati.
 2. **Tween x/y absolut merusak grup SVG ber-attr translate.** `tl.fromTo(g,{y:-90},{y:0})` pada `<g transform="translate(540 1080)">` MENIMPA matriksnya (computed ty=0; objek lompat ke atas layar). Bentuk aman masuk/keluar: relatif `y:'-=90'` → `y:'+=90'`. Deteksi: bandingkan `getComputedStyle(g).transform` vs `getAttribute('transform')` via inspector puppeteer.
 3. **SVG tanpa width/height ter-crop di layout potret.** Hanya `viewBox`: konten digambar seolah 1080x1080 — semua di bawah y>1080 hilang. Selalu tulis `width="1080" height="1920"` eksplisit.
 4. **Elemen anak di anim[] butuh set opacity eksplisit.** Sub-grup yang ikut `anim.forEach(set opacity 0)` (barFill, jarum, klempen, lampu, fill) tetap opacity 0 walau adegan induknya `tl.set(scene,{opacity:1})`. Tiap anak butuh `tl.set(el,{opacity:1},t)` sendiri — atau keluarkan dari anim[]. Gejala: "adegan kosong padahal kodenya ada".
@@ -735,3 +809,6 @@ dan buat layer dari belakang ke depan. Build 10 panggung ≈ 1 jam, 0 kredit.
 | `references/imagegen.md` | GAMBAR: rantai model berurutan (`phoenix → flux2dev → lucid → schnell → pollinations`), ukuran yang dipatuhi, larangan generate wajah nyata |
 | `scripts/image-gen.py` | GAMBAR: `--prompt`/`--out`/`--size`/`--model`, selalu PNG, mencatat model & percobaan ke `work/image-meta.json` |
 | `references/publish.md` | PUBLISH: bentuk `output/publish.txt`, perintah `ffprobe`/`loudnorm` untuk header, petunjuk caption per platform, larangan skeleton |
+| `qc/cues_gate.py` | SINKRON: `audio/cues.js` — urutan waktu kata, tidak ada tumpang tindih, ekor = `CUES.dur` |
+| `qc/safe_band.py` | GEOMETRI: kotak aman 9:16 / 16:9 dari GUIDE §2 — gagal bila angka kotak melenceng |
+| `qc/cek.py` | QC BERKAS JADI: `blackdetect` + `freezedetect` + loudness/true peak dari MP4, angka tiap temuan dicetak |

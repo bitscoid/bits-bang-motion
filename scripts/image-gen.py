@@ -19,7 +19,8 @@ Usage:
     python3 scripts/image-gen.py --prompt "..." --out out.png --model phoenix
     python3 scripts/image-gen.py --prompt "..." --out out.png --json
 
-Endpoint defaults to the local relay; override with IMG_BASE_URL.
+The relay endpoint comes from IMG_BASE_URL (no default: a hardcoded host
+only works on one machine). Without it only the public fallback is reachable.
 """
 
 import argparse
@@ -33,9 +34,12 @@ import time
 import requests
 from PIL import Image
 
-BASE = os.environ.get("IMG_BASE_URL", "http://192.168.50.202:20128/v1")
+BASE = os.environ.get("IMG_BASE_URL", "").rstrip("/")
 KEY = os.environ.get("IMG_API_KEY") or os.environ.get("NINEROUTER_API_KEY", "")
-ENDPOINT = f"{BASE}/images/generations"
+# No default host: a relay address baked into the skill only works on the
+# machine that wrote it. Without IMG_BASE_URL the model chain is unreachable
+# and only the public fallback runs.
+ENDPOINT = f"{BASE}/images/generations" if BASE else ""
 
 # alias -> model id. Order in CHAIN is the fallback order.
 ALIASES = {
@@ -56,6 +60,8 @@ def log(msg):
 
 def request_model(alias, prompt, size, timeout):
     """Return raw image bytes, or raise with a readable reason."""
+    if not ENDPOINT:
+        raise RuntimeError("IMG_BASE_URL is not set: no relay to call")
     model = ALIASES[alias]
     payload = {"model": model, "prompt": prompt, "n": 1}
     if size and alias in MODELS_THAT_HONOUR_SIZE:

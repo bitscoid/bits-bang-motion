@@ -5,7 +5,7 @@
    membekukan timeline di detik yang diminta (OPENER.seek), menunggu browser
    selesai menggambar, lalu memotret. 6–20 frame sudah cukup untuk menilai
    satu explainer; JANGAN merender semua frame hanya untuk mengecek
-   (60 dtk × 60 fps = 3.600 gambar — itu kerja export-frames.mjs, dan hanya
+   (60 dtk × 30 fps = 1.800 gambar — itu kerja export-frames.mjs, dan hanya
    bila user minta MP4).
 
    Prasyarat (opsional — tanpa Node, verifikasi manual lewat ?debug=1):

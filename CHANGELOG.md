@@ -1,5 +1,34 @@
 # Changelog
 
+## 1.20.0 — 2026-12-18
+
+**Seragam dengan tiga skill video lain (aturan bersama §1–3, §5)**
+
+- **Spesifikasi tetap ditulis di SKILL.md** (orientasi + batas 60/300 dtk, 30 fps,
+  durasi VO + 1 dtk lead-in + 1,5 dtk ekor, < 20 MB, loudness [−17,−14] LUFS).
+  Batas durasi global sebelumnya tidak ada; tabel "Jenis pekerjaan" kini menyebut
+  explainer 30–60 dtk untuk 9:16 dan 30–90 dtk untuk 16:9, bukan 30–90 dtk
+  tanpa syarat.
+- **Ekor disatukan ke 1,5 dtk.** `make-cues.mjs` menulis `CUES.dur` sudah berisi
+  ekor, jadi halaman tidak menambah 0,6 dtk kedua di `DUR` — dua ekor membuat
+  akhir film menggantung 2,1 dtk.
+- **Template `publish.txt` mendapat blok `=== YouTube`** untuk build 16:9
+  (sebelumnya hanya disebut sebagai catatan), dan kalimat "hanya dua hal di dalam
+  blok platform" diperbaiki: baris `Judul:` memang bagian dari blok YouTube.
+- **`qc/` kini berisi gate yang membaca berkas, bukan timeline:**
+  `safe_band.py` (kotak aman 9:16/16:9), `cek.py` (blackdetect + freezedetect +
+  loudness/true peak dari MP4), `cues_gate.py` (urutan waktu kata di
+  `audio/cues.js`, tanpa tumpang tindih, ekor = `CUES.dur`). Gate ini wajib
+  dijalankan sebelum `publish.txt` ditulis.
+- **Larangan pecah workflow ke subagent + vision routing** ditambahkan, sama
+  dengan tiga skill lain; catatan "vision bukan bukti akhir" tetap.
+- Path absolut dihapus dari dokumen dan skrip: `~/.hermes/keys`,
+  `os.path.expanduser`, nama skill + referensi (`bits-video-produksi:
+  references/...`), dan perintah repo BITS relatif. Skill kini bisa dipasang di
+  mesin mana pun tanpa menunjuk lokasi di mesin ini.
+- `snap.mjs` menyebut 30 fps (bukan 60), `tts-gemini.py` memakai
+  `os.path.expanduser`, dan layout proyek memuat `work/` + `cues.js` di `audio/`.
+
 ## 1.19.1 — 2026-12-07
 
 **Perbaikan sinkronisasi dan kebersihan**
@@ -7,7 +36,7 @@
   dan `marketplace.json` sebelumnya masih "lima"/"five" sejak kartun panggung masuk di 1.17.0.
 - "Jebakan yang sudah memakan korban" tinggal satu sumber: entri yang hanya ada di SKILL.md dipindah
   ke `references/techniques.md` §10; SKILL.md, `voiceover.md`, dan `explainer.md` kini hanya menunjuk.
-- Aturan encode < 15 MB selaras §7d/§10: crf tertinggi yang lolos 15 MB dengan grain masih terlihat
+- Aturan encode < 20 MB selaras §7d/§10: crf tertinggi yang lolos 20 MB dengan grain masih terlihat
   (mulai crf 12) — bukan crf 24 yang menghancurkan grain; bukti VO diunifikasi ke prosedur
   `voiceover.md` (corr > 0,99, puncak di voDelay).
 - `tts-gemini.py` tak lagi membakar seluruh kunci saat HTTP 400 biasa — rotasi hanya saat

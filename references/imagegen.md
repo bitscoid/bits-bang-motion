@@ -1,15 +1,17 @@
 # Images — one script, a fallback chain, and an honest record
 
 There is no built-in image model and no image MCP in this skill. Everything
-goes through `scripts/image-gen.py`, which talks to the relay at
-`IMG_BASE_URL` (default `http://192.168.50.202:20128/v1`) and falls back down a
-measured chain.
+goes through `scripts/image-gen.py`, which talks to the relay named by
+`IMG_BASE_URL` (no default: a baked-in host works on one machine only) and
+falls back down a measured chain. Without `IMG_BASE_URL` the model chain is
+unreachable and only the public fallback runs.
 
 Read this before choosing images for a style. Three of the six explainer styles
 cannot be built without it.
 
 ```bash
 export IMG_API_KEY=...                       # required; the relay rejects anonymous calls
+export IMG_BASE_URL=https://<relay-host>/v1  # required for the model chain
 
 python3 scripts/image-gen.py --prompt "flat vector child, thick brown outline, warm palette" \
   --out assets/cutA.png --size 1080x1920

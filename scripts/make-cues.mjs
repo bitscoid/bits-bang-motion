@@ -25,7 +25,7 @@ const arg = (name, fallback) => {
 
 const WORDS = arg('words', 'audio/words.json');
 const OUT   = arg('out', 'audio/cues.js');
-const TAIL  = Number(arg('tail', 0.6));   // ruang setelah kata terakhir
+const TAIL  = Number(arg('tail', 1.5));   // ruang setelah kata terakhir (aturan bersama §2: ~1,5 dtk)
 const DELAY = process.argv.includes('--no-delay') ? 0 : null;
 
 const data = await readFile(WORDS, 'utf8').then(JSON.parse).catch(err => {

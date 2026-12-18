@@ -56,10 +56,10 @@ Run the script. It builds the payload, handles the model fallback, parses the
 response and checks the result against the script:
 
 ```bash
-# Tidak perlu export: kunci dibaca dari /root/.hermes/keys/*.key dan dirotasi
+# Tidak perlu export: kunci dibaca dari ~/.hermes/keys/*.key dan dirotasi
 python3 scripts/tts-gemini.py        # script.txt -> audio/voiceover.wav
 python3 scripts/tts-gemini.py --voice Puck --style "bright, playful"
-python3 /root/.hermes/keys/gemini_key.py   # cek berapa kunci siap
+python3 ~/.hermes/keys/gemini_key.py   # cek berapa kunci siap
 ```
 
 Kalau kuota satu kunci habis, skrip pindah sendiri ke kunci berikutnya dan
@@ -209,12 +209,14 @@ Then `DUR` comes from the cue file instead of a constant:
 ```js
 const W = /* from ?ratio=, see §6 */ 1920;
 const H = /* ... */ 1080;
-const DUR = (window.CUES?.dur ?? 18) + (window.CUES ? 0.6 : 0);  // tail after the last word
+const DUR = (window.CUES?.dur ?? 18);   // tail is already inside CUES.dur
 ```
 
-The 0.6 s tail is deliberate: a video that stops on the final syllable feels
-cut off. Without `cues.js` the constant still applies, so a silent build keeps
-working.
+The tail lives inside `CUES.dur`: `make-cues.mjs` already adds ~1.5 s after
+the last word, the same rule as the other three skills
+(`bits-video-produksi: references/aturan-bersama.md` §2). Do not add a second
+tail here — two tails make the end hang. Without `cues.js` the constant still
+applies, so a silent build keeps working.
 
 **A longer `DUR` does not build scenes for you.** The starters end with
 `tl.to({}, {duration: .01}, DUR)` — a spacer that stretches the timeline to
