@@ -678,6 +678,7 @@ parents), per-stage CAM architecture, native rig and relay contact sheet are in
 | `references/architecture.md` | architecture and reasons (stage, camera rig, timeline, determinism, export) |
 | `references/techniques.md` | scene and effect recipes (shot sizes §3b, grainy gradient §7d, object render styles §7e, video footage layers §9b) |
 | `references/kurva-gerak.md` | craft: curves per role, velocity continuity, carrier contract, review flags — read before the timeline and when a transition feels wrong |
+| `references/PREMIUM-3D.md` | built-in premium 3D recipe for the required Three.js scene: PBR materials, studio environment/lighting, subtle post, camera, headless WebGL, checklist |
 | `references/roadmap.md` | where the skill is heading |
 | `scripts/serve.py` | no-cache dev server (optional; Python; only when using local modules) |
 | `scripts/snap.mjs` | verify: key-second snapshots → contact sheet (Node + puppeteer) |

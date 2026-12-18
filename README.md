@@ -262,6 +262,7 @@ references/
   anti-ppt.md                    slide patterns → fixes
   techniques.md                  typography, camera, transitions, backgrounds, render families
   kurva-gerak.md                 craft: curves per role, velocity continuity, carrier contract, review flags
+  PREMIUM-3D.md                  premium 3D recipe: PBR, studio lighting, post, camera, checklist
   explainer.md                   visual direction, camera recipes, VO re-timing
   voiceover.md                   script → TTS → word timing → cues → music → MP4 with audio
   imagegen.md                    image models, fallback chain, prompt discipline
