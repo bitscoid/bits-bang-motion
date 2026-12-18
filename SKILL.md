@@ -75,6 +75,11 @@ Aturan bentuk lengkap ada di `bits-video-produksi: references/aturan-bersama.md`
 kelengkapan tidak membaca tempat lain. Nama berkas berbahasa Inggris huruf kecil: `voiceover.wav`,
 `script.txt`.
 
+Bentuk slug, panjangnya, dan aturan "selalu folder baru, jangan pakai ulang proyek lama" adalah
+aturan BITS, bukan aturan skill ini: `bits-video-produksi: references/aturan-bersama.md` §9.
+Baca sebelum membuat folder proyek — di situ juga ada yang harus dilakukan bila folder mirip
+sudah ada.
+
 ## Prasyarat — hanya browser
 
 Deliverable wajib: **MP4** di `output/<slug>.mp4` (30 fps, < 20 MB) plus
@@ -456,7 +461,10 @@ bagian 1 dan 1b. Ringkasnya:
    jatuh diam-diam ke video bisu. Rinciannya di `references/explainer.md`
    ("Empat hal lain", "Batas nyata tiap pilihan").
 0b. **Tulis style brief** (Hukum #3) dan tunjukkan bersama rundown. Tanpa
-   style brief yang disetujui, jangan menyentuh kode.
+   style brief yang disetujui, jangan menyentuh kode. Kapan bertanya dan kapan
+   langsung jalan mengikuti `bits-video-produksi: references/aturan-bersama.md` §10
+   (persetujuan naskah sebelum TTS) — alasannya kuota TTS dan ASR ulang yang
+   menggeser setiap timestamp.
 0c. **Bila ada VO atau musik, baca `references/voiceover.md` sebelum menulis
    kode.** Urutannya mengikat: naskah disetujui → TTS/rekaman →
    `audio/voiceover.wav` → `scripts/asr-words.py` → **cek ejaan vs `script.txt`** →
@@ -732,8 +740,11 @@ ffmpeg -hide_banner -i output/<slug>.mp4 \
       profil ketinggian, balapan peta, interior, tampak depan) — lihat
       explainer.md "Sudut pandang WAJIB berganti"; kamera bernapas
 - [ ] Tidak ada teks di bawah 38 px pada panggung 1080 (body ≥ 44, label ≥ 38,
-      kredit ≥ 38; ambang = 2,5% cap height dari sisi pendek) — ditonton di HP; teks hantu & anotasi bervariasi, bukan
+      kredit ≥ 38; ambang = 2,5% cap height dari sisi pendek — angka BITS, lihat
+      `bits-video-produksi: references/aturan-bersama.md` §11) — ditonton di HP; teks hantu & anotasi bervariasi, bukan
       selalu outline / lingkaran putus-putus
+- [ ] Kotak aman §11 dipatuhi: 4% dari tiap tepi, plus 13% atas / 20% bawah / 5%
+      kiri-kanan untuk 9:16. `python3 qc/safe_band.py` membuktikan angkanya
 - [ ] Explainer: tiap orang/perusahaan/tempat/produk yang DISEBUT tampil
       fotonya di adegan itu (lihat explainer.md → "Entitas yang disebut")
 - [ ] `index.html` terbuka langsung lewat `file://` (klik dua kali) tanpa
@@ -746,6 +757,18 @@ ffmpeg -hide_banner -i output/<slug>.mp4 \
       yang dibuang tanpa bertanya; `voiceover.wav`, `words.json`, `cues.js`,
       `script.txt`, `index.html`, MP4, alat ukur, dan `verify.png` tetap ada;
       berkas yang dibuang disebut satu per satu di pesan penutup
+
+## Pesan penyerahan
+
+Bentuk pesannya aturan BITS, bukan aturan skill ini:
+`bits-video-produksi: references/aturan-bersama.md` §12 — Bahasa Indonesia,
+baris `Berkas`/`Durasi`/`Bingkai`/`Ukuran`/`Caption`, dan blok `Pemeriksaan`
+berisi **angka terukur** (LUFS, true peak, nol bingkai hitam/beku). Baris yang
+tidak berlaku dihapus, bukan diisi "n/a". Tanpa angka, penyerahan belum
+diverifikasi.
+
+Untuk build explainer, pesan penutup juga memuat naskah VO lengkap + ajakan
+merekam (langkah 7), dan daftar berkas yang dibuang (langkah 8).
 
 ## Jebakan yang sudah memakan korban
 
@@ -785,7 +808,7 @@ dan buat layer dari belakang ke depan. Build 10 panggung ≈ 1 jam, 0 kredit.
 | `references/ae-bridge-higgsfield.md` | BRIDGE: membangun kartun panggung langsung di AE lewat MCP Higgsfield — batas bridge, jebakan (null 960,540; parent ke CAM berkeyframe; reorder rusak), arsitektur CAM per panggung, rig native, relay contact sheet, penyerahan |
 | `scripts/ae/bridge/aset-svg.py`, `svg2png.cjs`, `rig-tokoh.py` | BRIDGE: aset ilustrasi dari kode → SVG + manifest → PNG 2× (puppeteer); generator ±90 op `ae_batch` untuk satu karakter bersendi |
 | `references/anti-ppt.md` | sebelum mendesain adegan |
-| `references/type-presets.md` | delapan register tipografi (display + meta + accent + capRatio) — titik awal, bukan katalog terkunci; keluarga dipilih langsung di kode, jadi tidak ada variabel preset dan tidak ada gate (aturan bersama §8) |
+| `references/type-presets.md` | delapan register tipografi (display + meta + accent + capRatio) — titik awal, bukan katalog terkunci; keluarga dipilih langsung di kode, jadi tidak ada variabel preset dan tidak ada gate (`bits-video-produksi: references/aturan-bersama.md` §8) |
 | `references/opener-konsep.md` | OPENER/PROMO sebelum rundown: tiga kandidat konsep, menu 19 konsep (termasuk estafet benda, pamer sistem brand, klaim → cara → hasil, ekosistem UI hidup, pop flat berfoto, menembus bentuk bergradien, dan tur produk berselang klaim, semuanya diturunkan dari layanan/aset/produk brand), panduan layout-warna-ritme, panduan animasi UI untuk app/SaaS, panduan foto dalam opener (input user / generate via MCP), menu fitur, pembuka, penutup, transisi tanpa cut yang dibawa objek, sidik jari struktur — mencegah kerangka template |
 | `references/explainer.md` | bila yang diminta explainer/video penjelasan (kartun+VO, jurnalisme visual foto, katalog putih, sketsa vintage, aksi kontinu, atau kartun panggung = gaya 6; default 9:16, 16:9 hanya bila user menyebutnya) |
 | `references/architecture.md` | saat scaffold / butuh alasan di balik struktur |
