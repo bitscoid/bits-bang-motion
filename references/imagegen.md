@@ -6,8 +6,7 @@ goes through `scripts/image-gen.py`, which talks to the relay named by
 falls back down a measuring chain. Without `IMG_BASE_URL` the model chain is
 unreachable and only the public fallback runs.
 
-Read this before choosing images for a style. Three of the six explainer styles
-cannot be built without it.
+Read this before choosing images for a visual direction. Many directions cannot be built without generated imagery.
 
 ```bash
 export IMG_API_KEY=...                       # required; the relay rejects anonymous calls

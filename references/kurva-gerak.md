@@ -1,193 +1,172 @@
-# Motion curves — roles, speed continuity, carrier contracts, and review flags
+# Motion craft — curves, continuity, carriers, and review flags
 
-Read this before writing timeline code, and read it again during a transition
-feels wrong.
+Read this before writing timeline code, and again when a transition feels wrong.
 
-Same source as `CRAFT.md` on Remotion/HyperFrames skill:
-`Tarquished/motioner` (MIT, © 2026 Motioner contributors), written for
-60 fps and music based editing. This workflow runs at **30 fps** and
-led by **voiceover**, so the frame number is divided by two and each beat references
-is the spoken word of `audio/cues.js` — not seconds of music. Different
-machines with other versions: here the live curve in GSAP
-(`power4.out`, `back.out(1.4)`, `expo.out`), one timeline `paused`
-in-`seek`, and each scene is a camera world — not a slide
-on-off.
+Adapted from the same sources as the other BITS skills' `CRAFT.md` —
+`Tarquished/motioner` (MIT, © 2026 Motioner contributors), written for 60 fps and
+music-led edits. This workflow runs at **30 fps**, is **voiceover-led**, and uses
+GSAP in a single paused timeline. Frame figures are halved and beat references are
+spoken words from `music`/`audio/cues.js`, not music beats.
 
-## 1. Curve per role
+## 1. Curves by role
 
-Choose curves based on **what the movement is**, not from how it feels in the moment.
+Choose the curve by what the motion *is*, not by how it feels in the moment.
 
-| Role | GSAP | Notes |
+| Role | GSAP | Note |
 |---|---|---|
-| Something comes; the world responds | `power4.out`, 0.3–0.5 sec | fast start, long landing — default login |
-| The object moves A→B; camera movement | `power2.inOut` or `sine.inOut` | symmetrical, without velocity breaks |
-| Carrier morph / shared element | `power3.inOut` | steady center, soft landing |
-| Reveal grows from an element | `power3.out` from that element's position | leaves slow, fills fast |
-| Whip/push-through | `power3.in` is out, `power4.out` is in | middle fierce, cut at the peak |
-| Exit frame | `power2.in`, 0.12–0.18 sec | only when it really goes |
-| Wind-up before big moves | small movement in the opposite direction first | 5–10% distance |
-| Tactile feedback | `back.out(1.4–3)` | overshoot only for "hit" objects |
-| Elements enter from the bottom (cutout) | `back.out(1.4)` + drop-shadow | stage cartoon, collage |
+| Something arrives; the world responds | `power4.out`, 0.3–0.5 s | fast start, long settle — the default entrance |
+| Object travels A→B; camera move | `power2.inOut` or `sine.inOut` | symmetric, no velocity break |
+| Carrier morph / shared element | `power3.inOut` | decisive middle, gentle landing |
+| Reveal growing from an element | `power3.out` from that element | leaves gently, fills fast |
+| Whip / push-through | `power3.in` out, `power4.out` in | violent middle, cut at the peak |
+| Exit that leaves the frame | `power2.in`, 0.12–0.18 s | only when it really leaves |
+| Wind-up before a big move | small opposite move first | 5–10% of the distance |
+| Tactile feedback | `back.out(1.4–3)` | overshoot only for things that are hit |
+| Cutout entering from below | `back.out(1.4)` + drop-shadow | cartoon stage / collage |
 
-Never `linear` for any visible motion, except constant drift and
-round loop. Never scale from 0 for UI-like elements: from 0.6–0.85
-with opacity 0.
+Never `linear` for visible motion except constant drift and loop rotation. Never scale
+UI-like elements from 0: start at 0.6–0.85 with opacity 0.
 
-## 2. Speed ​​continuity — the cause of "flaps"
+## 2. Velocity continuity — why motion feels choppy
 
-The eye sees acceleration, not position. At 30 fps speed break **two
-times more visible** than at 60: each frame goes further, so
-the fracture lands in the frame that the audience is aware of.
+The eye sees acceleration, not position. At 30 fps a velocity break is twice as visible
+as at 60: each frame is a larger step.
 
-- **Skip a key:** do not string two tween together
-  ease to zero in that key. One move a tween through the key; real pause
-  marked explicitly (`tl.to({}, {duration: x})`).
-- **One curve per gesture.** Don't connect fast parts and slow parts.
-- **Start from rest.** Check the curve by calculating the distance per frame for
-  actual motion length, not by eye: 700 px motion, 15 frames
-  on `power4.out` it runs roughly 3, 9, 17, 28, 40 px per frame — curve
-  the steep ones run 16, 64, 140 px per frame and read teleport.
-- **Idle motion ends at zero speed at the handover point.** A bob written with `sin` is at full speed when it passes zero — shape it with
-  `sin²`, or dampen the amplitude before another motion takes over the element.
-- **Camera breathing should not jerk**: chained `sine.inOut` drift
-  no jump (`references/techniques.md` §4b); chain that jumps
-  generates a HITCH at each connection.
-- **Pulse requires attack.** Element that jumps to full height in one
-  frames read glitch: up 2 frames, down 8–12.
+- **Passing through a key:** never chain two tweens that each ease to zero at the key.
+  One gesture is one tween through its keys; real stops are explicit
+  (`tl.to({}, {duration: x})`).
+- **One curve per gesture.** Never splice a fast part and a slow part.
+- **Start from rest.** Check a curve by listing its per-frame distance for the real move
+  length, not by eye: a 700 px, 15-frame move on `power4.out` travels roughly 3, 9, 17,
+  28, 40 px per frame; a steep ease travels 16, 64, 140 px per frame and reads as a
+  teleport.
+- **Idle motion meets a handoff at zero speed.** A `sin` bob is at full speed when it
+  crosses zero — shape it with `sin²`, or fade its amplitude out before another move
+  picks the object up.
+- **Camera breathing never jerks.** Use chained `sine.inOut` drift with no jump at
+  segment boundaries (`references/techniques.md` §4b); a jump shows as HITCH at every
+  join.
+- **Pulses need an attack.** An element that jumps to full height in one frame reads as
+  a glitch: rise over 2 frames, decay over 8–12.
 
-## 3. Time at 30 fps
+## 3. Timing at 30 fps
 
-Halved from a 60 fps source; starting point, then the value from the contact sheet.
+Halved from the 60 fps source; starting points, verified on a contact sheet.
 
 | Action | Frames |
 |---|---|
-| Pop chip/badge | 5–8 |
-| Login card / panel | 9–14 |
-| Large shared element morphs | 15–20 |
-| Flood / reveal full screen | 20–25 |
-| Smooth camera push | 30–75 |
+| Chip / badge pop | 5–8 |
+| Card or panel entrance | 9–14 |
+| Large shared-element morph | 15–20 |
+| Flood / full-screen reveal | 20–25 |
+| Subtle camera push | 30–75 |
 | Stagger between siblings | 2–4 |
-| Hold to read one line | 24 + 8 per word (0.8 s + 0.25 s/word) |
-| Enter text per word (`saySync`) | 0.3–0.45 sec per word, `power4.out` |
+| Readable hold for a line | 24 + 8 per word (0.8 s + 0.25 s/word) |
+| Per-word text entry (`saySync`) | 0.3–0.45 s per word, `power4.out` |
 
-Sharp cuts and morph landings are put **in the spoken word**, right
-on the beat of the music: the narrative takes the lead. The time said it was from `audio/cues.js`
-(`window.CUES.voDelay` + `seg.words[i].t`), not from music and not from
-seconds. saySync rule: `references/voiceover.md` §5.
+Cuts and morph landings go on **the spoken word**, not on a music beat: narration leads.
+Word times come from `audio/cues.js` (`window.CUES.voDelay` plus `seg.words[i].t`), not
+from music and not from counting seconds. `saySync` rules: `references/voiceover.md` §5.
 
-## 4. Carrier contract (transition between scenes)
+## 4. The carrier contract (scene-to-scene transitions)
 
-Each morph has a **source** (old scene drawn), **carrier** (drawn
-only during morph) and **target** (new scene drawn):
+Every morph has a **source** (drawn by the outgoing scene), a **carrier** (drawn only
+during the morph) and a **target** (drawn by the incoming scene):
 
 ```
-t   <  mulai         sumber saja
-mulai <= t < akhir   carrier saja   (frame pertama = piksel sumber, terakhir = piksel target)
-t   >= akhir         target saja
+t  <  start       source only
+start <= t < end  carrier only   (first frame = source pixels, last = target pixels)
+t  >= end         target only
 ```
 
-In GSAP carrier machines usually one DOM element is tween across
-scene; the contract remains the same, and each item below was born out of failure
-real:
+In GSAP the carrier is usually one DOM element tweened across scenes; the contract is
+the same. Each rule comes from a real failure:
 
-1. **Compute the source rect from the function that draws the source**, on `mulai` —
-   including idle wobble, cam, and anticipation. Carrier departing from
-   the "design" position jumps in its first frame.
-2. **Target pixels identical to the last frame of the carrier**: rect, radius,
-   fill, shadow, content size. Define both from one constant
-   together, not with the eyes.
-3. **One carrier per moving element.** The card becomes a temporary screen
-   the title and line follow: carrier for container *and* one per child — content
-   The carrying container must exclude them, or the title is depicted in two
-   times.
-4. **Stagger with delay within the window**, not by shifting `start`.
-   The shifting `start` leaves elements that no one has drawn one or two
-   frames.
-5. **Content changes sequentially**: old content finishes before new content
-   start.
-6. **Geometry, not scale.** Animate rect/radius/position. `scale`
-   distort corners, borders, shadows, and soften text.
-7. **One curve for the entire group**, so that the handover reads one
-   movement.
-8. **The rest of the new scene comes around or after the carrier**, stagger to
-   outside. Don't sit behind him.
-9. **Only the carrier is moving full speed.** The others are gone or
-   has converged.
-10. **Brought content stays alive.** Render with the *current* frame, no
-    `mulai` — frozen snapshot stops moving during morph then teleports in
-    last frame.
-11. **Match all properties in the two hand frames**: rect, radius, fill,
-    border, shadow, glow, decoration, and motion.
-12. **Those outside the carrier come out with animation**, fade 4–6 frames in
-    around `mulai`. Never disappears in the handover frame.
+1. **Compute the source rect from the function that draws the source**, at `start` —
+   including idle wobble, camera and anticipation. A carrier that starts from the
+   design position jumps on its first frame.
+2. **The target must be pixel-identical to the carrier's last frame**: rect, radius,
+   fill, shadow, content size. Define both from one shared constant, never by eye.
+3. **One carrier per travelling element.** A card becoming a screen while its title and
+   rows move gets a carrier for the container *and* one per child; the container's
+   carried content must exclude them, or the title draws twice.
+4. **Stagger with a delay inside the window**, never by shifting `start`. A shifted start
+   leaves an element drawn by nobody for one or two frames.
+5. **Content swaps sequentially**: outgoing content ends before incoming content starts.
+6. **Geometry, not scale.** Animate rect, radius and position. `scale` distorts corners,
+   borders and shadows and softens text.
+7. **One curve for the whole group**, so the handoff reads as one move.
+8. **The rest of the incoming scene arrives around or after the carrier**, staggered
+   outward — never already sitting behind it.
+9. **Only the carrier moves at full speed.** Everything else has left or converged.
+10. **Carried content stays live.** Render with the *current* frame state, not `start`; a
+    frozen snapshot stops moving for the whole morph and teleports on the last frame.
+11. **Match every property at both handoff frames**: rect, radius, fill, border, shadow,
+    glow, decorations and motion.
+12. **Things outside the carrier leave with an animation**, faded over 4–6 frames around
+    `start`; they never vanish on the handoff frame.
 
-Transition menu between scenes (push-through, rotating card, object wipe
-depth, and prohibition of flat blocks): `references/techniques.md` §4b–4c.
+## 5. Choosing a recipe
 
-## 5. Choose a recipe
+Pick from what the two scenes share, and vary recipes across the film.
 
-Choose from what the two scenes share, and vary the recipe between sections
-movie.
-
-| Two share scenes… | Recipe |
+| Scenes share… | Recipe |
 |---|---|
-| container that grows/shrinks/moves | shared-element morph (one carrier + one per child) |
-| many small objects into one | converge: satellite flies curved under carrier hero |
-| colored elements that can be the next background | flood / iris of that element, same color |
-| two different forms | path morph |
-| words and words with the same chunk | letter morph, travel mode |
-| two lines with no similarities | text roll — exit, then enter |
-| interesting point in the scene | zoom-through until the fill becomes the following scene |
-| continuous world | whip-pan along one strip with directional blur |
-| an action (tap, fall, burst) | action-driven reveal |
-| none | **cut in spoken word**, with sound — better than fake morph |
+| A container that grows, shrinks or moves | shared-element morph (one carrier + one per child) |
+| Many small objects becoming one | converge: satellites fly on arcs under a hero carrier |
+| A coloured element that can become the next background | flood or iris from that element, same colour |
+| Two different shapes | path morph |
+| A word and a word with a common chunk | letter morph, travel mode |
+| Two lines with nothing in common | text roll — out, then in |
+| A point of interest inside the scene | zoom-through until its fill is the next scene |
+| A continuous world | whip-pan along one strip with directional blur |
+| An action (tap, drop, burst) | action-driven reveal |
+| Nothing in common | an intentional **cut on the spoken word**, with sound — better than a fake morph |
 
-Default window 30 fps: container morph 15–20 frames, converge 18–24, flood
-20–25, path morph 15–20, letter roll 18–23, whip 7–9, zoom-through 10–15.
+Default windows at 30 fps: container morph 15–20 frames, converge 18–24, flood 20–25,
+path morph 15–20, letter roll 18–23, whip 7–9, zoom-through 10–15.
 
-## 6. Review flag
+## 6. Review flags
 
-Render a draft, assemble the contact sheet (`scripts/snap.mjs` + tile), and look for this.
-The names are shared with the four BITS skills; the detection here is manual,
-of sequential frames — plus two ready-made detectors.
+Render a draft, build a contact sheet (`scripts/snap.mjs` + tile), and look for these.
+Names are shared with the other three BITS skills; detection here is manual from
+consecutive frames, plus the shipped detectors.
 
-| Flag | Meaning | Common causes |
+| Flag | Means | Usual cause |
 |---|---|---|
-| **POP** | one frame changes much more than its neighbors | snap, swap mismatched layers, off-by-one `immediateRender`, connected curves |
-| **STUTTER** | one frame repeats while its neighbor moves | hold in the middle of motion, rounded position, video clips with different frame rates |
-| **HITCH** | speed collapse 1–2 frames then continue | chain ease that traverses key |
-| **FLASH** | brightness spikes then returns | white/black frame accidentally, layer missing one frame |
-| **BLANK** | almost uniform frame | not on screen: pause between two scenes |
-| **COLORJUMP** | average color jump in one frame | change of hue without motivation |
-| **GHOST** | one region loses detail while remaining virtually silent | double exposure, crossfade, ghost text |
-| **MUDDY** | contrast plummets in the center of the window, below both ends | carrier color near background |
-| **SOFT** | subsequent frames are blurrier than before | raster upscaled, blur remaining |
-| **HANDOFF-JUMP** | small region jumps in first/last frame of morph | frozen carrier content, different shadows, disappearing elements |
-| **TELEPORT** | small region changes in one frame | jumping object; pop valid letters also this shape — zoom and decide |
-| **JERK** | silent region becomes full speed in one frame | movement without ease-in on something already visible |
+| **POP** | one frame changes far more than its neighbours | a snap, mismatched layer swap, off-by-one `immediateRender`, spliced curve |
+| **STUTTER** | a frame repeats while neighbours move | hold mid-travel, rounded positions, video clip at a different frame rate |
+| **HITCH** | speed collapses for 1–2 frames then resumes | chained eases crossing a key |
+| **FLASH** | brightness spikes and returns | an unintended white/black frame, layer missing for one frame |
+| **BLANK** | a nearly uniform frame | nothing on screen: a gap between scenes |
+| **COLORJUMP** | mean colour jumps in one frame | an unmotivated hue switch |
+| **GHOST** | a region loses detail while barely moving | double exposure, crossfade, ghost text |
+| **MUDDY** | contrast sags mid-window below both ends | carrier colour close to the background |
+| **SOFT** | settled frames after are softer than before | upscaled raster, leftover blur |
+| **HANDOFF-JUMP** | a small region jumps at the first/last morph frame | frozen carrier content, differing shadow, vanished element |
+| **TELEPORT** | a small region changes in one frame | an object jump; also legitimate glyph pops — zoom in and decide |
+| **JERK** | a still region goes to full speed in one frame | motion without ease-in on something already visible |
 
-Reasonable, not a defect: COLORJUMP in the middle frame flood which was planned;
-one POP in a push-through hand whose color matches; BLANK in frame
-first a film that opens before its subject appears.
+Expected, not defects: COLORJUMP in the middle frames of a planned flood; one POP at a
+push-through whose colour already matches; BLANK on the first frames of a film that opens
+before its subject appears.
 
-Available detectors: `qc/cek.py output/<slug>.mp4` capture
-FLASH/BLANK (`blackdetect`) and STUTTER (`freezedetect`) of the finished file;
-`qc/sync_gate.py` ensures the text appears in the second (one of the shapes
-TELEPORT most often); crop zoom for suspicious handover taken with
-`scripts/snap.mjs shots <t>` around the object. **COLOR JUMP, GHOST,
-MUDDY, SOFT, HANDOFF-JUMP** requires sequential frame strips in each cut — see
-by eye, and write in the delivery message which one you checked and which
-who doesn't; gate that quietly reports "clean" without looking further
-worse than without gate.
+Shipped detectors: `qc/cek.py output/<slug>.mp4` catches FLASH/BLANK (`blackdetect`) and
+STUTTER (`freezedetect`) from the finished file; `qc/sync_gate.py` proves text appears at
+its word (the most common TELEPORT); `scripts/snap.mjs shots <t>` gives zoomed crops
+around a suspect handoff. **COLORJUMP, GHOST, MUDDY, SOFT and HANDOFF-JUMP** need a strip
+of consecutive frames at each cut — inspect with your eyes, and state in the delivery
+message which flags you checked and which you did not. A gate that silently reports
+“clean” without looking is worse than no gate.
 
-## 7. Where it occupies the workflow
+## 7. Where this fits the workflow
 
-- Timeline step (time plan): decide on the handover and its window in
-  here; morph is a timeline decision, not a scene detail.
-- Build step: carrier contract sets the scene code.
-- QC steps: flags are advisory. Read, write verdict per scene limit
-  (`name (frame): GOOD/WEAK/BROKEN — what you saw, cause, fix`),
-  and fix the BROKEN ones.
+- Timeline stage: decide handoffs and their windows here; a morph is a timeline decision,
+  not a scene detail.
+- Build stage: the carrier contract governs scene code.
+- QC stage: flags are advisory. Read them, write a verdict per scene boundary
+  (`name (frames): GOOD/WEAK/BROKEN — what you saw, cause, fix`), and fix what is
+  BROKEN.
 
-Nothing here rules out the harsh conditions in step 6d `SKILL.md`
-(loudness, frame continuity, safe box).
+Nothing here overrides the hard requirements in step 6d of `SKILL.md` (loudness, frame
+contiguity, safe box, type and Three.js gates).

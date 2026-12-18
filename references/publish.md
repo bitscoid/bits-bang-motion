@@ -4,9 +4,7 @@ You write the upload package. No generator and no validator:
 This copy is prose, and good prose is born when the writer is really watching
 the video.
 
-**Write this file on EVERY delivery.** It's the last thing the user touches
-before posting; without this file he would have to write his own caption after
-watching, even though it was work that should have been completed.
+**Write this file on EVERY delivery.** It is the last thing the user touches before posting; without it the user has to write a caption after watching — work that should already be done.
 
 ## Read the finished video first, then write
 
@@ -135,7 +133,7 @@ YouTube. Call out the subject, not the emotion.
 
 One thing here is really wrong, not just different: **numbers in the copy
 never spoken video.** Caption claims "87 percent of children are addicted
-screen" for a video that doesn't call it not a stylistic choice — that's a false claim
+screen" for a video that never shows one is not a stylistic choice — it is a false claim
 attached to the user's face.
 
 Check every number, percentage, year, and count copied against
